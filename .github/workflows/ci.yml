@@ -59,6 +59,7 @@ jobs:
     name: TypeScript SDK (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         node: ["22", "24"]
     defaults:
@@ -86,6 +87,7 @@ jobs:
     name: Python SDK (${{ matrix.python }})
     runs-on: ubuntu-24.04 # newest image that still offers Python 3.9
     strategy:
+      fail-fast: false
       matrix:
         python: ["3.9", "3.13"]
     defaults:
