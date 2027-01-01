@@ -12,6 +12,7 @@ Generated from github.com/numinosnumerology/numinos. Live API: https://ejobcpsqu
 
 **One API for 16 numerology traditions and Vedic astrology.** Send a name or birth date and get structured JSON back: life path, gematria, Chaldean, Kabbalistic, Chinese, Vedic birth charts and more. Use it over REST, from the TypeScript or Python SDK, or as an MCP server in Claude, Cursor and VS Code.
 
+[![CI](https://github.com/numinosnumerology/numinos/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/numinosnumerology/numinos/actions/workflows/ci.yml)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1-blue)](https://www.numinosnumerology.com/.well-known/openapi.json)
 [![MCP](https://img.shields.io/badge/MCP-46_tools-teal)](docs/mcp.md)
 [![SDK license: MIT](https://img.shields.io/badge/SDK_license-MIT-green)](examples/LICENSE)
