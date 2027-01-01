@@ -4,7 +4,7 @@ NUMINOS is the only numerology API with a native HTTP 402 payment protocol, lett
 
 ## How it works
 
-1. **Call the API** with your agent key (`nag_`). Every new key includes 5 free calls.
+1. **Call the API** with your agent key (`nag_`). Each account includes 5 free calls, shared across all its agent keys.
 2. **Receive HTTP 402** when the balance is exhausted. The body contains everything the agent needs to self-serve.
 3. **Recharge** by POSTing to the `pay_endpoint` from the 402 body.
 4. **Retry the original call** — it now succeeds.

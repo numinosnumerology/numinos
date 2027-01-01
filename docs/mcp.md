@@ -137,7 +137,7 @@ This makes NUMINOS suitable for high-trust pipelines where a wrong number is a b
 
 ## Agent payment
 
-Agent keys (`nag_`) work identically over MCP: 5 free calls, then $0.04/call, with HTTP 402 autonomous recharge. See [agent-payments.md](agent-payments.md).
+Agent keys (`nag_`) work identically over MCP: 5 free calls per account (shared across its keys), then $0.04/call, with HTTP 402 autonomous recharge. See [agent-payments.md](agent-payments.md).
 
 ## Rate limits
 

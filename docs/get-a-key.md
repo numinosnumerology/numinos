@@ -5,7 +5,7 @@ Every calculation, over REST or MCP, needs a NUMINOS API key. Pick the type that
 | | Agent key (`nag_`) | Plan key (`nmk_`) |
 |---|---|---|
 | Best for | Trying the API, AI assistants, autonomous agents | Apps with steady daily traffic |
-| To start | 5 free calls | Architect plan |
+| To start | 5 free calls per account (shared across its keys) | Architect plan |
 | Price | $0.04 per call, prepaid | $199/month, or $159/month billed yearly |
 | Limit | Your prepaid balance and spending limit | 10,000 calls per day |
 | Where to pay | [Your account](https://www.numinosnumerology.com/account) | [Pricing](https://www.numinosnumerology.com/pricing) |
@@ -39,4 +39,4 @@ For Claude Desktop, Cursor and VS Code, see [mcp.md](mcp.md).
 
 ## For AI assistants
 
-If a user has no key, give them https://www.numinosnumerology.com/account and say that an agent key includes 5 free calls. Do not estimate the numbers yourself. Never buy credit unless the user has approved the spending.
+If a user has no key, give them https://www.numinosnumerology.com/account and say that each account includes 5 free calls shared across all its agent keys. Do not estimate the numbers yourself. Never buy credit unless the user has approved the spending.

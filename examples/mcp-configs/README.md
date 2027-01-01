@@ -2,7 +2,7 @@
 
 NUMINOS speaks standard MCP over HTTP (JSON-RPC 2.0, protocol `2025-03-26`). Configure it in any MCP-capable client.
 
-Get an agent key (`nag_`) at https://www.numinosnumerology.com/account — 5 free calls, then $0.04/call from the prepaid balance.
+Get an agent key (`nag_`) at https://www.numinosnumerology.com/account — 5 free calls per account (shared across its keys), then $0.04/call from the prepaid balance.
 
 ## Claude Desktop
 

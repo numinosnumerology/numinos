@@ -14,7 +14,7 @@ npm install numinos
 
 ## Quickstart
 
-You need an API key: [create one here](https://www.numinosnumerology.com/account). Agent keys include 5 free calls.
+You need an API key: [create one here](https://www.numinosnumerology.com/account). Each account includes 5 free calls, shared across all its agent keys.
 
 ```ts
 import { NuminosClient } from 'numinos';
@@ -56,7 +56,7 @@ try {
 | Key prefix | Source | Use |
 |---|---|---|
 | `nmk_` | [Architect plan](https://www.numinosnumerology.com/pricing) | Server-side apps |
-| `nag_` | [Your account](https://www.numinosnumerology.com/account), 5 free calls | Autonomous agents, prepaid per-call billing |
+| `nag_` | [Your account](https://www.numinosnumerology.com/account), 5 free calls per account | Autonomous agents, prepaid per-call billing |
 
 Keys are secrets: server-side only, never in client-side bundles or repos.
 

@@ -23,3 +23,5 @@ Heinrich Cornelius Agrippa (1486–1535) fused numerology with planetary magic s
 Agrippan results appear in the `traditions.agrippan` block with the governing planet, Kamea order, and seal constant.
 
 MCP tools: `calculate_agrippan`.
+
+> Note: examples in this page illustrate the documented output shape and have not been independently verified against live API output yet.

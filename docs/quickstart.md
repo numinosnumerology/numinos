@@ -7,7 +7,7 @@ Make your first NUMINOS call in under 60 seconds.
 Create one at https://www.numinosnumerology.com/account. [Get an API key](get-a-key.md) compares the two types and their prices.
 
 - **Human API key** (`nmk_`): included with the Architect plan. Create at https://www.numinosnumerology.com/account
-- **Agent key** (`nag_`): prepaid balance for AI agents. 5 free calls, then $0.04/call. Create at the same page.
+- **Agent key** (`nag_`): prepaid balance for AI agents. 5 free calls per account (shared across its keys), then $0.04/call. Create at the same page.
 
 ## 2. Your first call
 

@@ -12,9 +12,9 @@ Deterministic numerology and astrology calculations as structured JSON. 17 REST 
 
 - **REST** (single POST entry): `https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api`
 - **MCP** (JSON-RPC 2.0, protocol 2025-03-26): `https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp`
-- **Auth**: `X-API-Key` header. Keys: `nmk_` (human plans) / `nag_` (agents, 5 free calls then $0.04/call prepaid).
+- **Auth**: `X-API-Key` header. Keys: `nmk_` (human plans) / `nag_` (agents, 5 free calls per account then $0.04/call prepaid).
 
-If the user has no key, send them to https://www.numinosnumerology.com/account. Agent keys include 5 free calls. Never buy credit without their approval.
+If the user has no key, send them to https://www.numinosnumerology.com/account. Each account includes 5 free calls shared across all its agent keys. Never buy credit without their approval.
 
 ## Minimal request
 

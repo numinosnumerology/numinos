@@ -9,7 +9,7 @@ NUMINOS uses API keys passed in the `X-API-Key` header. No key yet? Start with [
 | Prefix | `nmk_` | `nag_` |
 | Who/what uses it | Your server or app backend | Autonomous AI agents |
 | Billing | Included with the Architect plan (10,000 calls/day) | Prepaid credit balance, $0.04/call |
-| Free allowance | Plan-based | 5 free calls per new key |
+| Free allowance | Plan-based | 5 free calls per account, shared across its agent keys |
 | Payment protocol | Not applicable | HTTP 402 autonomous recharge |
 | Create at | https://www.numinosnumerology.com/account | https://www.numinosnumerology.com/account |
 

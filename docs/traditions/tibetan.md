@@ -41,3 +41,5 @@ Each fluctuates annually, computed from birth data plus current year. The five a
 Tibetan results appear in the `traditions.tibetan` block: birth Mewa (with color/element), Rabjung year (element + animal), the five forces with current-year values, Parkha trigram, and Nidana link.
 
 MCP tools: `calculate_tibetan`.
+
+> Note: examples in this page illustrate the documented output shape and have not been independently verified against live API output yet.
