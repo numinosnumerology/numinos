@@ -7,7 +7,7 @@ name = "numinos"
 version = "1.0.0"
 description = "Official Python SDK for the NUMINOS Numerology & Astrology API - 17 endpoints, 16 numerological traditions, compact mode, HTTP 402 agent payments. 1 runtime dependency (httpx)."
 readme = "README.md"
-license = { file = "../../LICENSE" }
+license = { file = "LICENSE" }
 requires-python = ">=3.9"
 authors = [{ name = "NUMINOS", email = "info@numinosnumerology.com" }]
 keywords = [

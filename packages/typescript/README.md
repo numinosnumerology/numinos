@@ -2,9 +2,11 @@
 
 Official TypeScript SDK for the [NUMINOS Numerology & Astrology API](https://www.numinosnumerology.com/api).
 
-**Zero runtime dependencies** — uses native `fetch`. Works on Node 18+, Deno, Bun, browsers, and edge runtimes. Ships dual ESM + CJS builds with full TypeScript types.
+**Zero runtime dependencies** — uses native `fetch`. Works on Node 18+, Deno, Bun, browsers, and edge runtimes. Ships dual ESM + CJS builds. Requests are typed; results are `Record<string, unknown>` unless you pass your own type to `client.call<T>()`.
 
 ## Install
+
+> **Not on npm yet.** Until the first release, build it from source: clone the repo, run `npm ci && npm run build` in `packages/typescript`, then `npm install /path/to/numinos/packages/typescript` in your app.
 
 ```bash
 npm install numinos
@@ -17,8 +19,8 @@ import { NuminosClient } from 'numinos';
 
 const client = new NuminosClient(process.env.NUMINOS_API_KEY!);
 
-const profile = await client.fullProfile({ fullName: 'Ada Lovelace', birthDate: '1815-12-10' });
-console.log(profile.lifePath.number); // structured JSON, not generated text
+const lifePath = await client.lifePath('1990-05-15');
+console.log(lifePath.reduced); // 3
 ```
 
 Every one of the 17 REST endpoints has a typed method: `lifePath`, `destiny`, `soulUrge`, `personality`, `birthday`, `personalYear`, `karmicDebt`, `masterNumbers`, `pinnacles`, `chaldean`, `gematria`, `loShuGrid`, `vortex`, `fullProfile`, `ephemeris`, `panchanga`, `chartD1`. For anything newer, use `client.call(endpoint, params)`.

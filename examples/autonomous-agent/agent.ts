@@ -23,6 +23,14 @@ interface NuminosResult {
   result: Record<string, unknown>;
 }
 
+interface AgentPayBody {
+  calls_added?: number;
+  new_balance_cents?: number;
+  auto_pay_eligible?: boolean;
+  limit_exceeded?: boolean;
+  authentication_url?: string;
+}
+
 interface FetchLike {
   (url: string, init?: RequestInit): Promise<Response>;
 }
@@ -43,7 +51,7 @@ function createMockFetch(): { fetch: FetchLike; seenIdempotencyKeys: Set<string>
     seenIdempotencyKeys,
     async fetch(url: string, init?: RequestInit): Promise<Response> {
       const body = init?.body ? JSON.parse(String(init.body)) : {};
-      const idem = init?.headers?.["Idempotency-Key"] as string | undefined;
+      const idem = new Headers(init?.headers).get("Idempotency-Key");
 
       if (url.endsWith("/agent-pay/balance")) {
         return json(200, { total_calls_available: callsAvailable });
@@ -56,7 +64,8 @@ function createMockFetch(): { fetch: FetchLike; seenIdempotencyKeys: Set<string>
         }
         seenIdempotencyKeys.add(idem);
         callsAvailable += 125;
-        return json(200, { calls_added: 125, new_balance_cents: 500 });
+        // Charged, but the response is lost: the client must retry with the same key.
+        throw new TypeError("simulated network failure after the charge");
       }
       if (url.endsWith("/numinos-api")) {
         if (callsAvailable <= 0) {
@@ -84,12 +93,14 @@ async function checkBalance(doFetch: FetchLike): Promise<number> {
     headers: { "X-API-Key": apiKey },
   });
   if (!res.ok) throw new Error(`Balance check failed: ${res.status}`);
-  const data = await res.json();
+  const data = (await res.json()) as { total_calls_available?: number };
   return data.total_calls_available ?? 0;
 }
 
-async function recharge(doFetch: FetchLike, idempotencyKey: string): Promise<void> {
-  const res = await doFetch(`${API}/agent-pay`, {
+async function recharge(doFetch: FetchLike): Promise<void> {
+  // One key per purchase, reused on every retry, so a lost response cannot charge twice.
+  const idempotencyKey = crypto.randomUUID();
+  const attempt = () => doFetch(`${API}/agent-pay`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -97,15 +108,20 @@ async function recharge(doFetch: FetchLike, idempotencyKey: string): Promise<voi
       "Idempotency-Key": idempotencyKey,
     },
     body: JSON.stringify({ recharge_option: "small" }),
+    signal: AbortSignal.timeout(30_000),
+  });
+  const res = await attempt().catch((e: unknown) => {
+    console.error(`[agent] recharge response lost (${e instanceof Error ? e.message : e}); retrying with the same Idempotency-Key`);
+    return attempt();
   });
   if (res.status === 402) {
-    const body = await res.json();
+    const body = (await res.json()) as AgentPayBody;
     if (body.limit_exceeded) throw new Error("Spending limit reached; human must raise it.");
     if (body.authentication_url) throw new Error(`3D Secure approval needed: ${body.authentication_url}`);
     throw new Error("Recharge requires human action.");
   }
   if (!res.ok) throw new Error(`Recharge failed: ${res.status}`);
-  const data = await res.json();
+  const data = (await res.json()) as AgentPayBody;
   console.error(`[agent] recharged: +${data.calls_added} calls (balance ${data.new_balance_cents}c)`);
 }
 
@@ -122,11 +138,11 @@ async function callWithAutoPay(doFetch: FetchLike, body: Record<string, unknown>
     if (rechargeAttempts >= 2) throw new Error("Recharge loop: giving up after 2 attempts.");
     rechargeAttempts++;
 
-    const e402 = await res.json();
+    const e402 = (await res.json()) as AgentPayBody;
     if (!e402.auto_pay_eligible) throw new Error("Auto-pay not eligible for this key.");
     if (e402.authentication_url) throw new Error(`3D Secure needed: ${e402.authentication_url}`);
 
-    await recharge(doFetch, crypto.randomUUID());
+    await recharge(doFetch);
     return callWithAutoPay(doFetch, body);
   }
 
@@ -139,7 +155,7 @@ async function callWithAutoPay(doFetch: FetchLike, body: Record<string, unknown>
     }
     throw new Error(`NUMINOS ${res.status}: ${await res.text()}`);
   }
-  return res.json();
+  return (await res.json()) as NuminosResult;
 }
 
 // ── Run ──

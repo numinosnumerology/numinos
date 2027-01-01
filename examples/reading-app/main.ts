@@ -23,6 +23,9 @@ interface ReadingResponse {
   summary: string;
 }
 
+/** The full-profile fields this app reads; names follow docs/endpoints.md. */
+type CoreNumbers = Record<"lifePath" | "destiny" | "soulUrge" | "personality", { reduced: number }>;
+
 const DRY_RUN = process.argv.includes("--dry-run");
 const apiKey = DRY_RUN ? "" : process.env.NUMINOS_API_KEY ?? "";
 
@@ -37,10 +40,10 @@ function requireKey(): string {
 // Mock responses shaped like the production API (see docs/endpoints.md).
 function mockReading(): ReadingResponse {
   return {
-    lifePath: 7,
-    destiny: 6,
-    soulUrge: 3,
-    personality: 9,
+    lifePath: 1,
+    destiny: 9,
+    soulUrge: 1,
+    personality: 8,
     summary: "Simulated reading (dry-run). Wire the real API for actual values.",
   };
 }
@@ -60,14 +63,13 @@ async function getReading(req: ReadingRequest): Promise<ReadingResponse> {
     const err = await res.json().catch(() => ({ message: res.statusText }));
     throw new Error(`NUMINOS ${res.status}: ${(err as { message?: string }).message}`);
   }
-  const data = await res.json();
-  const r = data.result;
+  const { result: r } = (await res.json()) as { result: CoreNumbers };
   return {
-    lifePath: r.lifePath.number,
-    destiny: r.destiny.number,
-    soulUrge: r.soulUrge.number,
-    personality: r.personality.number,
-    summary: `Life Path ${r.lifePath.number}, Destiny ${r.destiny.number}, Soul Urge ${r.soulUrge.number}, Personality ${r.personality.number}`,
+    lifePath: r.lifePath.reduced,
+    destiny: r.destiny.reduced,
+    soulUrge: r.soulUrge.reduced,
+    personality: r.personality.reduced,
+    summary: `Life Path ${r.lifePath.reduced}, Destiny ${r.destiny.reduced}, Soul Urge ${r.soulUrge.reduced}, Personality ${r.personality.reduced}`,
   };
 }
 

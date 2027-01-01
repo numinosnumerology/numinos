@@ -18,7 +18,7 @@ NUMINOS_API_KEY=nmk_your_key npm start
 - The single-endpoint pattern: `{"endpoint": "full-profile", "fullName": ..., "birthDate": ...}` with the `X-API-Key` header.
 - Error handling: non-2xx responses carry `{error, message, remediation}`.
 - Where the key lives: a server-side environment variable, never client-side code.
-- The shape of the response: `result.lifePath.number`, `result.destiny.number`, `result.soulUrge.number`, `result.personality.number`.
+- The shape of the response: `result.lifePath.reduced`, `result.destiny.reduced`, `result.soulUrge.reduced`, `result.personality.reduced`.
 
 ## Production notes
 

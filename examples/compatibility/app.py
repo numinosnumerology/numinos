@@ -14,10 +14,10 @@ DRY_RUN = "--dry-run" in sys.argv
 if not DRY_RUN:
     from numinos import NuminosClient  # pip install numinos (1 runtime dep: httpx)
 
-# Mock responses shaped exactly like the production API (see docs/endpoints.md).
+# Mock responses using the field names in docs/endpoints.md.
 MOCK = {
-    "Ada Lovelace": {"lifePath": {"number": 7}, "destiny": {"number": 6}, "soulUrge": {"number": 3}},
-    "Charles Babbage": {"lifePath": {"number": 6}, "destiny": {"number": 4}, "soulUrge": {"number": 8}},
+    "Ada Lovelace": {"lifePath": {"reduced": 1}, "destiny": {"reduced": 9}, "soulUrge": {"reduced": 1}},
+    "Charles Babbage": {"lifePath": {"reduced": 2}, "destiny": {"reduced": 5}, "soulUrge": {"reduced": 4}},
 }
 
 
@@ -28,18 +28,18 @@ def profile(client, full_name: str, birth_date: str) -> dict:
 
 
 def main() -> None:
-    client = NuminosClient(api_key or "unused", compact=True) if not DRY_RUN else None
+    client = NuminosClient(api_key()) if not DRY_RUN else None
 
     a = profile(client, "Ada Lovelace", "1815-12-10")
     b = profile(client, "Charles Babbage", "1791-12-26")
 
-    print("Ada Lovelace      Life Path", a["lifePath"]["number"], "| Destiny", a["destiny"]["number"])
-    print("Charles Babbage   Life Path", b["lifePath"]["number"], "| Destiny", b["destiny"]["number"])
+    print("Ada Lovelace      Life Path", a["lifePath"]["reduced"], "| Destiny", a["destiny"]["reduced"])
+    print("Charles Babbage   Life Path", b["lifePath"]["reduced"], "| Destiny", b["destiny"]["reduced"])
 
     # Compatibility rule of thumb used by relationship apps: same number = mirror,
     # adjacent numbers = complementary. The dedicated MCP tool calculate_compatibility
     # returns a full resonance score, element balance, archetype match, and timing alignment.
-    la, lb = a["lifePath"]["number"], b["lifePath"]["number"]
+    la, lb = a["lifePath"]["reduced"], b["lifePath"]["reduced"]
     if la == lb:
         verdict = "Mirror pairing — shared rhythm, shared friction."
     elif abs(la - lb) == 1:

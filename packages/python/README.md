@@ -6,6 +6,9 @@ Official Python SDK for the [NUMINOS Numerology & Astrology API](https://www.num
 
 ## Install
 
+> **Not on PyPI yet.** Until the first release, install from GitHub:
+> `pip install "numinos @ git+https://github.com/numinosnumerology/numinos#subdirectory=packages/python"`
+
 ```bash
 pip install numinos
 ```
@@ -17,8 +20,8 @@ from numinos import NuminosClient
 
 client = NuminosClient("nmk_your_key_here")
 
-profile = client.full_profile(full_name="Ada Lovelace", birth_date="1815-12-10")
-print(profile["lifePath"]["number"])  # structured JSON, not generated text
+life_path = client.life_path("1990-05-15")
+print(life_path["reduced"])  # 3
 ```
 
 Async:

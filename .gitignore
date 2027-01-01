@@ -1,0 +1,23 @@
+# dependencies and build output
+node_modules/
+dist/
+build/
+*.tgz
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# secrets and local settings (.env.example is committed on purpose)
+.env
+.env.*
+!.env.example
+.mcp.json
+.cursor/mcp.json
+
+# editors and OS
+.DS_Store
+.idea/
+.vscode/

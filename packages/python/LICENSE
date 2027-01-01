@@ -1,0 +1,21 @@
+NUMINOS Numerology & Astrology API and MCP Server
+Copyright (c) 2026-2027 NUMINOS. All rights reserved.
+
+The NUMINOS calculation engine, API, and MCP server are proprietary software.
+Commercial use of the API requires an Architect plan subscription or agent key
+credits. See https://www.numinosnumerology.com/pricing.
+
+Permission is granted to read, cite, and reference the documentation in this
+repository, and to copy and adapt the code samples in the examples/ directory
+freely for use in your own projects, with attribution:
+
+    NUMINOS — https://www.numinosnumerology.com
+
+Redistribution of substantial portions of the documentation as your own
+product documentation, or presentation of the API as your own service, is not
+permitted.
+
+THE DOCUMENTATION AND CODE SAMPLES ARE PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE
+USE OF THIS MATERIAL.

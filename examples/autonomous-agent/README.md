@@ -18,14 +18,14 @@ NUMINOS_AGENT_KEY=nag_your_key npm start
 
 1. **Balance check** before the run (fail fast on an empty account).
 2. **Call** `full-profile` with `compact: true` (40–52% token savings for LLM consumption).
-3. On **HTTP 402**: recharge via `agent-pay` with a fresh UUID `Idempotency-Key`, then retry once.
+3. On **HTTP 402**: recharge via `agent-pay` with one UUID `Idempotency-Key` per purchase. If the response is lost, the recharge is retried with that same key.
 4. On **HTTP 429**: honor the `Retry-After` header and retry.
 5. **Bounded retry** (max 2 recharges) so a payment failure cannot loop forever.
 6. **Human-in-the-loop detection**: surfaces `authentication_url` (3D Secure) and `limit_exceeded` instead of failing silently.
 
 ## Why the Idempotency-Key matters
 
-If a recharge response is lost mid-flight (network blip, timeout), a naive retry would double-charge. Sending the same `Idempotency-Key` UUID makes the retry safe: the server recognizes it and returns the original result. The dry-run mock enforces this contract and replays instead of double-charging.
+If a recharge response is lost mid-flight (network blip, timeout), a naive retry would double-charge. Sending the same `Idempotency-Key` UUID makes the retry safe: the server recognizes it and returns the original result. The dry run drops the first recharge response on purpose, so you can watch the retry being replayed instead of charged twice.
 
 ## Files
 
