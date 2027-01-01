@@ -62,7 +62,7 @@ The `full-profile` endpoint returns 200+ deterministic calculations: Life Path, 
 
 ## 4. Compact mode (for LLMs)
 
-Add `"compact": true` to any request to cut token consumption by 40–52%:
+Add `"compact": true` to any request for shorter field names, useful when an LLM reads the result:
 
 ```json
 {"endpoint": "full-profile", "fullName": "Ada Lovelace", "birthDate": "1815-12-10", "compact": true}

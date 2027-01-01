@@ -1,6 +1,6 @@
 {
   "suite": "numinos-deterministic-edge-cases",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Deterministic edge-case suite for the NUMINOS API. Each vector pairs an API request with the exact expected fields. All vectors MUST be live-verified against production (run_eval.py, needs NUMINOS_API_KEY) and pass before any release. Vectors marked verified:false are drafts pending live verification. No LLM-generated or hand-computed values ship as verified.",
   "rules": [
     "expected objects are partial: run_eval.py deep-compares only the listed paths",
@@ -190,6 +190,62 @@
       "params": { "birthDate": "1815-12-10", "birthTime": "12:00", "birthLatitude": 51.88, "birthLongitude": 0.42 },
       "expected": {"result.ascendant.sign": "aquarius"},
       "note": "Sidereal (Lahiri) ascendant at 12:00 UT is about 12 degrees Aquarius; Pisces is the tropical sign. Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
+      "verified": false
+    },
+    {
+      "id": "life-path-year-end",
+      "endpoint": "life-path",
+      "params": {"birthDate": "1999-12-31"},
+      "expected": {"result.reduced": 8},
+      "note": "Last day of a year: 1 + 3 + 4. A server that reads the date in the wrong time zone returns another day. Needs a live run to confirm.",
+      "verified": false
+    },
+    {
+      "id": "life-path-year-start",
+      "endpoint": "life-path",
+      "params": {"birthDate": "2000-01-01"},
+      "expected": {"result.reduced": 4},
+      "note": "First day of a year: 2 + 1 + 1. Shifted one day back it becomes 1999-12-31, which gives 8. Needs a live run to confirm.",
+      "verified": false
+    },
+    {
+      "id": "life-path-compact-same-numbers",
+      "endpoint": "life-path",
+      "params": {"birthDate": "1990-05-15", "compact": true},
+      "expected": {"result.r": 3, "result.m": false},
+      "note": "Compact mode must return the same numbers under the short names in docs/compact-mode.md. Needs a live run to confirm.",
+      "verified": false
+    },
+    {
+      "id": "destiny-accent-composed",
+      "endpoint": "destiny",
+      "params": {"fullName": "Jos\u00e9"},
+      "expected": {"result.total": 13, "result.reduced": 4},
+      "note": "Jos\u00e9 with one code point for the accented e. Must equal Jose: an accent must not delete a letter. Needs a live run to confirm.",
+      "verified": false
+    },
+    {
+      "id": "destiny-accent-decomposed",
+      "endpoint": "destiny",
+      "params": {"fullName": "Jose\u0301"},
+      "expected": {"result.total": 13, "result.reduced": 4},
+      "note": "The same name as destiny-accent-composed, in the other Unicode form. Needs a live run to confirm.",
+      "verified": false
+    },
+    {
+      "id": "destiny-hyphen-and-apostrophe",
+      "endpoint": "destiny",
+      "params": {"fullName": "Mary-Ann O'Neil"},
+      "expected": {"result.total": 60, "result.reduced": 6},
+      "note": "Punctuation must not change the number. Needs a live run to confirm.",
+      "verified": false
+    },
+    {
+      "id": "destiny-typographic-apostrophe",
+      "endpoint": "destiny",
+      "params": {"fullName": "Mary-Ann O\u2019Neil"},
+      "expected": {"result.total": 60, "result.reduced": 6},
+      "note": "Phones type this apostrophe. Must equal the plain one. Needs a live run to confirm.",
       "verified": false
     },
     {

@@ -19,6 +19,7 @@ ORDER = [
     "docs/agent-payments.md",
     "docs/mcp.md",
     "docs/compact-mode.md",
+    "docs/data-handling.md",
     "docs/citing-numinos.md",
 ]
 

@@ -8,7 +8,7 @@ X-API-Key: nmk_your_key_here
 Content-Type: application/json
 ```
 
-Select the calculation with the `endpoint` field in the JSON body. Results are deterministic: the same input always produces the same output. Add `"compact": true` to any request for 40–52% fewer tokens.
+Select the calculation with the `endpoint` field in the JSON body. Results are deterministic: the same input always produces the same output. Add `"compact": true` to any request for [shorter field names](compact-mode.md).
 
 > The numbers in these examples were recalculated on 2027-01-01 from the published letter tables and the NUMINOS reference engine. They have not yet been replayed against the live API with a key; `benchmarks/run_eval.py` does that.
 

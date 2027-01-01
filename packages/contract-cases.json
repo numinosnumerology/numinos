@@ -1,0 +1,808 @@
+{
+ "description": "Requests both SDKs must send, and the documented result of each. Run by both test suites; scripts/check-repo.py compares them with the OpenAPI spec and docs/endpoints.md. Python argument names are the snake_case form of the request fields.",
+ "cases": [
+  {
+   "method": "lifePath",
+   "args": [
+    "1990-05-15"
+   ],
+   "request": {
+    "endpoint": "life-path",
+    "birthDate": "1990-05-15"
+   },
+   "result": {
+    "reduced": 3,
+    "master": false,
+    "breakdown": {
+     "year": 1,
+     "month": 5,
+     "day": 6
+    }
+   }
+  },
+  {
+   "method": "destiny",
+   "args": [
+    "Ada Lovelace"
+   ],
+   "request": {
+    "endpoint": "destiny",
+    "fullName": "Ada Lovelace"
+   },
+   "result": {
+    "total": 36,
+    "reduced": 9,
+    "master": false,
+    "breakdown": [
+     {
+      "letter": "a",
+      "value": 1
+     },
+     {
+      "letter": "d",
+      "value": 4
+     }
+    ]
+   }
+  },
+  {
+   "method": "soulUrge",
+   "args": [
+    "Ada Lovelace"
+   ],
+   "request": {
+    "endpoint": "soul-urge",
+    "fullName": "Ada Lovelace"
+   }
+  },
+  {
+   "method": "personality",
+   "args": [
+    "Ada Lovelace"
+   ],
+   "request": {
+    "endpoint": "personality",
+    "fullName": "Ada Lovelace"
+   }
+  },
+  {
+   "method": "birthday",
+   "args": [
+    "1990-05-15"
+   ],
+   "request": {
+    "endpoint": "birthday",
+    "birthDate": "1990-05-15"
+   },
+   "result": {
+    "day": 15,
+    "reduced": 6,
+    "master": false
+   }
+  },
+  {
+   "method": "personalYear",
+   "args": [
+    "1990-05-15",
+    2027
+   ],
+   "request": {
+    "endpoint": "personal-year",
+    "birthDate": "1990-05-15",
+    "targetYear": 2027
+   },
+   "result": {
+    "personalYear": 4,
+    "master": false,
+    "universalYear": 2,
+    "breakdown": {
+     "birthMonth": 5,
+     "birthDay": 6,
+     "currentYear": 2
+    }
+   }
+  },
+  {
+   "method": "karmicDebt",
+   "args": [
+    "1990-05-15",
+    "Ada Lovelace"
+   ],
+   "request": {
+    "endpoint": "karmic-debt",
+    "birthDate": "1990-05-15",
+    "fullName": "Ada Lovelace"
+   },
+   "result": {
+    "hasKarmicDebt": false,
+    "debts": [],
+    "lifePath": 3
+   }
+  },
+  {
+   "method": "masterNumbers",
+   "args": [
+    "1990-05-15",
+    "Ada Lovelace"
+   ],
+   "request": {
+    "endpoint": "master-numbers",
+    "birthDate": "1990-05-15",
+    "fullName": "Ada Lovelace"
+   },
+   "result": {
+    "masters": [],
+    "lifePath": 3,
+    "expression": 9
+   }
+  },
+  {
+   "method": "pinnacles",
+   "args": [
+    "1990-05-15"
+   ],
+   "request": {
+    "endpoint": "pinnacles",
+    "birthDate": "1990-05-15"
+   },
+   "result": {
+    "pinnacles": [
+     {
+      "number": 11,
+      "startAge": 0,
+      "endAge": 33
+     },
+     {
+      "number": 7,
+      "startAge": 34,
+      "endAge": 42
+     },
+     {
+      "number": 9,
+      "startAge": 43,
+      "endAge": 51
+     },
+     {
+      "number": 6,
+      "startAge": 52,
+      "endAge": null
+     }
+    ],
+    "challenges": [
+     {
+      "number": 1,
+      "startAge": 0,
+      "endAge": 33
+     },
+     {
+      "number": 5,
+      "startAge": 34,
+      "endAge": 42
+     },
+     {
+      "number": 4,
+      "startAge": 43,
+      "endAge": 51
+     },
+     {
+      "number": 4,
+      "startAge": 52,
+      "endAge": null
+     }
+    ],
+    "lifePath": 3
+   }
+  },
+  {
+   "method": "chaldean",
+   "args": [
+    "Ada Lovelace"
+   ],
+   "request": {
+    "endpoint": "chaldean",
+    "fullName": "Ada Lovelace"
+   }
+  },
+  {
+   "method": "gematria",
+   "args": [
+    "Hello World"
+   ],
+   "request": {
+    "endpoint": "gematria",
+    "text": "Hello World"
+   },
+   "result": {
+    "hebrew": null,
+    "simple": {
+     "total": 124
+    },
+    "digitalRoot": 7
+   }
+  },
+  {
+   "method": "loShuGrid",
+   "args": [
+    "1990-05-15"
+   ],
+   "request": {
+    "endpoint": "lo-shu-grid",
+    "birthDate": "1990-05-15"
+   },
+   "result": {
+    "counts": {
+     "1": 2,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 2,
+     "6": 0,
+     "7": 0,
+     "8": 0,
+     "9": 2
+    },
+    "grid": [
+     [
+      {
+       "number": 4,
+       "count": 0,
+       "present": false
+      },
+      {
+       "number": 9,
+       "count": 2,
+       "present": true
+      },
+      {
+       "number": 2,
+       "count": 0,
+       "present": false
+      }
+     ],
+     [
+      {
+       "number": 3,
+       "count": 0,
+       "present": false
+      },
+      {
+       "number": 5,
+       "count": 2,
+       "present": true
+      },
+      {
+       "number": 7,
+       "count": 0,
+       "present": false
+      }
+     ],
+     [
+      {
+       "number": 8,
+       "count": 0,
+       "present": false
+      },
+      {
+       "number": 1,
+       "count": 2,
+       "present": true
+      },
+      {
+       "number": 6,
+       "count": 0,
+       "present": false
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "method": "vortex",
+   "args": [
+    42
+   ],
+   "request": {
+    "endpoint": "vortex",
+    "number": 42
+   },
+   "result": {
+    "root": 6,
+    "circuit": [
+     6
+    ],
+    "threeSixNine": true
+   }
+  },
+  {
+   "method": "fullProfile",
+   "args": [
+    {
+     "fullName": "Ada Lovelace",
+     "birthDate": "1815-12-10"
+    }
+   ],
+   "request": {
+    "endpoint": "full-profile",
+    "fullName": "Ada Lovelace",
+    "birthDate": "1815-12-10"
+   }
+  },
+  {
+   "method": "ephemeris",
+   "args": [
+    {
+     "birthDate": "1990-05-15",
+     "birthTime": "14:30",
+     "birthLatitude": 40.7128,
+     "birthLongitude": -74.006
+    }
+   ],
+   "request": {
+    "endpoint": "ephemeris",
+    "birthDate": "1990-05-15",
+    "birthTime": "14:30",
+    "birthLatitude": 40.7128,
+    "birthLongitude": -74.006
+   }
+  },
+  {
+   "method": "panchanga",
+   "args": [
+    {
+     "birthDate": "1990-05-15",
+     "birthTime": "14:30",
+     "birthLatitude": 40.7128,
+     "birthLongitude": -74.006
+    }
+   ],
+   "request": {
+    "endpoint": "panchanga",
+    "birthDate": "1990-05-15",
+    "birthTime": "14:30",
+    "birthLatitude": 40.7128,
+    "birthLongitude": -74.006
+   }
+  },
+  {
+   "method": "chartD1",
+   "args": [
+    {
+     "birthDate": "1990-05-15",
+     "birthTime": "14:30",
+     "birthLatitude": 40.7128,
+     "birthLongitude": -74.006
+    }
+   ],
+   "request": {
+    "endpoint": "chart-d1",
+    "birthDate": "1990-05-15",
+    "birthTime": "14:30",
+    "birthLatitude": 40.7128,
+    "birthLongitude": -74.006
+   }
+  },
+  {
+   "method": "personalYear",
+   "args": [
+    "1990-05-15"
+   ],
+   "request": {
+    "endpoint": "personal-year",
+    "birthDate": "1990-05-15"
+   }
+  },
+  {
+   "method": "fullProfile",
+   "args": [
+    {
+     "fullName": "Ada Lovelace",
+     "birthDate": "1815-12-10",
+     "targetYear": 2027
+    }
+   ],
+   "request": {
+    "endpoint": "full-profile",
+    "fullName": "Ada Lovelace",
+    "birthDate": "1815-12-10",
+    "targetYear": 2027
+   }
+  },
+  {
+   "method": "ephemeris",
+   "args": [
+    {
+     "birthDate": "1990-05-15",
+     "birthTime": "14:30:15",
+     "birthLatitude": -33.8688,
+     "birthLongitude": 151.2093,
+     "birthTimezone": "Australia/Sydney",
+     "ayanamsaName": "raman",
+     "houseSystem": "placidus",
+     "nodeType": "true"
+    }
+   ],
+   "request": {
+    "endpoint": "ephemeris",
+    "birthDate": "1990-05-15",
+    "birthTime": "14:30:15",
+    "birthLatitude": -33.8688,
+    "birthLongitude": 151.2093,
+    "birthTimezone": "Australia/Sydney",
+    "ayanamsaName": "raman",
+    "houseSystem": "placidus",
+    "nodeType": "true"
+   }
+  },
+  {
+   "method": "panchanga",
+   "args": [
+    {
+     "birthDate": "1990-05-15",
+     "birthTime": "14:30:15",
+     "birthLatitude": -33.8688,
+     "birthLongitude": 151.2093,
+     "birthTimezone": "Australia/Sydney",
+     "ayanamsaName": "krishnamurti",
+     "houseSystem": "whole_sign",
+     "nodeType": "mean"
+    }
+   ],
+   "request": {
+    "endpoint": "panchanga",
+    "birthDate": "1990-05-15",
+    "birthTime": "14:30:15",
+    "birthLatitude": -33.8688,
+    "birthLongitude": 151.2093,
+    "birthTimezone": "Australia/Sydney",
+    "ayanamsaName": "krishnamurti",
+    "houseSystem": "whole_sign",
+    "nodeType": "mean"
+   }
+  },
+  {
+   "method": "chartD1",
+   "args": [
+    {
+     "birthDate": "1990-05-15",
+     "birthTime": "14:30:15",
+     "birthLatitude": -33.8688,
+     "birthLongitude": 151.2093,
+     "birthTimezone": "Australia/Sydney",
+     "ayanamsaName": "lahiri",
+     "houseSystem": "placidus",
+     "nodeType": "mean"
+    }
+   ],
+   "request": {
+    "endpoint": "chart-d1",
+    "birthDate": "1990-05-15",
+    "birthTime": "14:30:15",
+    "birthLatitude": -33.8688,
+    "birthLongitude": 151.2093,
+    "birthTimezone": "Australia/Sydney",
+    "ayanamsaName": "lahiri",
+    "houseSystem": "placidus",
+    "nodeType": "mean"
+   }
+  },
+  {
+   "method": "destiny",
+   "args": [
+    "Jos\u00e9 \u00c1lvarez"
+   ],
+   "request": {
+    "endpoint": "destiny",
+    "fullName": "Jos\u00e9 \u00c1lvarez"
+   }
+  },
+  {
+   "method": "destiny",
+   "args": [
+    "Jose\u0301 A\u0301lvarez"
+   ],
+   "request": {
+    "endpoint": "destiny",
+    "fullName": "Jose\u0301 A\u0301lvarez"
+   }
+  },
+  {
+   "method": "destiny",
+   "args": [
+    "Zo\u00eb M\u00fcller-O\u2019Brien"
+   ],
+   "request": {
+    "endpoint": "destiny",
+    "fullName": "Zo\u00eb M\u00fcller-O\u2019Brien"
+   }
+  },
+  {
+   "method": "destiny",
+   "args": [
+    "\u05de\u05e9\u05d4"
+   ],
+   "request": {
+    "endpoint": "destiny",
+    "fullName": "\u05de\u05e9\u05d4"
+   }
+  },
+  {
+   "method": "destiny",
+   "args": [
+    "\u0645\u062d\u0645\u062f"
+   ],
+   "request": {
+    "endpoint": "destiny",
+    "fullName": "\u0645\u062d\u0645\u062f"
+   }
+  },
+  {
+   "method": "destiny",
+   "args": [
+    "\u0418\u0432\u0430\u043d"
+   ],
+   "request": {
+    "endpoint": "destiny",
+    "fullName": "\u0418\u0432\u0430\u043d"
+   }
+  },
+  {
+   "method": "destiny",
+   "args": [
+    "\u674e\u5c0f\u9f8d"
+   ],
+   "request": {
+    "endpoint": "destiny",
+    "fullName": "\u674e\u5c0f\u9f8d"
+   }
+  },
+  {
+   "method": "destiny",
+   "args": [
+    "\ud83d\udc69\u200d\ud83d\ude80 Ada"
+   ],
+   "request": {
+    "endpoint": "destiny",
+    "fullName": "\ud83d\udc69\u200d\ud83d\ude80 Ada"
+   }
+  },
+  {
+   "method": "gematria",
+   "args": [
+    "\u05e9\u05dc\u05d5\u05dd"
+   ],
+   "request": {
+    "endpoint": "gematria",
+    "text": "\u05e9\u05dc\u05d5\u05dd"
+   }
+  }
+ ],
+ "invalid": [
+  {
+   "method": "lifePath",
+   "args": {
+    "birthDate": ""
+   },
+   "field": "birthDate"
+  },
+  {
+   "method": "lifePath",
+   "args": {
+    "birthDate": "1990-5-15"
+   },
+   "field": "birthDate"
+  },
+  {
+   "method": "lifePath",
+   "args": {
+    "birthDate": "15-05-1990"
+   },
+   "field": "birthDate"
+  },
+  {
+   "method": "lifePath",
+   "args": {
+    "birthDate": "1990-02-31"
+   },
+   "field": "birthDate"
+  },
+  {
+   "method": "lifePath",
+   "args": {
+    "birthDate": "1900-02-29"
+   },
+   "field": "birthDate"
+  },
+  {
+   "method": "lifePath",
+   "args": {
+    "birthDate": "1990-13-01"
+   },
+   "field": "birthDate"
+  },
+  {
+   "method": "lifePath",
+   "args": {
+    "birthDate": "0000-01-01"
+   },
+   "field": "birthDate"
+  },
+  {
+   "method": "lifePath",
+   "args": {
+    "birthDate": "1990-05-15T00:00:00Z"
+   },
+   "field": "birthDate"
+  },
+  {
+   "method": "lifePath",
+   "args": {
+    "birthDate": "1990-05-15\n"
+   },
+   "field": "birthDate"
+  },
+  {
+   "method": "lifePath",
+   "args": {
+    "birthDate": "\u0967\u096f\u096f\u0966-05-15"
+   },
+   "field": "birthDate"
+  },
+  {
+   "method": "personalYear",
+   "args": {
+    "birthDate": "1990-05-15",
+    "targetYear": 0
+   },
+   "field": "targetYear"
+  },
+  {
+   "method": "personalYear",
+   "args": {
+    "birthDate": "1990-05-15",
+    "targetYear": 10000
+   },
+   "field": "targetYear"
+  },
+  {
+   "method": "personalYear",
+   "args": {
+    "birthDate": "1990-05-15",
+    "targetYear": 2027.5
+   },
+   "field": "targetYear"
+  },
+  {
+   "method": "destiny",
+   "args": {
+    "fullName": ""
+   },
+   "field": "fullName"
+  },
+  {
+   "method": "destiny",
+   "args": {
+    "fullName": " \t"
+   },
+   "field": "fullName"
+  },
+  {
+   "method": "destiny",
+   "args": {
+    "fullName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "field": "fullName"
+  },
+  {
+   "method": "destiny",
+   "args": {
+    "fullName": "\ud800"
+   },
+   "field": "fullName"
+  },
+  {
+   "method": "vortex",
+   "args": {
+    "number": 1.5
+   },
+   "field": "number"
+  },
+  {
+   "method": "vortex",
+   "args": {
+    "number": 1e+16
+   },
+   "field": "number"
+  },
+  {
+   "method": "vortex",
+   "args": {
+    "number": "42"
+   },
+   "field": "number"
+  },
+  {
+   "method": "ephemeris",
+   "args": {
+    "birthDate": "1990-05-15",
+    "birthTime": "24:00",
+    "birthLatitude": 1,
+    "birthLongitude": 1
+   },
+   "field": "birthTime"
+  },
+  {
+   "method": "ephemeris",
+   "args": {
+    "birthDate": "1990-05-15",
+    "birthTime": "9:30",
+    "birthLatitude": 1,
+    "birthLongitude": 1
+   },
+   "field": "birthTime"
+  },
+  {
+   "method": "ephemeris",
+   "args": {
+    "birthDate": "1990-05-15",
+    "birthTime": "14:30",
+    "birthLatitude": 90.1,
+    "birthLongitude": 1
+   },
+   "field": "birthLatitude"
+  },
+  {
+   "method": "ephemeris",
+   "args": {
+    "birthDate": "1990-05-15",
+    "birthTime": "14:30",
+    "birthLatitude": 1,
+    "birthLongitude": -181
+   },
+   "field": "birthLongitude"
+  },
+  {
+   "method": "ephemeris",
+   "args": {
+    "birthDate": "1990-05-15",
+    "birthTime": "14:30",
+    "birthLatitude": 1,
+    "birthLongitude": 1,
+    "birthTimezone": "+05:30"
+   },
+   "field": "birthTimezone"
+  },
+  {
+   "method": "ephemeris",
+   "args": {
+    "birthDate": "1990-05-15",
+    "birthTime": "14:30",
+    "birthLatitude": 1,
+    "birthLongitude": 1,
+    "ayanamsaName": "Lahiri"
+   },
+   "field": "ayanamsaName"
+  },
+  {
+   "method": "ephemeris",
+   "args": {
+    "birthDate": "1990-05-15",
+    "birthTime": "14:30",
+    "birthLatitude": 1,
+    "birthLongitude": 1,
+    "houseSystem": "koch"
+   },
+   "field": "houseSystem"
+  },
+  {
+   "method": "ephemeris",
+   "args": {
+    "birthDate": "1990-05-15",
+    "birthTime": "14:30",
+    "birthLatitude": 1,
+    "birthLongitude": 1,
+    "nodeType": "mean "
+   },
+   "field": "nodeType"
+  }
+ ]
+}

@@ -49,7 +49,7 @@ Response: `{ "result": { ...structured JSON... } }`. Errors: `{ "error", "messag
 
 ## Compact mode (for LLM pipelines)
 
-Add `"compact": true` to any request: shortened field names, no redundant data, 40-52% fewer tokens. Use it whenever results feed a model context window.
+Add `"compact": true` to any request: shortened field names, same numbers. Use it whenever results feed a model context window.
 
 ## HTTP 402 agent payments (autonomous agents)
 

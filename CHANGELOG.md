@@ -4,7 +4,18 @@ All notable changes to the NUMINOS API, MCP server, and this documentation. Date
 
 ## [Unreleased]
 
+### SDKs
+- Results are typed for all 17 endpoints, in TypeScript and Python (`py.typed`).
+- Unknown options, impossible dates and empty names are refused before a request is sent.
+- Retries reuse one `Idempotency-Key`. A recharge whose answer was lost is never repeated on its own: the error carries the key to use.
+- Timeouts cover the whole answer, including the body. Redirects are refused, and keys are removed from error messages.
+- One error class with the status, code, request id and next step. Python errors can be pickled.
+- Python: results are plain dictionaries; `numinos.response` is gone. Clients can be closed and used with `with`.
+- A release is refused until every benchmark has passed against the live API.
+
 ### Changed
+- Compact mode: the "40–52% fewer tokens" claim is withdrawn, because it could not be reproduced. The documented example saves 4% of tokens. `benchmarks/measure_compact.py` measures it.
+- The recharge examples buy at most one recharge per run.
 - The 5 free calls are counted per account and shared across its agent keys.
 - MCP server: notifications get an empty 202, and the event-stream GET gets a 405. Standard MCP clients can now connect. Checked live on 2027-01-01.
 - MCP and REST calls without a valid key return links to create a key and see prices.
@@ -24,6 +35,7 @@ All notable changes to the NUMINOS API, MCP server, and this documentation. Date
 - `server.json` and `context7.json` now match their published schemas.
 
 ### Added
+- `docs/data-handling.md`, and seven benchmarks for accents, apostrophes, compact mode and year boundaries.
 - Code of conduct, and issue forms that ask for what is needed to reproduce a problem.
 - `docs/get-a-key.md`, linked from every entry point.
 - Secret scanning, Dependabot, package install tests, link and version checks in CI.

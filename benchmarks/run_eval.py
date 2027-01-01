@@ -99,6 +99,13 @@ def main() -> int:
         print("LIVE mode requires NUMINOS_API_KEY in the environment (never pass keys on the command line).")
         return 1
 
+    if not args.mocked:
+        n = len(vectors["vectors"])
+        print(f"LIVE: {n} requests, at most ${n * 0.04:.2f} with an agent key. Nothing is retried or recharged.")
+    if args.only and (args.record or args.update_verified):
+        print("--only cannot be combined with --record or --update-verified: it would drop the other vectors")
+        return 1
+
     passed = failed = skipped = 0
     results = []
     for vec in vectors["vectors"]:

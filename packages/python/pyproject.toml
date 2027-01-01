@@ -28,6 +28,7 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
 ]
 dependencies = ["httpx>=0.24"]
 
@@ -38,7 +39,7 @@ Repository = "https://github.com/numinosnumerology/numinos"
 Issues = "https://github.com/numinosnumerology/numinos/issues"
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "pytest-asyncio>=0.23", "respx>=0.21"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "respx>=0.21", "mypy>=1.8"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/numinos"]

@@ -22,7 +22,7 @@ NUMINOS supports HTTP 402 payments, so an AI agent can top up its own credit in 
   "balance_endpoint": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/agent-pay/balance",
   "balance_cents": 0,
   "spending_limit_cents": 2000,
-  "period_spent_cents": 2000,
+  "period_spent_cents": 500,
   "limit_exceeded": false,
   "remediation": "Recharge your agent key by POSTing to the pay_endpoint with recharge_option (small/medium/large), then retry this call."
 }
@@ -69,43 +69,42 @@ Response:
 
 ## Reference implementation (TypeScript)
 
+The SDK never buys credit on its own: a 402 is reported to your code, and only your code calls `recharge`. This agent buys **at most one** recharge per task, so a fault on either side cannot drain the card.
+
 ```typescript
-const API = "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1";
+import { NuminosApiError, NuminosClient } from "numinos";
 
-async function callNuminos(body: object, apiKey: string) {
-  const res = await fetch(`${API}/numinos-api`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-API-Key": apiKey },
-    body: JSON.stringify(body),
-  });
+const client = new NuminosClient(process.env.NUMINOS_AGENT_KEY!);
 
-  if (res.status === 402) {
-    const e402 = await res.json();
-    if (!e402.auto_pay_eligible) throw new Error("Auto-pay not eligible; human required.");
-    if (e402.authentication_url) throw new Error(`3D Secure approval needed: ${e402.authentication_url}`);
-
-    const payRes = await fetch(`${API}/agent-pay`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-API-Key": apiKey,
-        "Idempotency-Key": crypto.randomUUID(),
-      },
-      body: JSON.stringify({ recharge_option: "small" }),
-    });
-    if (!payRes.ok) throw new Error(`Recharge failed ${payRes.status}`);
-    const paid = await payRes.json();
-    console.error(`Recharged: ${paid.calls_added} calls added.`);
-
-    return callNuminos(body, apiKey); // retry now succeeds
+async function buyOnce(): Promise<void> {
+  try {
+    await client.recharge("small"); // $5
+  } catch (e) {
+    // The answer was lost, so the payment may have gone through.
+    // The same key makes the server return that payment instead of taking a second one.
+    if (!(e instanceof NuminosApiError) || !e.outcomeUnknown || !e.idempotencyKey) throw e;
+    await client.recharge("small", { idempotencyKey: e.idempotencyKey });
   }
-
-  if (!res.ok) throw new Error(`NUMINOS error ${res.status}: ${await res.text()}`);
-  return res.json();
 }
+
+async function withOneRecharge<T>(task: () => Promise<T>): Promise<T> {
+  try {
+    return await task();
+  } catch (e) {
+    if (!(e instanceof NuminosApiError) || !e.isPaymentRequired) throw e;
+    if (e.body.auto_pay_eligible !== true || e.body.limit_exceeded === true || e.body.authentication_url) {
+      throw e; // a person has to act: see e.helpUrl
+    }
+  }
+  await buyOnce();
+  return task(); // a second 402 is an error, not a reason to pay again
+}
+
+const profile = await withOneRecharge(() =>
+  client.fullProfile({ fullName: "Ada Lovelace", birthDate: "1815-12-10" }));
 ```
 
-This version is abridged: it does not retry a recharge whose response was lost. A runnable version that does, reusing the same `Idempotency-Key`, is in [`examples/autonomous-agent`](../examples/autonomous-agent).
+Without the SDK, [`examples/autonomous-agent`](../examples/autonomous-agent) does the same with plain `fetch`. Python has the same methods: `client.recharge("small")` and `error.idempotency_key`.
 
 ## Balance check before long jobs
 

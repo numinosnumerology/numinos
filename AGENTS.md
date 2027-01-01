@@ -19,7 +19,8 @@ All code here talks to the live API or to mocked HTTP fixtures.
 5. Never commit, log, or echo API keys. Tests and examples use mocks or
    `--dry-run` modes. Live benchmarks read `NUMINOS_API_KEY` from env only.
 6. No fabricated performance claims. Benchmarks report measured pass/fail only.
-7. Versioned docs: update `CHANGELOG.md` in the same PR as behavior changes.
+7. Both SDKs send the same requests. `packages/contract-cases.json` is tested by both and checked against the OpenAPI file: change it first.
+8. Versioned docs: update `CHANGELOG.md` in the same PR as behavior changes.
 
 ## Commands
 
