@@ -41,6 +41,9 @@ API_URL = "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api"
 def deep_get(obj: dict, dotted: str):
     cur = obj
     for part in dotted.split("."):
+        if isinstance(cur, list) and part.isdigit() and int(part) < len(cur):
+            cur = cur[int(part)]
+            continue
         if not isinstance(cur, dict) or part not in cur:
             return None
         cur = cur[part]
@@ -124,6 +127,9 @@ def main() -> int:
             print(f"[PASS] {vid}")
 
     print(f"\n{passed} passed, {failed} failed, {skipped} skipped (no fixture)")
+    if passed + failed == 0:
+        msg = f"no calculation was checked: all {skipped} vectors lack a recorded fixture"
+        print(f"::warning title=Benchmarks verified nothing::{msg}" if os.environ.get("GITHUB_ACTIONS") else f"WARNING: {msg}")
 
     if args.update_verified and not args.mocked:
         vectors["meta_last_live_run"] = {"date": __import__("datetime").date.today().isoformat(),

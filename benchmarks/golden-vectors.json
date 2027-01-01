@@ -10,151 +10,163 @@
   ],
   "vectors": [
     {
-      "id": "life-path-master-number-preserved",
+      "id": "life-path-karmic-19",
       "endpoint": "life-path",
       "params": { "birthDate": "1970-02-27" },
-      "expected": { "result.lifePath.number": 11 },
-      "note": "2+2+7+1970 -> master number must NOT be reduced to 2",
+      "expected": {"result.reduced": 1},
+      "note": "1970-02-27 -> 8 + 2 + 9 = 19 -> 1 (karmic debt 19, not a master number). Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
       "id": "life-path-basic",
       "endpoint": "life-path",
       "params": { "birthDate": "1990-05-15" },
-      "expected": { "result.lifePath.number": 3 },
+      "expected": {"result.reduced": 3},
+      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
       "id": "life-path-leap-day",
       "endpoint": "life-path",
       "params": { "birthDate": "2000-02-29" },
-      "expected": { "result.lifePath.number": 6 },
+      "expected": {"result.reduced": 6},
+      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
       "id": "destiny-q-without-u",
       "endpoint": "destiny",
       "params": { "fullName": "Qin" },
-      "expected": { "result.destiny.reduced": 5 },
-      "note": "Q alone (no U following as a pronounced vowel) still maps by its own value",
+      "expected": {"result.reduced": 22},
+      "note": "Q=8, I=9, N=5 -> 22, a master number that must not be reduced to 4. Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
       "id": "destiny-basic",
       "endpoint": "destiny",
       "params": { "fullName": "Ada Lovelace" },
-      "expected": { "result.destiny.reduced": 6 },
+      "expected": {"result.total": 36, "result.reduced": 9},
+      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
       "id": "soul-urge-y-as-consonant",
       "endpoint": "soul-urge",
       "params": { "fullName": "Mary Young" },
-      "expected": { "result.soulUrge.reduced": 6 },
-      "note": "Y is a vowel here in 'Mary' but consonant in 'Young' - engine must treat per-position",
+      "expected": {"result.reduced": 8},
+      "note": "Y counts as a vowel in 'Mary' and a consonant in 'Young': 1+7+6+3 = 17 -> 8. Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
       "id": "soul-urge-basic",
       "endpoint": "soul-urge",
       "params": { "fullName": "Ada Lovelace" },
-      "expected": { "result.soulUrge.reduced": 9 },
+      "expected": {"result.reduced": 1},
+      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
       "id": "personality-basic",
       "endpoint": "personality",
       "params": { "fullName": "Ada Lovelace" },
-      "expected": { "result.personality.reduced": 7 },
+      "expected": {"result.reduced": 8},
+      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
       "id": "birthday-master-22",
       "endpoint": "birthday",
       "params": { "birthDate": "1985-12-22" },
-      "expected": { "result.birthday.number": 22 },
+      "expected": {"result.reduced": 22},
+      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
       "id": "personal-year-explicit-target",
       "endpoint": "personal-year",
       "params": { "birthDate": "1990-05-15", "targetYear": 2027 },
-      "expected": { "result.personalYear.number": 2 },
+      "expected": {"result.personalYear": 4},
+      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
       "id": "chaldean-no-nine-values",
       "endpoint": "chaldean",
       "params": { "fullName": "Ada Lovelace" },
-      "expected": { "result.chaldean.total_reduced": 9 },
-      "note": "Chaldean mapping assigns no letter the value 9; totals can still reduce to 9",
+      "expected": {"result.total": 39, "result.reduced": 3},
+      "note": "Chaldean assigns no letter the value 9. Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
       "id": "karmic-debt-13-present",
       "endpoint": "karmic-debt",
       "params": { "birthDate": "1975-04-13", "fullName": "Test Person" },
-      "expected": { "result.karmicDebt.numbers": [13] },
+      "expected": {"result.debts": [13]},
+      "note": "Shape of debts entries is undocumented. Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
       "id": "karmic-debt-clean",
       "endpoint": "karmic-debt",
       "params": { "birthDate": "1990-05-15", "fullName": "Ada Lovelace" },
-      "expected": { "result.karmicDebt.numbers": [] },
+      "expected": {"result.debts": []},
+      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
       "id": "master-numbers-multiple",
       "endpoint": "master-numbers",
       "params": { "birthDate": "1968-11-22", "fullName": "Test Master" },
-      "expected": { "result.masterNumbers.found": [11, 22] },
+      "expected": {"result.masters": [11, 22]},
+      "note": "UNRESOLVED: 11 and 22 are the birth month and day, but docs/endpoints.md says only Life Path and Expression are scanned. Decide from the live response. Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
       "id": "gematria-hello",
       "endpoint": "gematria",
       "params": { "text": "hello" },
-      "expected": { "result.gematria.standard": 52 },
+      "expected": {"result.simple.total": 52},
+      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
       "id": "lo-shu-grid-missing-numbers",
       "endpoint": "lo-shu-grid",
       "params": { "birthDate": "1990-05-15" },
-      "expected": { "result.loShuGrid.missing": [1, 4, 8] },
+      "expected": {"result.counts.1": 2, "result.counts.5": 2, "result.counts.9": 2, "result.counts.2": 0},
+      "note": "Digits 1,9,9,0,0,5,1,5: 2,3,4,6,7,8 are missing. Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
       "id": "vortex-9-fixed-point",
       "endpoint": "vortex",
       "params": { "number": 9 },
-      "expected": { "result.vortex.isVortex": true },
+      "expected": {"result.root": 9, "result.threeSixNine": true},
+      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
       "id": "vortex-non-member",
       "endpoint": "vortex",
       "params": { "number": 14 },
-      "expected": { "result.vortex.isVortex": false },
+      "expected": {"result.root": 5, "result.threeSixNine": false},
+      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
       "id": "pinnacles-first",
       "endpoint": "pinnacles",
       "params": { "birthDate": "1990-05-15" },
-      "expected": { "result.pinnacles.first.number": 5 },
+      "expected": {"result.pinnacles.0.number": 11},
+      "note": "Month 5 + day 6 = 11, preserved. Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
       "id": "full-profile-consistency",
       "endpoint": "full-profile",
       "params": { "fullName": "Ada Lovelace", "birthDate": "1815-12-10" },
-      "expected": {
-        "result.lifePath.number": 9,
-        "result.destiny.reduced": 6
-      },
-      "note": "full-profile lifePath must equal life-path endpoint result for identical input",
+      "expected": {"result.lifePath.reduced": 1, "result.destiny.reduced": 9},
+      "note": "Must equal the single-endpoint results for the same input. Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
@@ -168,14 +180,16 @@
       "id": "panchanga-returns-tithi",
       "endpoint": "panchanga",
       "params": { "birthDate": "1815-12-10", "birthTime": "12:00", "birthLatitude": 51.88, "birthLongitude": 0.42 },
-      "expected": { "result.tithi.number": 14 },
+      "expected": {"result.tithi.number": 9},
+      "note": "Moon-Sun elongation 107.5 degrees at 12:00 UT -> tithi 9. Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
       "id": "chart-d1-ascendant-present",
       "endpoint": "chart-d1",
       "params": { "birthDate": "1815-12-10", "birthTime": "12:00", "birthLatitude": 51.88, "birthLongitude": 0.42 },
-      "expected": { "result.ascendant.sign": "pisces" },
+      "expected": {"result.ascendant.sign": "aquarius"},
+      "note": "Sidereal (Lahiri) ascendant at 12:00 UT is about 12 degrees Aquarius; Pisces is the tropical sign. Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
       "verified": false
     },
     {
