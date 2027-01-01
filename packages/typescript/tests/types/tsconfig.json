@@ -8,8 +8,9 @@
     "exactOptionalPropertyTypes": true,
     "noUncheckedIndexedAccess": true,
     "skipLibCheck": false,
+    "resolveJsonModule": true,
     "types": ["node"],
     "noEmit": true
   },
-  "include": ["consumer.mts", "consumer.cts"]
+  "include": ["consumer.mts", "consumer.cts", "recorded.mts"]
 }

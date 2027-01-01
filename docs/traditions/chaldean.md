@@ -33,15 +33,10 @@ Response shape (abridged):
 ```json
 {
   "result": {
-    "chaldean": {
-      "total": 39,
-      "reduced": 3,
-      "master": null,
-      "breakdown": [
-        {"letter": "A", "value": 1}, {"letter": "d", "value": 4},
-        {"letter": "a", "value": 1}
-      ]
-    }
+    "total": 39,
+    "reduced": 3,
+    "master": false,
+    "breakdown": [{"letter": "a", "value": 1}, {"letter": "d", "value": 4}, {"letter": "a", "value": 1}]
   }
 }
 ```

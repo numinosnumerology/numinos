@@ -7,8 +7,6 @@ export type Endpoint =
 // --- Inputs -----------------------------------------------------------------
 
 export interface AstrologyOptions {
-  /** IANA name such as `America/New_York`. Improves accuracy. */
-  birthTimezone?: string;
   /** Default: `lahiri`. */
   ayanamsaName?: 'lahiri' | 'raman' | 'krishnamurti';
   /** Default: `whole_sign`. */
@@ -24,6 +22,12 @@ export interface AstrologyInput extends AstrologyOptions {
   birthTime: string;
   birthLatitude: number;
   birthLongitude: number;
+  /**
+   * IANA name of the time zone `birthTime` is in, such as `America/New_York`.
+   * Use `UTC` for a time that is already in UTC. Required, because the API
+   * would otherwise read a local time as UTC and return a chart for another moment.
+   */
+  birthTimezone: string;
 }
 
 export interface FullProfileInput {
@@ -68,13 +72,23 @@ export interface PersonalYearResult {
   breakdown: { birthMonth: number; birthDay: number; currentYear: number };
 }
 
-export interface KarmicDebtResult { hasKarmicDebt: boolean; debts: number[]; lifePath: number }
+/** Scans the Life Path and the Birthday. `source` is where the debt was found. */
+export interface KarmicDebtResult {
+  hasKarmicDebt: boolean;
+  debts: { number: number; source: string; reducesTo: number }[];
+  lifePath: number;
+}
 
-export interface MasterNumbersResult { masters: number[]; lifePath: number; expression: number }
+/** Scans the Life Path and the Expression (Destiny) number. */
+export interface MasterNumbersResult {
+  masters: { number: number; source: string }[];
+  lifePath: number;
+  expression: number;
+}
 
 export interface GematriaResult {
   /** Null when the text has no Hebrew letters. */
-  hebrew: Record<string, unknown> | null;
+  hebrew: { total: number; breakdown: { char: string; value: number }[] } | null;
   simple: { total: number };
   digitalRoot: number;
 }
@@ -93,23 +107,124 @@ export interface LifeCycle { number: number; startAge: number; endAge: number | 
 
 export interface PinnaclesResult { pinnacles: LifeCycle[]; challenges: LifeCycle[]; lifePath: number }
 
-/**
- * The fields below are documented; the profile holds many more, so every other
- * key is `unknown` and has to be checked before use.
- */
+/** Each block is the result of the single endpoint of that name. */
 export interface FullProfileResult {
   lifePath: LifePathResult;
   destiny: NameResult;
   soulUrge: NameResult;
   personality: NameResult;
-  [key: string]: unknown;
+  chaldean: NameResult;
+  birthday: BirthdayResult;
+  personalYear: PersonalYearResult;
+  karmicDebt: KarmicDebtResult;
+  masterNumbers: MasterNumbersResult;
+  loShuGrid: LoShuGridResult;
+  pinnacles: PinnaclesResult;
 }
 
-/**
- * Ephemeris, panchanga and chart results. Their field names are not in the
- * OpenAPI spec yet, so the SDK does not pretend to know them.
- */
-export type AstrologyResult = Record<string, unknown>;
+// Astrology. Times are ISO 8601 in UTC, angles are degrees from 0 to 360.
+
+export interface PlanetPosition {
+  /** `Sun` to `Pluto`. */
+  body: string;
+  longitude: number;
+  latitude: number;
+  distanceAu: number;
+  retrograde: boolean;
+  /** `Aries` to `Pisces`. */
+  sign: string;
+  /** Degrees into the sign, 0 to 30. */
+  signDegree: number;
+}
+
+export interface LunarNodes { rahu: number; ketu: number }
+
+/** `index` starts at 0: 0 is Ashwini, 26 is Revati. */
+export interface Nakshatra { index: number; name: string; ruler: string; deity: string; pada: number }
+
+/** `index` starts at 1: 1 to 15 are the waxing half, 16 to 30 the waning half. */
+export interface Tithi { index: number; name: string; paksha: string; fraction: number }
+
+/** All null where the sun does not rise or set that day. */
+export interface SunTimes {
+  sunrise: string | null;
+  sunset: string | null;
+  nextSunrise: string | null;
+  dayLengthHours: number | null;
+}
+
+export interface EphemerisResult {
+  timestampUtc: string;
+  location: { latitude: number; longitude: number };
+  ayanamsa: { name: string; degrees: number; description: string };
+  preferences: { ayanamsaName: string; houseSystem: string; nodeType: string };
+  tropical: PlanetPosition[];
+  sidereal: PlanetPosition[];
+  nodes: { mean: LunarNodes; true: LunarNodes };
+  nakshatra: Nakshatra & { moonLongitudeSidereal: number; moonLongitudeTropical: number };
+  phase: {
+    phaseName: string;
+    phaseAngle: number;
+    illumination: number;
+    fraction: number;
+    daysIntoLunation: number;
+    nextNewMoon: string;
+    nextFullMoon: string;
+  };
+  tithi: Tithi;
+  /** Sidereal longitudes. `cusps` holds houses 1 to 12. */
+  houses: { system: string; ascendant: number; midheaven: number; cusps: number[] };
+  sunTimes: SunTimes;
+  precision: string;
+  engineVersion: string;
+}
+
+export interface TimeSpan { start: string; end: string }
+
+export interface PanchangaResult extends SunTimes {
+  /** `index` starts at 0, which is Sunday. */
+  vara: { index: number; name: string; lord: string };
+  tithi: Tithi;
+  nakshatra: Nakshatra;
+  /** `index` starts at 0. */
+  yoga: { index: number; name: string; fraction: number };
+  /** `index` starts at 0. */
+  karana: { index: number; name: string };
+  /** Null at night, and where the sun does not rise or set that day. */
+  hora: { planetaryHour: string; hourIndex: number; isDay: boolean } | null;
+  kaalas: {
+    rahu: TimeSpan | null;
+    yamaganda: TimeSpan | null;
+    gulika: TimeSpan | null;
+    abhijit: TimeSpan | null;
+  };
+  note: string;
+}
+
+/** Sidereal (Vedic) chart. */
+export interface ChartD1Result {
+  available: boolean;
+  ascendant: { longitude: number; sign: string; element: string; modality: string; lord: string };
+  midheaven: { longitude: number; sign: string };
+  houseSystem: string;
+  placements: {
+    body: string;
+    longitude: number;
+    sign: string;
+    signDegree: number;
+    /** 1 to 12. */
+    house: number;
+    retrograde: boolean;
+    /** Starts at 0, as in `Nakshatra.index`. */
+    nakshatra: number;
+    pada: number;
+  }[];
+  /** The bodies in each house, under the keys `"1"` to `"12"`. */
+  houseOccupancy: Record<string, string[]>;
+  dominantElement: string;
+  dominantModality: string;
+  note: string;
+}
 
 /** Compact mode renames fields (`reduced` becomes `r`), so the full-mode types do not apply. */
 export type CompactResult = Record<string, unknown>;

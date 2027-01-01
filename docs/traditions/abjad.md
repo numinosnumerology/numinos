@@ -43,12 +43,12 @@ The sequence follows the archaic ḥabāʼī letter order (ابجد هوز حط�
 - **Hamza forms**: أ إ آ ء all resolve to alif's value (1) per classical usage.
 - **No reduction in classical usage**: words are summed directly; the full total is the reading. NUMINOS also reports the digital root for cross-tradition comparison, clearly separated from the classical total.
 
-## API endpoint
+## API
+
+MCP tool `calculate_abjad`:
 
 ```json
-{"endpoint": "gematria", "text": "بسم الله"}
+{"name": "calculate_abjad", "arguments": {"text": "بسم الله"}}
 ```
 
-The `gematria` endpoint detects Arabic script and applies Abjad values automatically; results include the classical total, per-letter breakdown, and digital root.
-
-MCP tools: `calculate_abjad`.
+Returns the `total` (168 here), `reduced` and a `breakdown` per letter. The REST endpoint `gematria` returns 0 for Arabic text. REST has no endpoint for this tradition.

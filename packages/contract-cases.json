@@ -92,13 +92,13 @@
     "targetYear": 2027
    },
    "result": {
-    "personalYear": 4,
-    "master": false,
-    "universalYear": 2,
+    "personalYear": 22,
+    "master": true,
+    "universalYear": 11,
     "breakdown": {
      "birthMonth": 5,
      "birthDay": 6,
-     "currentYear": 2
+     "currentYear": 11
     }
    }
   },
@@ -334,7 +334,8 @@
      "birthDate": "1990-05-15",
      "birthTime": "14:30",
      "birthLatitude": 40.7128,
-     "birthLongitude": -74.006
+     "birthLongitude": -74.006,
+     "birthTimezone": "America/New_York"
     }
    ],
    "request": {
@@ -342,7 +343,8 @@
     "birthDate": "1990-05-15",
     "birthTime": "14:30",
     "birthLatitude": 40.7128,
-    "birthLongitude": -74.006
+    "birthLongitude": -74.006,
+    "birthTimezone": "America/New_York"
    }
   },
   {
@@ -352,7 +354,8 @@
      "birthDate": "1990-05-15",
      "birthTime": "14:30",
      "birthLatitude": 40.7128,
-     "birthLongitude": -74.006
+     "birthLongitude": -74.006,
+     "birthTimezone": "America/New_York"
     }
    ],
    "request": {
@@ -360,7 +363,8 @@
     "birthDate": "1990-05-15",
     "birthTime": "14:30",
     "birthLatitude": 40.7128,
-    "birthLongitude": -74.006
+    "birthLongitude": -74.006,
+    "birthTimezone": "America/New_York"
    }
   },
   {
@@ -370,7 +374,8 @@
      "birthDate": "1990-05-15",
      "birthTime": "14:30",
      "birthLatitude": 40.7128,
-     "birthLongitude": -74.006
+     "birthLongitude": -74.006,
+     "birthTimezone": "America/New_York"
     }
    ],
    "request": {
@@ -378,7 +383,8 @@
     "birthDate": "1990-05-15",
     "birthTime": "14:30",
     "birthLatitude": 40.7128,
-    "birthLongitude": -74.006
+    "birthLongitude": -74.006,
+    "birthTimezone": "America/New_York"
    }
   },
   {
@@ -726,7 +732,8 @@
     "birthDate": "1990-05-15",
     "birthTime": "24:00",
     "birthLatitude": 1,
-    "birthLongitude": 1
+    "birthLongitude": 1,
+    "birthTimezone": "UTC"
    },
    "field": "birthTime"
   },
@@ -736,7 +743,8 @@
     "birthDate": "1990-05-15",
     "birthTime": "9:30",
     "birthLatitude": 1,
-    "birthLongitude": 1
+    "birthLongitude": 1,
+    "birthTimezone": "UTC"
    },
    "field": "birthTime"
   },
@@ -746,7 +754,8 @@
     "birthDate": "1990-05-15",
     "birthTime": "14:30",
     "birthLatitude": 90.1,
-    "birthLongitude": 1
+    "birthLongitude": 1,
+    "birthTimezone": "UTC"
    },
    "field": "birthLatitude"
   },
@@ -756,7 +765,8 @@
     "birthDate": "1990-05-15",
     "birthTime": "14:30",
     "birthLatitude": 1,
-    "birthLongitude": -181
+    "birthLongitude": -181,
+    "birthTimezone": "UTC"
    },
    "field": "birthLongitude"
   },
@@ -778,7 +788,8 @@
     "birthTime": "14:30",
     "birthLatitude": 1,
     "birthLongitude": 1,
-    "ayanamsaName": "Lahiri"
+    "ayanamsaName": "Lahiri",
+    "birthTimezone": "UTC"
    },
    "field": "ayanamsaName"
   },
@@ -789,7 +800,8 @@
     "birthTime": "14:30",
     "birthLatitude": 1,
     "birthLongitude": 1,
-    "houseSystem": "koch"
+    "houseSystem": "koch",
+    "birthTimezone": "UTC"
    },
    "field": "houseSystem"
   },
@@ -800,9 +812,32 @@
     "birthTime": "14:30",
     "birthLatitude": 1,
     "birthLongitude": 1,
-    "nodeType": "mean "
+    "nodeType": "mean ",
+    "birthTimezone": "UTC"
    },
    "field": "nodeType"
+  },
+  {
+   "method": "ephemeris",
+   "args": {
+    "birthDate": "1990-05-15",
+    "birthTime": "14:30",
+    "birthLatitude": 1,
+    "birthLongitude": 1,
+    "birthTimezone": null
+   },
+   "field": "birthTimezone"
+  },
+  {
+   "method": "ephemeris",
+   "args": {
+    "birthDate": "1990-05-15",
+    "birthTime": "14:30",
+    "birthLatitude": 1,
+    "birthLongitude": 1,
+    "birthTimezone": "Nope/Zone"
+   },
+   "field": "birthTimezone"
   }
  ]
 }

@@ -27,6 +27,21 @@ console.log(lifePath.reduced); // 3
 
 Every one of the 17 REST endpoints has a typed method: `lifePath`, `destiny`, `soulUrge`, `personality`, `birthday`, `personalYear`, `karmicDebt`, `masterNumbers`, `pinnacles`, `chaldean`, `gematria`, `loShuGrid`, `vortex`, `fullProfile`, `ephemeris`, `panchanga`, `chartD1`. For anything newer, use `client.call(endpoint, params)`.
 
+Astrology methods need the birth place's time zone:
+
+```typescript
+const chart = await client.chartD1({
+  birthDate: "1990-05-15",
+  birthTime: "14:30",
+  birthLatitude: 40.7128,
+  birthLongitude: -74.006,
+  birthTimezone: "America/New_York",
+});
+```
+
+Some astrology results are currently wrong, including the ascendant and houses. Read [known wrong results](https://github.com/numinosnumerology/numinos/blob/main/docs/verification.md) first.
+
+
 ## Results are typed
 
 Every documented field has a type, so your editor completes `lifePath.breakdown.year` and `tsc` catches a wrong name. Ephemeris, panchanga and chart results stay `Record<string, unknown>` until the API publishes their field names.

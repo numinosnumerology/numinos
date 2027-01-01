@@ -32,14 +32,12 @@ A 60-year cycle (5 elements x 12 animals) beginning in 1027 CE; the current Rabj
 
 Each fluctuates annually, computed from birth data plus current year. The five are computed as a set: traditions read Lungta (fortune) as the one to watch when it dips below the others.
 
-## API endpoint
+## API
+
+MCP tool `calculate_tibetan`:
 
 ```json
-{"endpoint": "full-profile", "fullName": "Tenzin", "birthDate": "1987-06-21"}
+{"name": "calculate_tibetan", "arguments": {"birthDate": "1987-06-21"}}
 ```
 
-Tibetan results appear in the `traditions.tibetan` block: birth Mewa (with color/element), Rabjung year (element + animal), the five forces with current-year values, Parkha trigram, and Nidana link.
-
-MCP tools: `calculate_tibetan`.
-
-> Note: examples in this page illustrate the documented output shape and have not been independently verified against live API output yet.
+Returns the birth Mewa, year element and animal, forces, Parkha and Nidana. REST has no endpoint for this tradition.

@@ -37,6 +37,21 @@ async with AsyncNuminosClient(api_key) as client:
 
 Every one of the 17 REST endpoints has a typed method: `life_path`, `destiny`, `soul_urge`, `personality`, `birthday`, `personal_year`, `karmic_debt`, `master_numbers`, `pinnacles`, `chaldean`, `gematria`, `lo_shu_grid`, `vortex`, `full_profile`, `ephemeris`, `panchanga`, `chart_d1`.
 
+Astrology methods need the birth place's time zone:
+
+```python
+chart = client.chart_d1(
+    "1990-05-15",
+    birth_time="14:30",
+    birth_latitude=40.7128,
+    birth_longitude=-74.006,
+    birth_timezone="America/New_York",
+)
+```
+
+Some astrology results are currently wrong, including the ascendant and houses. Read [known wrong results](https://github.com/numinosnumerology/numinos/blob/main/docs/verification.md) first.
+
+
 ## Typed, and the connection is reused
 
 The package ships `py.typed`: editors complete result fields, and mypy or pyright catch a wrong name. One client keeps its connections open and can be shared between threads. Close it with `with NuminosClient(key) as client:` or `client.close()` (`aclose()` for async; create one async client per event loop).

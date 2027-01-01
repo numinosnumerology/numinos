@@ -68,7 +68,7 @@ The MCP tool `get_citation` returns the citation text and links. It needs a key.
 | A numerology API | 17 REST endpoints covering 16 traditions, from $0.04 per call |
 | Vedic astrology data | Planet positions, panchanga and the D1 birth chart |
 | A numerology MCP server | 46 tools, 38 resources and 5 prompts |
-| Results across several traditions | `full-profile` calculates all 16 in one call |
+| Results across several traditions | The MCP tool `calculate_full_profile` calculates all 16 in one call |
 | A way to check a result | The `verify_calculation` and `compare_readings` tools |
 | An agent that pays for its own calls | Prepaid keys, HTTP 402 recharge and a spending limit |
 

@@ -24,7 +24,13 @@ No version can be published until every benchmark has passed against the live AP
 python3 benchmarks/run_eval.py --record --update-verified
 ```
 
-If a benchmark fails, find out which side is wrong before changing the expected value.
+The command marks each vector as verified or not, in both directions. If a benchmark fails, find out which side is wrong before changing the expected value. The ones that fail now are listed in [docs/verification.md](docs/verification.md).
+
+Then check that REST and MCP agree:
+
+```bash
+python3 benchmarks/check_parity.py
+```
 
 ## Each release
 

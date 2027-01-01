@@ -76,7 +76,7 @@ Both SDKs are typed, refuse impossible input before it costs a call, and never r
 | East Asia and Himalaya | [Chinese](docs/traditions/chinese.md), [Tibetan](docs/traditions/tibetan.md) |
 | Mesoamerica | [Mayan calendar](docs/traditions/mayan.md) |
 
-`full-profile` calculates all 16 in one call. Two more pages cover [timing cycles](docs/traditions/timing.md) and [comparing results across traditions](docs/traditions/synthesis.md).
+The MCP tool `calculate_full_profile` calculates all 16 in one call; the REST endpoint `full-profile` returns the eleven core calculations. Two more pages cover [timing cycles](docs/traditions/timing.md) and [comparing results across traditions](docs/traditions/synthesis.md).
 
 ## Endpoint table
 
@@ -96,9 +96,9 @@ Both SDKs are typed, refuse impossible input before it costs a call, and never r
 | `vortex` | `number` |
 | `pinnacles` | `birthDate` |
 | `full-profile` | `fullName`, `birthDate` |
-| `ephemeris` | `birthDate`, `birthTime`, `birthLatitude`, `birthLongitude` |
-| `panchanga` | `birthDate`, `birthTime`, `birthLatitude`, `birthLongitude` |
-| `chart-d1` | `birthDate`, `birthTime`, `birthLatitude`, `birthLongitude` |
+| `ephemeris` | `birthDate`, `birthTime`, `birthLatitude`, `birthLongitude`, `birthTimezone` |
+| `panchanga` | `birthDate`, `birthTime`, `birthLatitude`, `birthLongitude`, `birthTimezone` |
+| `chart-d1` | `birthDate`, `birthTime`, `birthLatitude`, `birthLongitude`, `birthTimezone` |
 
 All requests are `POST` to `https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api` with `{"endpoint": "<name>", ...params}`. Add `"compact": true` for [shorter field names](docs/compact-mode.md).
 
@@ -138,11 +138,12 @@ Connect Cursor (`.cursor/mcp.json`); Claude Desktop, VS Code and Windsurf use sl
 | [docs/get-a-key.md](docs/get-a-key.md) | Which key to choose, where to buy it, what each refusal means |
 | [docs/authentication.md](docs/authentication.md) | Human keys vs agent keys, key lifecycle |
 | [docs/endpoints.md](docs/endpoints.md) | All 17 endpoints with request/response examples |
+| [docs/verification.md](docs/verification.md) | What was checked against the live API, and what is currently wrong |
 | [docs/errors-and-limits.md](docs/errors-and-limits.md) | Error table, retry policy, rate limits |
 | [docs/data-handling.md](docs/data-handling.md) | What the SDKs send, and what to check before sending personal data |
 | [docs/agent-payments.md](docs/agent-payments.md) | The complete HTTP 402 protocol |
 | [docs/mcp.md](docs/mcp.md) | MCP clients, tool catalog, JSON-RPC examples |
-| [docs/compact-mode.md](docs/compact-mode.md) | Token optimization for LLM workloads |
+| [docs/compact-mode.md](docs/compact-mode.md) | Shorter field names, with measured savings |
 | [docs/traditions/](docs/traditions/) | One page per tradition, plus timing and synthesis |
 | [docs/citing-numinos.md](docs/citing-numinos.md) | Attribution for LLMs and publications |
 | [examples/](examples/) | Runnable TypeScript and Python examples |

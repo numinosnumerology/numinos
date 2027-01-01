@@ -4,7 +4,7 @@ They describe full mode. With ``compact=True`` the API shortens field names
 (``reduced`` becomes ``r``), so these types do not apply.
 """
 
-from typing import Any, Dict, List, Optional, TypedDict
+from typing import Dict, List, Optional, TypedDict
 
 
 class DateBreakdown(TypedDict):
@@ -51,14 +51,27 @@ class PersonalYearResult(TypedDict):
     breakdown: PersonalYearBreakdown
 
 
+class KarmicDebt(TypedDict):
+    number: int
+    #: Where the debt was found: the Life Path or the Birthday.
+    source: str
+    reducesTo: int
+
+
 class KarmicDebtResult(TypedDict):
     hasKarmicDebt: bool
-    debts: List[int]
+    debts: List[KarmicDebt]
     lifePath: int
 
 
+class MasterNumber(TypedDict):
+    number: int
+    #: Where it was found: the Life Path or the Expression (Destiny).
+    source: str
+
+
 class MasterNumbersResult(TypedDict):
-    masters: List[int]
+    masters: List[MasterNumber]
     lifePath: int
     expression: int
 
@@ -67,9 +80,19 @@ class SimpleGematria(TypedDict):
     total: int
 
 
+class CharValue(TypedDict):
+    char: str
+    value: int
+
+
+class HebrewGematria(TypedDict):
+    total: int
+    breakdown: List[CharValue]
+
+
 class GematriaResult(TypedDict):
     #: None when the text has no Hebrew letters.
-    hebrew: Optional[Dict[str, Any]]
+    hebrew: Optional[HebrewGematria]
     simple: SimpleGematria
     digitalRoot: int
 
@@ -102,6 +125,222 @@ class PinnaclesResult(TypedDict):
     pinnacles: List[LifeCycle]
     challenges: List[LifeCycle]
     lifePath: int
+
+
+class FullProfileResult(TypedDict):
+    """Each block is the result of the single endpoint of that name."""
+
+    lifePath: LifePathResult
+    destiny: NameResult
+    soulUrge: NameResult
+    personality: NameResult
+    chaldean: NameResult
+    birthday: BirthdayResult
+    personalYear: PersonalYearResult
+    karmicDebt: KarmicDebtResult
+    masterNumbers: MasterNumbersResult
+    loShuGrid: LoShuGridResult
+    pinnacles: PinnaclesResult
+
+
+# --- Astrology. Times are ISO 8601 in UTC, angles are degrees from 0 to 360. ---
+
+
+class PlanetPosition(TypedDict):
+    #: ``Sun`` to ``Pluto``.
+    body: str
+    longitude: float
+    latitude: float
+    distanceAu: float
+    retrograde: bool
+    #: ``Aries`` to ``Pisces``.
+    sign: str
+    #: Degrees into the sign, 0 to 30.
+    signDegree: float
+
+
+class LunarNodes(TypedDict):
+    rahu: float
+    ketu: float
+
+
+class Nakshatra(TypedDict):
+    #: Starts at 0: 0 is Ashwini, 26 is Revati.
+    index: int
+    name: str
+    ruler: str
+    deity: str
+    pada: int
+
+
+class MoonNakshatra(Nakshatra):
+    moonLongitudeSidereal: float
+    moonLongitudeTropical: float
+
+
+class Tithi(TypedDict):
+    #: Starts at 1: 1 to 15 are the waxing half, 16 to 30 the waning half.
+    index: int
+    name: str
+    paksha: str
+    fraction: float
+
+
+class SunTimes(TypedDict):
+    """All None where the sun does not rise or set that day."""
+
+    sunrise: Optional[str]
+    sunset: Optional[str]
+    nextSunrise: Optional[str]
+    dayLengthHours: Optional[float]
+
+
+class Location(TypedDict):
+    latitude: float
+    longitude: float
+
+
+class Ayanamsa(TypedDict):
+    name: str
+    degrees: float
+    description: str
+
+
+class Preferences(TypedDict):
+    ayanamsaName: str
+    houseSystem: str
+    nodeType: str
+
+
+#: Read the true node with ``result["nodes"]["true"]``.
+NodePositions = TypedDict("NodePositions", {"mean": LunarNodes, "true": LunarNodes})
+
+
+class MoonPhase(TypedDict):
+    phaseName: str
+    phaseAngle: float
+    illumination: float
+    fraction: float
+    daysIntoLunation: float
+    nextNewMoon: str
+    nextFullMoon: str
+
+
+class Houses(TypedDict):
+    """Sidereal longitudes. ``cusps`` holds houses 1 to 12."""
+
+    system: str
+    ascendant: float
+    midheaven: float
+    cusps: List[float]
+
+
+class EphemerisResult(TypedDict):
+    timestampUtc: str
+    location: Location
+    ayanamsa: Ayanamsa
+    preferences: Preferences
+    tropical: List[PlanetPosition]
+    sidereal: List[PlanetPosition]
+    nodes: NodePositions
+    nakshatra: MoonNakshatra
+    phase: MoonPhase
+    tithi: Tithi
+    houses: Houses
+    sunTimes: SunTimes
+    precision: str
+    engineVersion: str
+
+
+class TimeSpan(TypedDict):
+    start: str
+    end: str
+
+
+class Vara(TypedDict):
+    #: Starts at 0, which is Sunday.
+    index: int
+    name: str
+    lord: str
+
+
+class Yoga(TypedDict):
+    #: Starts at 0.
+    index: int
+    name: str
+    fraction: float
+
+
+class Karana(TypedDict):
+    #: Starts at 0.
+    index: int
+    name: str
+
+
+class Hora(TypedDict):
+    planetaryHour: str
+    hourIndex: int
+    isDay: bool
+
+
+class Kaalas(TypedDict):
+    rahu: Optional[TimeSpan]
+    yamaganda: Optional[TimeSpan]
+    gulika: Optional[TimeSpan]
+    abhijit: Optional[TimeSpan]
+
+
+class PanchangaResult(SunTimes):
+    vara: Vara
+    tithi: Tithi
+    nakshatra: Nakshatra
+    yoga: Yoga
+    karana: Karana
+    #: None at night, and where the sun does not rise or set that day.
+    hora: Optional[Hora]
+    kaalas: Kaalas
+    note: str
+
+
+class Ascendant(TypedDict):
+    longitude: float
+    sign: str
+    element: str
+    modality: str
+    lord: str
+
+
+class Midheaven(TypedDict):
+    longitude: float
+    sign: str
+
+
+class Placement(TypedDict):
+    body: str
+    longitude: float
+    sign: str
+    signDegree: float
+    #: 1 to 12.
+    house: int
+    retrograde: bool
+    #: Starts at 0, as in ``Nakshatra["index"]``.
+    nakshatra: int
+    pada: int
+
+
+class ChartD1Result(TypedDict):
+    """Sidereal (Vedic) chart."""
+
+    available: bool
+    ascendant: Ascendant
+    midheaven: Midheaven
+    houseSystem: str
+    placements: List[Placement]
+    #: The bodies in each house, under the keys ``"1"`` to ``"12"``.
+    houseOccupancy: Dict[str, List[str]]
+    dominantElement: str
+    dominantModality: str
+    note: str
 
 
 # --- Agent payments. The API marks no response field as required, so neither do we. ---

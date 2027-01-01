@@ -33,12 +33,14 @@ The 24-rune Elder Futhark alphabet, ordered f-u-th-a-r-k, carries numerological 
 - Aett placement — which life-cycle domain a personal number falls in.
 - Cross-references with Western tradition numbers.
 
-## API endpoint
+## API
+
+MCP tool `calculate_runic`:
 
 ```json
-{"endpoint": "full-profile", "fullName": "Erik Red", "birthDate": "0950-01-01"}
+{"name": "calculate_runic", "arguments": {"text": "Erik Red"}}
 ```
 
-Runic results appear in the `traditions.runic` block: rune, position, aett, and meaning per core number.
+Returns one rune per letter with its position, and the total. REST has no endpoint for this tradition.
 
-MCP tools: `calculate_runic`.
+> **Known issue:** T, D, E and O map to the wrong runes, and "th" and "ng" are not read as one rune. Details: [verification](../verification.md#known-wrong-results).

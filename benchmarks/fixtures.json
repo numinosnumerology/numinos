@@ -1,4 +1,3516 @@
 {
-  "_description": "Recorded API responses for --mocked benchmark runs (CI). Populated by running a live pass: NUMINOS_API_KEY=nmk_... python3 benchmarks/run_eval.py --record. Keys are vector ids; each holds the raw status + response the API returned. Contains no secrets.",
-  "_note": "This file starts empty. CI's mocked run is a no-op (all vectors SKIP) until a live pass has recorded fixtures. Do not hand-edit responses."
+ "life-path-karmic-19": {
+  "status": 200,
+  "response": {
+   "endpoint": "life-path",
+   "input": {
+    "birthDate": "1970-02-27"
+   },
+   "result": {
+    "reduced": 1,
+    "master": false,
+    "breakdown": {
+     "year": 8,
+     "month": 2,
+     "day": 9
+    }
+   }
+  }
+ },
+ "life-path-basic": {
+  "status": 200,
+  "response": {
+   "endpoint": "life-path",
+   "input": {
+    "birthDate": "1990-05-15"
+   },
+   "result": {
+    "reduced": 3,
+    "master": false,
+    "breakdown": {
+     "year": 1,
+     "month": 5,
+     "day": 6
+    }
+   }
+  }
+ },
+ "life-path-leap-day": {
+  "status": 200,
+  "response": {
+   "endpoint": "life-path",
+   "input": {
+    "birthDate": "2000-02-29"
+   },
+   "result": {
+    "reduced": 6,
+    "master": false,
+    "breakdown": {
+     "year": 2,
+     "month": 2,
+     "day": 11
+    }
+   }
+  }
+ },
+ "destiny-q-without-u": {
+  "status": 200,
+  "response": {
+   "endpoint": "destiny",
+   "input": {
+    "fullName": "Qin"
+   },
+   "result": {
+    "total": 22,
+    "reduced": 22,
+    "breakdown": [
+     {
+      "letter": "q",
+      "value": 8
+     },
+     {
+      "letter": "i",
+      "value": 9
+     },
+     {
+      "letter": "n",
+      "value": 5
+     }
+    ],
+    "master": true
+   }
+  }
+ },
+ "destiny-basic": {
+  "status": 200,
+  "response": {
+   "endpoint": "destiny",
+   "input": {
+    "fullName": "Ada Lovelace"
+   },
+   "result": {
+    "total": 36,
+    "reduced": 9,
+    "breakdown": [
+     {
+      "letter": "a",
+      "value": 1
+     },
+     {
+      "letter": "d",
+      "value": 4
+     },
+     {
+      "letter": "a",
+      "value": 1
+     },
+     {
+      "letter": "l",
+      "value": 3
+     },
+     {
+      "letter": "o",
+      "value": 6
+     },
+     {
+      "letter": "v",
+      "value": 4
+     },
+     {
+      "letter": "e",
+      "value": 5
+     },
+     {
+      "letter": "l",
+      "value": 3
+     },
+     {
+      "letter": "a",
+      "value": 1
+     },
+     {
+      "letter": "c",
+      "value": 3
+     },
+     {
+      "letter": "e",
+      "value": 5
+     }
+    ],
+    "master": false
+   }
+  }
+ },
+ "soul-urge-y-as-consonant": {
+  "status": 200,
+  "response": {
+   "endpoint": "soul-urge",
+   "input": {
+    "fullName": "Mary Young"
+   },
+   "result": {
+    "total": 17,
+    "reduced": 8,
+    "breakdown": [
+     {
+      "letter": "a",
+      "value": 1
+     },
+     {
+      "letter": "y",
+      "value": 7
+     },
+     {
+      "letter": "o",
+      "value": 6
+     },
+     {
+      "letter": "u",
+      "value": 3
+     }
+    ],
+    "master": false
+   }
+  }
+ },
+ "soul-urge-basic": {
+  "status": 200,
+  "response": {
+   "endpoint": "soul-urge",
+   "input": {
+    "fullName": "Ada Lovelace"
+   },
+   "result": {
+    "total": 19,
+    "reduced": 1,
+    "breakdown": [
+     {
+      "letter": "a",
+      "value": 1
+     },
+     {
+      "letter": "a",
+      "value": 1
+     },
+     {
+      "letter": "o",
+      "value": 6
+     },
+     {
+      "letter": "e",
+      "value": 5
+     },
+     {
+      "letter": "a",
+      "value": 1
+     },
+     {
+      "letter": "e",
+      "value": 5
+     }
+    ],
+    "master": false
+   }
+  }
+ },
+ "personality-basic": {
+  "status": 200,
+  "response": {
+   "endpoint": "personality",
+   "input": {
+    "fullName": "Ada Lovelace"
+   },
+   "result": {
+    "total": 17,
+    "reduced": 8,
+    "breakdown": [
+     {
+      "letter": "d",
+      "value": 4
+     },
+     {
+      "letter": "l",
+      "value": 3
+     },
+     {
+      "letter": "v",
+      "value": 4
+     },
+     {
+      "letter": "l",
+      "value": 3
+     },
+     {
+      "letter": "c",
+      "value": 3
+     }
+    ],
+    "master": false
+   }
+  }
+ },
+ "birthday-master-22": {
+  "status": 200,
+  "response": {
+   "endpoint": "birthday",
+   "input": {
+    "birthDate": "1985-12-22"
+   },
+   "result": {
+    "day": 22,
+    "reduced": 22,
+    "master": true
+   }
+  }
+ },
+ "personal-year-explicit-target": {
+  "status": 200,
+  "response": {
+   "endpoint": "personal-year",
+   "input": {
+    "birthDate": "1990-05-15",
+    "targetYear": 2027
+   },
+   "result": {
+    "personalYear": 22,
+    "master": true,
+    "universalYear": 11,
+    "breakdown": {
+     "birthMonth": 5,
+     "birthDay": 6,
+     "currentYear": 11
+    }
+   }
+  }
+ },
+ "chaldean-no-nine-values": {
+  "status": 200,
+  "response": {
+   "endpoint": "chaldean",
+   "input": {
+    "fullName": "Ada Lovelace"
+   },
+   "result": {
+    "total": 39,
+    "reduced": 3,
+    "breakdown": [
+     {
+      "letter": "a",
+      "value": 1
+     },
+     {
+      "letter": "d",
+      "value": 4
+     },
+     {
+      "letter": "a",
+      "value": 1
+     },
+     {
+      "letter": "l",
+      "value": 3
+     },
+     {
+      "letter": "o",
+      "value": 7
+     },
+     {
+      "letter": "v",
+      "value": 6
+     },
+     {
+      "letter": "e",
+      "value": 5
+     },
+     {
+      "letter": "l",
+      "value": 3
+     },
+     {
+      "letter": "a",
+      "value": 1
+     },
+     {
+      "letter": "c",
+      "value": 3
+     },
+     {
+      "letter": "e",
+      "value": 5
+     }
+    ],
+    "master": false
+   }
+  }
+ },
+ "karmic-debt-13-present": {
+  "status": 200,
+  "response": {
+   "endpoint": "karmic-debt",
+   "input": {
+    "birthDate": "1975-04-13",
+    "fullName": "Test Person"
+   },
+   "result": {
+    "hasKarmicDebt": true,
+    "debts": [
+     {
+      "number": 13,
+      "source": "Birthday",
+      "reducesTo": 4
+     }
+    ],
+    "lifePath": 3
+   }
+  }
+ },
+ "karmic-debt-clean": {
+  "status": 200,
+  "response": {
+   "endpoint": "karmic-debt",
+   "input": {
+    "birthDate": "1990-05-15",
+    "fullName": "Ada Lovelace"
+   },
+   "result": {
+    "hasKarmicDebt": false,
+    "debts": [],
+    "lifePath": 3
+   }
+  }
+ },
+ "master-numbers-scope": {
+  "status": 200,
+  "response": {
+   "endpoint": "master-numbers",
+   "input": {
+    "birthDate": "1968-11-22",
+    "fullName": "Test Master"
+   },
+   "result": {
+    "masters": [],
+    "lifePath": 3,
+    "expression": 5
+   }
+  }
+ },
+ "gematria-hello": {
+  "status": 200,
+  "response": {
+   "endpoint": "gematria",
+   "input": {
+    "text": "hello"
+   },
+   "result": {
+    "hebrew": null,
+    "simple": {
+     "total": 52
+    },
+    "digitalRoot": 7
+   }
+  }
+ },
+ "lo-shu-grid-missing-numbers": {
+  "status": 200,
+  "response": {
+   "endpoint": "lo-shu-grid",
+   "input": {
+    "birthDate": "1990-05-15"
+   },
+   "result": {
+    "counts": {
+     "1": 2,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 2,
+     "6": 0,
+     "7": 0,
+     "8": 0,
+     "9": 2
+    },
+    "grid": [
+     [
+      {
+       "number": 4,
+       "count": 0,
+       "present": false
+      },
+      {
+       "number": 9,
+       "count": 2,
+       "present": true
+      },
+      {
+       "number": 2,
+       "count": 0,
+       "present": false
+      }
+     ],
+     [
+      {
+       "number": 3,
+       "count": 0,
+       "present": false
+      },
+      {
+       "number": 5,
+       "count": 2,
+       "present": true
+      },
+      {
+       "number": 7,
+       "count": 0,
+       "present": false
+      }
+     ],
+     [
+      {
+       "number": 8,
+       "count": 0,
+       "present": false
+      },
+      {
+       "number": 1,
+       "count": 2,
+       "present": true
+      },
+      {
+       "number": 6,
+       "count": 0,
+       "present": false
+      }
+     ]
+    ]
+   }
+  }
+ },
+ "vortex-9-fixed-point": {
+  "status": 200,
+  "response": {
+   "endpoint": "vortex",
+   "input": {
+    "number": 9
+   },
+   "result": {
+    "root": 9,
+    "circuit": [
+     9
+    ],
+    "threeSixNine": true
+   }
+  }
+ },
+ "vortex-non-member": {
+  "status": 200,
+  "response": {
+   "endpoint": "vortex",
+   "input": {
+    "number": 14
+   },
+   "result": {
+    "root": 5,
+    "circuit": [
+     5,
+     1,
+     2,
+     4,
+     8,
+     7
+    ],
+    "threeSixNine": false
+   }
+  }
+ },
+ "pinnacles-first": {
+  "status": 200,
+  "response": {
+   "endpoint": "pinnacles",
+   "input": {
+    "birthDate": "1990-05-15"
+   },
+   "result": {
+    "pinnacles": [
+     {
+      "number": 11,
+      "startAge": 0,
+      "endAge": 33
+     },
+     {
+      "number": 7,
+      "startAge": 34,
+      "endAge": 42
+     },
+     {
+      "number": 9,
+      "startAge": 43,
+      "endAge": 51
+     },
+     {
+      "number": 6,
+      "startAge": 52,
+      "endAge": null
+     }
+    ],
+    "challenges": [
+     {
+      "number": 1,
+      "startAge": 0,
+      "endAge": 33
+     },
+     {
+      "number": 5,
+      "startAge": 34,
+      "endAge": 42
+     },
+     {
+      "number": 4,
+      "startAge": 43,
+      "endAge": 51
+     },
+     {
+      "number": 4,
+      "startAge": 52,
+      "endAge": null
+     }
+    ],
+    "lifePath": 3
+   }
+  }
+ },
+ "full-profile-consistency": {
+  "status": 200,
+  "response": {
+   "endpoint": "full-profile",
+   "input": {
+    "fullName": "Ada Lovelace",
+    "birthDate": "1815-12-10"
+   },
+   "result": {
+    "lifePath": {
+     "reduced": 1,
+     "master": false,
+     "breakdown": {
+      "year": 6,
+      "month": 3,
+      "day": 1
+     }
+    },
+    "destiny": {
+     "total": 36,
+     "reduced": 9,
+     "breakdown": [
+      {
+       "letter": "a",
+       "value": 1
+      },
+      {
+       "letter": "d",
+       "value": 4
+      },
+      {
+       "letter": "a",
+       "value": 1
+      },
+      {
+       "letter": "l",
+       "value": 3
+      },
+      {
+       "letter": "o",
+       "value": 6
+      },
+      {
+       "letter": "v",
+       "value": 4
+      },
+      {
+       "letter": "e",
+       "value": 5
+      },
+      {
+       "letter": "l",
+       "value": 3
+      },
+      {
+       "letter": "a",
+       "value": 1
+      },
+      {
+       "letter": "c",
+       "value": 3
+      },
+      {
+       "letter": "e",
+       "value": 5
+      }
+     ],
+     "master": false
+    },
+    "soulUrge": {
+     "total": 19,
+     "reduced": 1,
+     "breakdown": [
+      {
+       "letter": "a",
+       "value": 1
+      },
+      {
+       "letter": "a",
+       "value": 1
+      },
+      {
+       "letter": "o",
+       "value": 6
+      },
+      {
+       "letter": "e",
+       "value": 5
+      },
+      {
+       "letter": "a",
+       "value": 1
+      },
+      {
+       "letter": "e",
+       "value": 5
+      }
+     ],
+     "master": false
+    },
+    "personality": {
+     "total": 17,
+     "reduced": 8,
+     "breakdown": [
+      {
+       "letter": "d",
+       "value": 4
+      },
+      {
+       "letter": "l",
+       "value": 3
+      },
+      {
+       "letter": "v",
+       "value": 4
+      },
+      {
+       "letter": "l",
+       "value": 3
+      },
+      {
+       "letter": "c",
+       "value": 3
+      }
+     ],
+     "master": false
+    },
+    "chaldean": {
+     "total": 39,
+     "reduced": 3,
+     "breakdown": [
+      {
+       "letter": "a",
+       "value": 1
+      },
+      {
+       "letter": "d",
+       "value": 4
+      },
+      {
+       "letter": "a",
+       "value": 1
+      },
+      {
+       "letter": "l",
+       "value": 3
+      },
+      {
+       "letter": "o",
+       "value": 7
+      },
+      {
+       "letter": "v",
+       "value": 6
+      },
+      {
+       "letter": "e",
+       "value": 5
+      },
+      {
+       "letter": "l",
+       "value": 3
+      },
+      {
+       "letter": "a",
+       "value": 1
+      },
+      {
+       "letter": "c",
+       "value": 3
+      },
+      {
+       "letter": "e",
+       "value": 5
+      }
+     ],
+     "master": false
+    },
+    "birthday": {
+     "day": 10,
+     "reduced": 1,
+     "master": false
+    },
+    "personalYear": {
+     "personalYear": 6,
+     "master": false,
+     "universalYear": 11,
+     "breakdown": {
+      "birthMonth": 3,
+      "birthDay": 1,
+      "currentYear": 11
+     }
+    },
+    "karmicDebt": {
+     "hasKarmicDebt": false,
+     "debts": [],
+     "lifePath": 1
+    },
+    "masterNumbers": {
+     "masters": [],
+     "lifePath": 1,
+     "expression": 9
+    },
+    "loShuGrid": {
+     "counts": {
+      "1": 4,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 1,
+      "6": 0,
+      "7": 0,
+      "8": 1,
+      "9": 0
+     },
+     "grid": [
+      [
+       {
+        "number": 4,
+        "count": 0,
+        "present": false
+       },
+       {
+        "number": 9,
+        "count": 0,
+        "present": false
+       },
+       {
+        "number": 2,
+        "count": 1,
+        "present": true
+       }
+      ],
+      [
+       {
+        "number": 3,
+        "count": 0,
+        "present": false
+       },
+       {
+        "number": 5,
+        "count": 1,
+        "present": true
+       },
+       {
+        "number": 7,
+        "count": 0,
+        "present": false
+       }
+      ],
+      [
+       {
+        "number": 8,
+        "count": 1,
+        "present": true
+       },
+       {
+        "number": 1,
+        "count": 4,
+        "present": true
+       },
+       {
+        "number": 6,
+        "count": 0,
+        "present": false
+       }
+      ]
+     ]
+    },
+    "pinnacles": {
+     "pinnacles": [
+      {
+       "number": 4,
+       "startAge": 0,
+       "endAge": 35
+      },
+      {
+       "number": 7,
+       "startAge": 36,
+       "endAge": 44
+      },
+      {
+       "number": 11,
+       "startAge": 45,
+       "endAge": 53
+      },
+      {
+       "number": 9,
+       "startAge": 54,
+       "endAge": null
+      }
+     ],
+     "challenges": [
+      {
+       "number": 2,
+       "startAge": 0,
+       "endAge": 35
+      },
+      {
+       "number": 5,
+       "startAge": 36,
+       "endAge": 44
+      },
+      {
+       "number": 3,
+       "startAge": 45,
+       "endAge": 53
+      },
+      {
+       "number": 3,
+       "startAge": 54,
+       "endAge": null
+      }
+     ],
+     "lifePath": 1
+    }
+   }
+  }
+ },
+ "ephemeris-sun-sign": {
+  "status": 200,
+  "response": {
+   "endpoint": "ephemeris",
+   "input": {
+    "birthDate": "1815-12-10",
+    "birthTime": "12:00",
+    "birthLatitude": 51.88,
+    "birthLongitude": 0.42
+   },
+   "result": {
+    "timestampUtc": "1815-12-10T12:00:00.000Z",
+    "location": {
+     "latitude": 51.88,
+     "longitude": 0.42
+    },
+    "ayanamsa": {
+     "name": "lahiri",
+     "degrees": 21.280557371663246,
+     "description": "Lahiri/Chitrapaksha"
+    },
+    "preferences": {
+     "ayanamsaName": "lahiri",
+     "houseSystem": "whole_sign",
+     "nodeType": "mean"
+    },
+    "tropical": [
+     {
+      "body": "Sun",
+      "longitude": 257.62842940378073,
+      "latitude": 0,
+      "distanceAu": 1,
+      "retrograde": false,
+      "sign": "Sagittarius",
+      "signDegree": 17.62842940378073
+     },
+     {
+      "body": "Moon",
+      "longitude": 5.149335538180594,
+      "latitude": -5.196266044879477,
+      "distanceAu": 0.0026757836973957316,
+      "retrograde": false,
+      "sign": "Aries",
+      "signDegree": 5.149335538180594
+     },
+     {
+      "body": "Mercury",
+      "longitude": 240.4708612285658,
+      "latitude": 1.1857479389913388,
+      "distanceAu": 1.2361056261703833,
+      "retrograde": false,
+      "sign": "Sagittarius",
+      "signDegree": 0.47086122856580914
+     },
+     {
+      "body": "Venus",
+      "longitude": 211.50142523190686,
+      "latitude": 2.603842860610395,
+      "distanceAu": 0.5729935146831163,
+      "retrograde": false,
+      "sign": "Scorpio",
+      "signDegree": 1.5014252319068646
+     },
+     {
+      "body": "Mars",
+      "longitude": 20.377380328854883,
+      "latitude": 0.4096889246929878,
+      "distanceAu": 0.7059052464729345,
+      "retrograde": false,
+      "sign": "Aries",
+      "signDegree": 20.377380328854883
+     },
+     {
+      "body": "Jupiter",
+      "longitude": 212.23748189338085,
+      "latitude": 1.1270053473721817,
+      "distanceAu": 6.096179818670602,
+      "retrograde": false,
+      "sign": "Scorpio",
+      "signDegree": 2.2374818933808456
+     },
+     {
+      "body": "Saturn",
+      "longitude": 308.5728058256184,
+      "latitude": -0.8392299184122064,
+      "distanceAu": 10.504720911017268,
+      "retrograde": false,
+      "sign": "Aquarius",
+      "signDegree": 8.572805825618389
+     },
+     {
+      "body": "Uranus",
+      "longitude": 247.7981265445917,
+      "latitude": 0.07663877710651167,
+      "distanceAu": 19.964239965504536,
+      "retrograde": false,
+      "sign": "Sagittarius",
+      "signDegree": 7.798126544591696
+     },
+     {
+      "body": "Neptune",
+      "longitude": 259.5689491003243,
+      "latitude": 1.328383026713193,
+      "distanceAu": 31.265233677151198,
+      "retrograde": false,
+      "sign": "Sagittarius",
+      "signDegree": 19.56894910032429
+     },
+     {
+      "body": "Pluto",
+      "longitude": 350.8884000377984,
+      "latitude": -15.57666906467494,
+      "distanceAu": 44.30517538265674,
+      "retrograde": false,
+      "sign": "Pisces",
+      "signDegree": 20.88840003779842
+     }
+    ],
+    "sidereal": [
+     {
+      "body": "Sun",
+      "longitude": 236.3478720321175,
+      "latitude": 0,
+      "distanceAu": 1,
+      "retrograde": false,
+      "sign": "Scorpio",
+      "signDegree": 26.347872032117493
+     },
+     {
+      "body": "Moon",
+      "longitude": 343.86877816651736,
+      "latitude": -5.196266044879477,
+      "distanceAu": 0.0026757836973957316,
+      "retrograde": false,
+      "sign": "Pisces",
+      "signDegree": 13.868778166517359
+     },
+     {
+      "body": "Mercury",
+      "longitude": 219.19030385690257,
+      "latitude": 1.1857479389913388,
+      "distanceAu": 1.2361056261703833,
+      "retrograde": false,
+      "sign": "Scorpio",
+      "signDegree": 9.190303856902574
+     },
+     {
+      "body": "Venus",
+      "longitude": 190.22086786024363,
+      "latitude": 2.603842860610395,
+      "distanceAu": 0.5729935146831163,
+      "retrograde": false,
+      "sign": "Libra",
+      "signDegree": 10.22086786024363
+     },
+     {
+      "body": "Mars",
+      "longitude": 359.09682295719165,
+      "latitude": 0.4096889246929878,
+      "distanceAu": 0.7059052464729345,
+      "retrograde": false,
+      "sign": "Pisces",
+      "signDegree": 29.096822957191648
+     },
+     {
+      "body": "Jupiter",
+      "longitude": 190.9569245217176,
+      "latitude": 1.1270053473721817,
+      "distanceAu": 6.096179818670602,
+      "retrograde": false,
+      "sign": "Libra",
+      "signDegree": 10.95692452171761
+     },
+     {
+      "body": "Saturn",
+      "longitude": 287.29224845395515,
+      "latitude": -0.8392299184122064,
+      "distanceAu": 10.504720911017268,
+      "retrograde": false,
+      "sign": "Capricorn",
+      "signDegree": 17.292248453955153
+     },
+     {
+      "body": "Uranus",
+      "longitude": 226.51756917292846,
+      "latitude": 0.07663877710651167,
+      "distanceAu": 19.964239965504536,
+      "retrograde": false,
+      "sign": "Scorpio",
+      "signDegree": 16.51756917292846
+     },
+     {
+      "body": "Neptune",
+      "longitude": 238.28839172866105,
+      "latitude": 1.328383026713193,
+      "distanceAu": 31.265233677151198,
+      "retrograde": false,
+      "sign": "Scorpio",
+      "signDegree": 28.288391728661054
+     },
+     {
+      "body": "Pluto",
+      "longitude": 329.6078426661352,
+      "latitude": -15.57666906467494,
+      "distanceAu": 44.30517538265674,
+      "retrograde": false,
+      "sign": "Aquarius",
+      "signDegree": 29.607842666135184
+     }
+    ],
+    "nodes": {
+     "mean": {
+      "rahu": 84.97437978800235,
+      "ketu": 264.97437978800235
+     },
+     "true": {
+      "rahu": 84.76547252763658,
+      "ketu": 264.7654725276366
+     }
+    },
+    "nakshatra": {
+     "index": 25,
+     "name": "Uttara Bhadrapada",
+     "ruler": "Saturn",
+     "deity": "Ahirbudhnya",
+     "pada": 4,
+     "moonLongitudeSidereal": 343.86877816651736,
+     "moonLongitudeTropical": 5.149335538180594
+    },
+    "phase": {
+     "phaseName": "First Quarter",
+     "phaseAngle": 107.51503348607702,
+     "illumination": 0.6510948045253804,
+     "fraction": 0.29865287079465835,
+     "daysIntoLunation": 8.819395137205188,
+     "nextNewMoon": "1815-12-30T14:53:46.961Z",
+     "nextFullMoon": "1815-12-16T12:54:16.580Z"
+    },
+    "tithi": {
+     "index": 9,
+     "name": "Navami",
+     "paksha": "Shukla",
+     "fraction": 0.9600755111999888
+    },
+    "houses": {
+     "system": "whole_sign",
+     "ascendant": 132.34446113112097,
+     "midheaven": 238.38780649451928,
+     "cusps": [
+      120,
+      150,
+      180,
+      210,
+      240,
+      270,
+      300,
+      330,
+      0,
+      30,
+      60,
+      90
+     ]
+    },
+    "sunTimes": {
+     "sunrise": "1815-12-10T07:54:15.863Z",
+     "sunset": "1815-12-10T15:47:50.204Z",
+     "nextSunrise": "1815-12-11T07:55:21.452Z",
+     "dayLengthHours": 7.8928725
+    },
+    "precision": "ephemeris-grade",
+    "engineVersion": "ephemeris-1.1"
+   }
+  }
+ },
+ "panchanga-returns-tithi": {
+  "status": 200,
+  "response": {
+   "endpoint": "panchanga",
+   "input": {
+    "birthDate": "1815-12-10",
+    "birthTime": "12:00",
+    "birthLatitude": 51.88,
+    "birthLongitude": 0.42
+   },
+   "result": {
+    "vara": {
+     "index": 0,
+     "name": "Sunday",
+     "lord": "Sun"
+    },
+    "tithi": {
+     "index": 9,
+     "name": "Navami",
+     "paksha": "Shukla",
+     "fraction": 0.9600755111999888
+    },
+    "nakshatra": {
+     "index": 25,
+     "name": "Uttara Bhadrapada",
+     "ruler": "Saturn",
+     "deity": "Ahirbudhnya",
+     "pada": 4
+    },
+    "yoga": {
+     "index": 19,
+     "name": "Shiva",
+     "fraction": 0.7083323706470983
+    },
+    "karana": {
+     "index": 17,
+     "name": "Kaulava"
+    },
+    "hora": {
+     "planetaryHour": "Mars",
+     "hourIndex": 7,
+     "isDay": true
+    },
+    "kaalas": {
+     "rahu": {
+      "start": "1815-12-10T14:48:38.412Z",
+      "end": "1815-12-10T15:47:50.204Z"
+     },
+     "yamaganda": {
+      "start": "1815-12-10T10:51:51.241Z",
+      "end": "1815-12-10T11:51:03.034Z"
+     },
+     "gulika": {
+      "start": "1815-12-10T13:49:26.619Z",
+      "end": "1815-12-10T14:48:38.412Z"
+     },
+     "abhijit": {
+      "start": "1815-12-10T11:35:15.889Z",
+      "end": "1815-12-10T12:06:50.179Z"
+     }
+    },
+    "sunrise": "1815-12-10T07:54:15.863Z",
+    "sunset": "1815-12-10T15:47:50.204Z",
+    "nextSunrise": "1815-12-11T07:55:21.452Z",
+    "dayLengthHours": 7.8928725,
+    "note": "Panchanga derived from ephemeris-grade Sun/Moon positions; kaalas require lat/lon and accurate sunrise."
+   }
+  }
+ },
+ "chart-d1-ascendant-present": {
+  "status": 200,
+  "response": {
+   "endpoint": "chart-d1",
+   "input": {
+    "birthDate": "1815-12-10",
+    "birthTime": "12:00",
+    "birthLatitude": 51.88,
+    "birthLongitude": 0.42
+   },
+   "result": {
+    "available": true,
+    "ascendant": {
+     "longitude": 132.34446113112097,
+     "sign": "Leo",
+     "element": "Fire",
+     "modality": "Fixed",
+     "lord": "Sun"
+    },
+    "midheaven": {
+     "longitude": 238.38780649451928,
+     "sign": "Scorpio"
+    },
+    "houseSystem": "whole_sign",
+    "placements": [
+     {
+      "body": "Sun",
+      "longitude": 236.3478720321175,
+      "sign": "Scorpio",
+      "signDegree": 26.347872032117493,
+      "house": 4,
+      "retrograde": false,
+      "nakshatra": 17,
+      "pada": 3
+     },
+     {
+      "body": "Moon",
+      "longitude": 343.86877816651736,
+      "sign": "Pisces",
+      "signDegree": 13.868778166517359,
+      "house": 8,
+      "retrograde": false,
+      "nakshatra": 25,
+      "pada": 4
+     },
+     {
+      "body": "Mercury",
+      "longitude": 219.19030385690257,
+      "sign": "Scorpio",
+      "signDegree": 9.190303856902574,
+      "house": 4,
+      "retrograde": false,
+      "nakshatra": 16,
+      "pada": 2
+     },
+     {
+      "body": "Venus",
+      "longitude": 190.22086786024363,
+      "sign": "Libra",
+      "signDegree": 10.22086786024363,
+      "house": 3,
+      "retrograde": false,
+      "nakshatra": 14,
+      "pada": 2
+     },
+     {
+      "body": "Mars",
+      "longitude": 359.09682295719165,
+      "sign": "Pisces",
+      "signDegree": 29.096822957191648,
+      "house": 8,
+      "retrograde": false,
+      "nakshatra": 26,
+      "pada": 4
+     },
+     {
+      "body": "Jupiter",
+      "longitude": 190.9569245217176,
+      "sign": "Libra",
+      "signDegree": 10.95692452171761,
+      "house": 3,
+      "retrograde": false,
+      "nakshatra": 14,
+      "pada": 2
+     },
+     {
+      "body": "Saturn",
+      "longitude": 287.29224845395515,
+      "sign": "Capricorn",
+      "signDegree": 17.292248453955153,
+      "house": 6,
+      "retrograde": false,
+      "nakshatra": 21,
+      "pada": 3
+     },
+     {
+      "body": "Uranus",
+      "longitude": 226.51756917292846,
+      "sign": "Scorpio",
+      "signDegree": 16.51756917292846,
+      "house": 4,
+      "retrograde": false,
+      "nakshatra": 16,
+      "pada": 4
+     },
+     {
+      "body": "Neptune",
+      "longitude": 238.28839172866105,
+      "sign": "Scorpio",
+      "signDegree": 28.288391728661054,
+      "house": 4,
+      "retrograde": false,
+      "nakshatra": 17,
+      "pada": 4
+     },
+     {
+      "body": "Pluto",
+      "longitude": 329.6078426661352,
+      "sign": "Aquarius",
+      "signDegree": 29.607842666135184,
+      "house": 7,
+      "retrograde": false,
+      "nakshatra": 24,
+      "pada": 3
+     }
+    ],
+    "houseOccupancy": {
+     "1": [],
+     "2": [],
+     "3": [
+      "Venus",
+      "Jupiter"
+     ],
+     "4": [
+      "Sun",
+      "Mercury",
+      "Uranus",
+      "Neptune"
+     ],
+     "5": [],
+     "6": [
+      "Saturn"
+     ],
+     "7": [
+      "Pluto"
+     ],
+     "8": [
+      "Moon",
+      "Mars"
+     ],
+     "9": [],
+     "10": [],
+     "11": [],
+     "12": []
+    },
+    "dominantElement": "Water",
+    "dominantModality": "Fixed",
+    "note": "Sidereal Rasi chart with whole-sign house numbering from real Ascendant."
+   }
+  }
+ },
+ "life-path-year-end": {
+  "status": 200,
+  "response": {
+   "endpoint": "life-path",
+   "input": {
+    "birthDate": "1999-12-31"
+   },
+   "result": {
+    "reduced": 8,
+    "master": false,
+    "breakdown": {
+     "year": 1,
+     "month": 3,
+     "day": 4
+    }
+   }
+  }
+ },
+ "life-path-year-start": {
+  "status": 200,
+  "response": {
+   "endpoint": "life-path",
+   "input": {
+    "birthDate": "2000-01-01"
+   },
+   "result": {
+    "reduced": 4,
+    "master": false,
+    "breakdown": {
+     "year": 2,
+     "month": 1,
+     "day": 1
+    }
+   }
+  }
+ },
+ "life-path-compact-same-numbers": {
+  "status": 200,
+  "response": {
+   "endpoint": "life-path",
+   "input": {
+    "birthDate": "1990-05-15"
+   },
+   "result": {
+    "r": 3,
+    "m": false,
+    "bk": {
+     "year": 1,
+     "month": 5,
+     "day": 6
+    }
+   }
+  }
+ },
+ "destiny-accent-composed": {
+  "status": 200,
+  "response": {
+   "endpoint": "destiny",
+   "input": {
+    "fullName": "José"
+   },
+   "result": {
+    "total": 13,
+    "reduced": 4,
+    "breakdown": [
+     {
+      "letter": "j",
+      "value": 1
+     },
+     {
+      "letter": "o",
+      "value": 6
+     },
+     {
+      "letter": "s",
+      "value": 1
+     },
+     {
+      "letter": "e",
+      "value": 5
+     }
+    ],
+    "master": false
+   }
+  }
+ },
+ "destiny-accent-decomposed": {
+  "status": 200,
+  "response": {
+   "endpoint": "destiny",
+   "input": {
+    "fullName": "José"
+   },
+   "result": {
+    "total": 13,
+    "reduced": 4,
+    "breakdown": [
+     {
+      "letter": "j",
+      "value": 1
+     },
+     {
+      "letter": "o",
+      "value": 6
+     },
+     {
+      "letter": "s",
+      "value": 1
+     },
+     {
+      "letter": "e",
+      "value": 5
+     }
+    ],
+    "master": false
+   }
+  }
+ },
+ "destiny-hyphen-and-apostrophe": {
+  "status": 200,
+  "response": {
+   "endpoint": "destiny",
+   "input": {
+    "fullName": "Mary-Ann O'Neil"
+   },
+   "result": {
+    "total": 60,
+    "reduced": 6,
+    "breakdown": [
+     {
+      "letter": "m",
+      "value": 4
+     },
+     {
+      "letter": "a",
+      "value": 1
+     },
+     {
+      "letter": "r",
+      "value": 9
+     },
+     {
+      "letter": "y",
+      "value": 7
+     },
+     {
+      "letter": "a",
+      "value": 1
+     },
+     {
+      "letter": "n",
+      "value": 5
+     },
+     {
+      "letter": "n",
+      "value": 5
+     },
+     {
+      "letter": "o",
+      "value": 6
+     },
+     {
+      "letter": "n",
+      "value": 5
+     },
+     {
+      "letter": "e",
+      "value": 5
+     },
+     {
+      "letter": "i",
+      "value": 9
+     },
+     {
+      "letter": "l",
+      "value": 3
+     }
+    ],
+    "master": false
+   }
+  }
+ },
+ "destiny-typographic-apostrophe": {
+  "status": 200,
+  "response": {
+   "endpoint": "destiny",
+   "input": {
+    "fullName": "Mary-Ann O’Neil"
+   },
+   "result": {
+    "total": 60,
+    "reduced": 6,
+    "breakdown": [
+     {
+      "letter": "m",
+      "value": 4
+     },
+     {
+      "letter": "a",
+      "value": 1
+     },
+     {
+      "letter": "r",
+      "value": 9
+     },
+     {
+      "letter": "y",
+      "value": 7
+     },
+     {
+      "letter": "a",
+      "value": 1
+     },
+     {
+      "letter": "n",
+      "value": 5
+     },
+     {
+      "letter": "n",
+      "value": 5
+     },
+     {
+      "letter": "o",
+      "value": 6
+     },
+     {
+      "letter": "n",
+      "value": 5
+     },
+     {
+      "letter": "e",
+      "value": 5
+     },
+     {
+      "letter": "i",
+      "value": 9
+     },
+     {
+      "letter": "l",
+      "value": 3
+     }
+    ],
+    "master": false
+   }
+  }
+ },
+ "error-401-invalid-key": {
+  "status": 401,
+  "response": {
+   "error": "invalid_api_key",
+   "message": "A NUMINOS API key is required. Create one at https://www.numinosnumerology.com/account (agent keys include 5 free calls), then send it in the X-API-Key header. Plans: https://www.numinosnumerology.com/pricing",
+   "remediation": "Pass your key in the X-API-Key header. Create one at https://www.numinosnumerology.com/account",
+   "get_key_url": "https://www.numinosnumerology.com/account",
+   "pricing_url": "https://www.numinosnumerology.com/pricing",
+   "documentation": "http://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api"
+  }
+ },
+ "error-400-missing-param": {
+  "status": 400,
+  "response": {
+   "error": "missing_required_param",
+   "message": "birthDate is required (YYYY-MM-DD)"
+  }
+ },
+ "karmic-debt-two-sources": {
+  "status": 200,
+  "response": {
+   "endpoint": "karmic-debt",
+   "input": {
+    "birthDate": "1941-03-13",
+    "fullName": "Ada Lovelace"
+   },
+   "result": {
+    "hasKarmicDebt": true,
+    "debts": [
+     {
+      "number": 13,
+      "source": "Birthday",
+      "reducesTo": 4
+     },
+     {
+      "number": 13,
+      "source": "Life Path",
+      "reducesTo": 4
+     }
+    ],
+    "lifePath": 4
+   }
+  }
+ },
+ "master-numbers-44": {
+  "status": 200,
+  "response": {
+   "endpoint": "master-numbers",
+   "input": {
+    "birthDate": "1968-11-22",
+    "fullName": "Quincy Xu"
+   },
+   "result": {
+    "masters": [
+     {
+      "number": 44,
+      "source": "Expression"
+     }
+    ],
+    "lifePath": 3,
+    "expression": 44
+   }
+  }
+ },
+ "soul-urge-leading-y": {
+  "status": 200,
+  "response": {
+   "endpoint": "soul-urge",
+   "input": {
+    "fullName": "Yvonne Key"
+   },
+   "result": {
+    "total": 23,
+    "reduced": 5,
+    "breakdown": [
+     {
+      "letter": "y",
+      "value": 7
+     },
+     {
+      "letter": "o",
+      "value": 6
+     },
+     {
+      "letter": "e",
+      "value": 5
+     },
+     {
+      "letter": "e",
+      "value": 5
+     }
+    ],
+    "master": false
+   }
+  }
+ },
+ "gematria-hebrew": {
+  "status": 200,
+  "response": {
+   "endpoint": "gematria",
+   "input": {
+    "text": "שלום"
+   },
+   "result": {
+    "hebrew": {
+     "total": 376,
+     "breakdown": [
+      {
+       "char": "ש",
+       "value": 300
+      },
+      {
+       "char": "ל",
+       "value": 30
+      },
+      {
+       "char": "ו",
+       "value": 6
+      },
+      {
+       "char": "ם",
+       "value": 40
+      }
+     ]
+    },
+    "simple": {
+     "total": 0
+    },
+    "digitalRoot": 0
+   }
+  }
+ },
+ "destiny-letter-o-slash": {
+  "status": 200,
+  "response": {
+   "endpoint": "destiny",
+   "input": {
+    "fullName": "Øystein"
+   },
+   "result": {
+    "total": 29,
+    "reduced": 11,
+    "breakdown": [
+     {
+      "letter": "y",
+      "value": 7
+     },
+     {
+      "letter": "s",
+      "value": 1
+     },
+     {
+      "letter": "t",
+      "value": 2
+     },
+     {
+      "letter": "e",
+      "value": 5
+     },
+     {
+      "letter": "i",
+      "value": 9
+     },
+     {
+      "letter": "n",
+      "value": 5
+     }
+    ],
+    "master": true
+   }
+  }
+ },
+ "error-400-no-latin-letters": {
+  "status": 400,
+  "response": {
+   "error": "invalid_request",
+   "message": "fullName must contain at least one letter (A-Z after normalization)"
+  }
+ },
+ "error-400-impossible-date": {
+  "status": 200,
+  "response": {
+   "endpoint": "life-path",
+   "input": {
+    "birthDate": "1990-02-31"
+   },
+   "result": {
+    "reduced": 7,
+    "master": false,
+    "breakdown": {
+     "year": 1,
+     "month": 2,
+     "day": 4
+    }
+   }
+  }
+ },
+ "error-400-unknown-timezone": {
+  "status": 200,
+  "response": {
+   "endpoint": "ephemeris",
+   "input": {
+    "birthDate": "1815-12-10",
+    "birthTime": "12:00",
+    "birthLatitude": 51.88,
+    "birthLongitude": 0.42
+   },
+   "result": {
+    "timestampUtc": "1815-12-10T12:00:00.000Z",
+    "location": {
+     "latitude": 51.88,
+     "longitude": 0.42
+    },
+    "ayanamsa": {
+     "name": "lahiri",
+     "degrees": 21.280557371663246,
+     "description": "Lahiri/Chitrapaksha"
+    },
+    "preferences": {
+     "ayanamsaName": "lahiri",
+     "houseSystem": "whole_sign",
+     "nodeType": "mean"
+    },
+    "tropical": [
+     {
+      "body": "Sun",
+      "longitude": 257.62842940378073,
+      "latitude": 0,
+      "distanceAu": 1,
+      "retrograde": false,
+      "sign": "Sagittarius",
+      "signDegree": 17.62842940378073
+     },
+     {
+      "body": "Moon",
+      "longitude": 5.149335538180594,
+      "latitude": -5.196266044879477,
+      "distanceAu": 0.0026757836973957316,
+      "retrograde": false,
+      "sign": "Aries",
+      "signDegree": 5.149335538180594
+     },
+     {
+      "body": "Mercury",
+      "longitude": 240.4708612285658,
+      "latitude": 1.1857479389913388,
+      "distanceAu": 1.2361056261703833,
+      "retrograde": false,
+      "sign": "Sagittarius",
+      "signDegree": 0.47086122856580914
+     },
+     {
+      "body": "Venus",
+      "longitude": 211.50142523190686,
+      "latitude": 2.603842860610395,
+      "distanceAu": 0.5729935146831163,
+      "retrograde": false,
+      "sign": "Scorpio",
+      "signDegree": 1.5014252319068646
+     },
+     {
+      "body": "Mars",
+      "longitude": 20.377380328854883,
+      "latitude": 0.4096889246929878,
+      "distanceAu": 0.7059052464729345,
+      "retrograde": false,
+      "sign": "Aries",
+      "signDegree": 20.377380328854883
+     },
+     {
+      "body": "Jupiter",
+      "longitude": 212.23748189338085,
+      "latitude": 1.1270053473721817,
+      "distanceAu": 6.096179818670602,
+      "retrograde": false,
+      "sign": "Scorpio",
+      "signDegree": 2.2374818933808456
+     },
+     {
+      "body": "Saturn",
+      "longitude": 308.5728058256184,
+      "latitude": -0.8392299184122064,
+      "distanceAu": 10.504720911017268,
+      "retrograde": false,
+      "sign": "Aquarius",
+      "signDegree": 8.572805825618389
+     },
+     {
+      "body": "Uranus",
+      "longitude": 247.7981265445917,
+      "latitude": 0.07663877710651167,
+      "distanceAu": 19.964239965504536,
+      "retrograde": false,
+      "sign": "Sagittarius",
+      "signDegree": 7.798126544591696
+     },
+     {
+      "body": "Neptune",
+      "longitude": 259.5689491003243,
+      "latitude": 1.328383026713193,
+      "distanceAu": 31.265233677151198,
+      "retrograde": false,
+      "sign": "Sagittarius",
+      "signDegree": 19.56894910032429
+     },
+     {
+      "body": "Pluto",
+      "longitude": 350.8884000377984,
+      "latitude": -15.57666906467494,
+      "distanceAu": 44.30517538265674,
+      "retrograde": false,
+      "sign": "Pisces",
+      "signDegree": 20.88840003779842
+     }
+    ],
+    "sidereal": [
+     {
+      "body": "Sun",
+      "longitude": 236.3478720321175,
+      "latitude": 0,
+      "distanceAu": 1,
+      "retrograde": false,
+      "sign": "Scorpio",
+      "signDegree": 26.347872032117493
+     },
+     {
+      "body": "Moon",
+      "longitude": 343.86877816651736,
+      "latitude": -5.196266044879477,
+      "distanceAu": 0.0026757836973957316,
+      "retrograde": false,
+      "sign": "Pisces",
+      "signDegree": 13.868778166517359
+     },
+     {
+      "body": "Mercury",
+      "longitude": 219.19030385690257,
+      "latitude": 1.1857479389913388,
+      "distanceAu": 1.2361056261703833,
+      "retrograde": false,
+      "sign": "Scorpio",
+      "signDegree": 9.190303856902574
+     },
+     {
+      "body": "Venus",
+      "longitude": 190.22086786024363,
+      "latitude": 2.603842860610395,
+      "distanceAu": 0.5729935146831163,
+      "retrograde": false,
+      "sign": "Libra",
+      "signDegree": 10.22086786024363
+     },
+     {
+      "body": "Mars",
+      "longitude": 359.09682295719165,
+      "latitude": 0.4096889246929878,
+      "distanceAu": 0.7059052464729345,
+      "retrograde": false,
+      "sign": "Pisces",
+      "signDegree": 29.096822957191648
+     },
+     {
+      "body": "Jupiter",
+      "longitude": 190.9569245217176,
+      "latitude": 1.1270053473721817,
+      "distanceAu": 6.096179818670602,
+      "retrograde": false,
+      "sign": "Libra",
+      "signDegree": 10.95692452171761
+     },
+     {
+      "body": "Saturn",
+      "longitude": 287.29224845395515,
+      "latitude": -0.8392299184122064,
+      "distanceAu": 10.504720911017268,
+      "retrograde": false,
+      "sign": "Capricorn",
+      "signDegree": 17.292248453955153
+     },
+     {
+      "body": "Uranus",
+      "longitude": 226.51756917292846,
+      "latitude": 0.07663877710651167,
+      "distanceAu": 19.964239965504536,
+      "retrograde": false,
+      "sign": "Scorpio",
+      "signDegree": 16.51756917292846
+     },
+     {
+      "body": "Neptune",
+      "longitude": 238.28839172866105,
+      "latitude": 1.328383026713193,
+      "distanceAu": 31.265233677151198,
+      "retrograde": false,
+      "sign": "Scorpio",
+      "signDegree": 28.288391728661054
+     },
+     {
+      "body": "Pluto",
+      "longitude": 329.6078426661352,
+      "latitude": -15.57666906467494,
+      "distanceAu": 44.30517538265674,
+      "retrograde": false,
+      "sign": "Aquarius",
+      "signDegree": 29.607842666135184
+     }
+    ],
+    "nodes": {
+     "mean": {
+      "rahu": 84.97437978800235,
+      "ketu": 264.97437978800235
+     },
+     "true": {
+      "rahu": 84.76547252763658,
+      "ketu": 264.7654725276366
+     }
+    },
+    "nakshatra": {
+     "index": 25,
+     "name": "Uttara Bhadrapada",
+     "ruler": "Saturn",
+     "deity": "Ahirbudhnya",
+     "pada": 4,
+     "moonLongitudeSidereal": 343.86877816651736,
+     "moonLongitudeTropical": 5.149335538180594
+    },
+    "phase": {
+     "phaseName": "First Quarter",
+     "phaseAngle": 107.51503348607702,
+     "illumination": 0.6510948045253804,
+     "fraction": 0.29865287079465835,
+     "daysIntoLunation": 8.819395137205188,
+     "nextNewMoon": "1815-12-30T14:53:46.961Z",
+     "nextFullMoon": "1815-12-16T12:54:16.580Z"
+    },
+    "tithi": {
+     "index": 9,
+     "name": "Navami",
+     "paksha": "Shukla",
+     "fraction": 0.9600755111999888
+    },
+    "houses": {
+     "system": "whole_sign",
+     "ascendant": 132.34446113112097,
+     "midheaven": 238.38780649451928,
+     "cusps": [
+      120,
+      150,
+      180,
+      210,
+      240,
+      270,
+      300,
+      330,
+      0,
+      30,
+      60,
+      90
+     ]
+    },
+    "sunTimes": {
+     "sunrise": "1815-12-10T07:54:15.863Z",
+     "sunset": "1815-12-10T15:47:50.204Z",
+     "nextSunrise": "1815-12-11T07:55:21.452Z",
+     "dayLengthHours": 7.8928725
+    },
+    "precision": "ephemeris-grade",
+    "engineVersion": "ephemeris-1.1"
+   }
+  }
+ },
+ "ephemeris-new-york-dst-positions": {
+  "status": 200,
+  "response": {
+   "endpoint": "ephemeris",
+   "input": {
+    "birthDate": "1990-05-15",
+    "birthTime": "14:30",
+    "birthLatitude": 40.7128,
+    "birthLongitude": -74.006
+   },
+   "result": {
+    "timestampUtc": "1990-05-15T18:30:00.000Z",
+    "location": {
+     "latitude": 40.7128,
+     "longitude": -74.006
+    },
+    "ayanamsa": {
+     "name": "lahiri",
+     "degrees": 23.71555099475246,
+     "description": "Lahiri/Chitrapaksha"
+    },
+    "preferences": {
+     "ayanamsaName": "lahiri",
+     "houseSystem": "whole_sign",
+     "nodeType": "mean"
+    },
+    "tropical": [
+     {
+      "body": "Sun",
+      "longitude": 54.657039880583056,
+      "latitude": 0,
+      "distanceAu": 1,
+      "retrograde": false,
+      "sign": "Taurus",
+      "signDegree": 24.657039880583056
+     },
+     {
+      "body": "Moon",
+      "longitude": 300.51681037646756,
+      "latitude": -0.8558082839860264,
+      "distanceAu": 0.0026355081702308185,
+      "retrograde": false,
+      "sign": "Aquarius",
+      "signDegree": 0.5168103764675607
+     },
+     {
+      "body": "Mercury",
+      "longitude": 37.98215895500044,
+      "latitude": -2.571142061650201,
+      "distanceAu": 0.6044920318003447,
+      "retrograde": true,
+      "sign": "Taurus",
+      "signDegree": 7.982158955000443
+     },
+     {
+      "body": "Venus",
+      "longitude": 13.127375589055248,
+      "latitude": -1.8053981903490526,
+      "distanceAu": 1.0400726564343454,
+      "retrograde": false,
+      "sign": "Aries",
+      "signDegree": 13.127375589055248
+     },
+     {
+      "body": "Mars",
+      "longitude": 348.5352001493196,
+      "latitude": -1.7328649007284846,
+      "distanceAu": 1.455170907986014,
+      "retrograde": false,
+      "sign": "Pisces",
+      "signDegree": 18.53520014931962
+     },
+     {
+      "body": "Jupiter",
+      "longitude": 99.59310148789916,
+      "latitude": 0.14435470684435797,
+      "distanceAu": 5.865818347655169,
+      "retrograde": false,
+      "sign": "Cancer",
+      "signDegree": 9.593101487899162
+     },
+     {
+      "body": "Saturn",
+      "longitude": 295.2447542375494,
+      "latitude": 0.15553288760117692,
+      "distanceAu": 9.481420496638236,
+      "retrograde": true,
+      "sign": "Capricorn",
+      "signDegree": 25.244754237549387
+     },
+     {
+      "body": "Uranus",
+      "longitude": 279.17594503201735,
+      "latitude": -0.3165553516927494,
+      "distanceAu": 18.671686271172337,
+      "retrograde": true,
+      "sign": "Capricorn",
+      "signDegree": 9.175945032017353
+     },
+     {
+      "body": "Neptune",
+      "longitude": 284.3486399605797,
+      "latitude": 0.8733022470794026,
+      "distanceAu": 29.545256320763382,
+      "retrograde": true,
+      "sign": "Capricorn",
+      "signDegree": 14.348639960579703
+     },
+     {
+      "body": "Pluto",
+      "longitude": 226.16058934638568,
+      "latitude": 15.991002985495898,
+      "distanceAu": 28.694948704627553,
+      "retrograde": true,
+      "sign": "Scorpio",
+      "signDegree": 16.160589346385677
+     }
+    ],
+    "sidereal": [
+     {
+      "body": "Sun",
+      "longitude": 30.94148888583061,
+      "latitude": 0,
+      "distanceAu": 1,
+      "retrograde": false,
+      "sign": "Taurus",
+      "signDegree": 0.9414888858306085
+     },
+     {
+      "body": "Moon",
+      "longitude": 276.8012593817151,
+      "latitude": -0.8558082839860264,
+      "distanceAu": 0.0026355081702308185,
+      "retrograde": false,
+      "sign": "Capricorn",
+      "signDegree": 6.801259381715113
+     },
+     {
+      "body": "Mercury",
+      "longitude": 14.266607960247995,
+      "latitude": -2.571142061650201,
+      "distanceAu": 0.6044920318003447,
+      "retrograde": true,
+      "sign": "Aries",
+      "signDegree": 14.266607960247995
+     },
+     {
+      "body": "Venus",
+      "longitude": 349.4118245943028,
+      "latitude": -1.8053981903490526,
+      "distanceAu": 1.0400726564343454,
+      "retrograde": false,
+      "sign": "Pisces",
+      "signDegree": 19.411824594302743
+     },
+     {
+      "body": "Mars",
+      "longitude": 324.8196491545672,
+      "latitude": -1.7328649007284846,
+      "distanceAu": 1.455170907986014,
+      "retrograde": false,
+      "sign": "Aquarius",
+      "signDegree": 24.819649154567173
+     },
+     {
+      "body": "Jupiter",
+      "longitude": 75.87755049314671,
+      "latitude": 0.14435470684435797,
+      "distanceAu": 5.865818347655169,
+      "retrograde": false,
+      "sign": "Gemini",
+      "signDegree": 15.877550493146714
+     },
+     {
+      "body": "Saturn",
+      "longitude": 271.52920324279694,
+      "latitude": 0.15553288760117692,
+      "distanceAu": 9.481420496638236,
+      "retrograde": true,
+      "sign": "Capricorn",
+      "signDegree": 1.5292032427969389
+     },
+     {
+      "body": "Uranus",
+      "longitude": 255.4603940372649,
+      "latitude": -0.3165553516927494,
+      "distanceAu": 18.671686271172337,
+      "retrograde": true,
+      "sign": "Sagittarius",
+      "signDegree": 15.460394037264905
+     },
+     {
+      "body": "Neptune",
+      "longitude": 260.63308896582726,
+      "latitude": 0.8733022470794026,
+      "distanceAu": 29.545256320763382,
+      "retrograde": true,
+      "sign": "Sagittarius",
+      "signDegree": 20.633088965827255
+     },
+     {
+      "body": "Pluto",
+      "longitude": 202.44503835163323,
+      "latitude": 15.991002985495898,
+      "distanceAu": 28.694948704627553,
+      "retrograde": true,
+      "sign": "Libra",
+      "signDegree": 22.44503835163323
+     }
+    ],
+    "nodes": {
+     "mean": {
+      "rahu": 311.32157294055935,
+      "ketu": 131.32157294055935
+     },
+     "true": {
+      "rahu": 310.4939966342763,
+      "ketu": 130.4939966342763
+     }
+    },
+    "nakshatra": {
+     "index": 20,
+     "name": "Uttara Ashadha",
+     "ruler": "Sun",
+     "deity": "Vishvadevas",
+     "pada": 4,
+     "moonLongitudeSidereal": 276.8012593817151,
+     "moonLongitudeTropical": 300.51681037646756
+    },
+    "phase": {
+     "phaseName": "Waning Gibbous",
+     "phaseAngle": 245.8542020510364,
+     "illumination": 0.7055908414669517,
+     "fraction": 0.6829283390306566,
+     "daysIntoLunation": 20.167275995976514,
+     "nextNewMoon": "1990-05-24T11:47:40.478Z",
+     "nextFullMoon": "1990-06-08T11:01:51.520Z"
+    },
+    "tithi": {
+     "index": 21,
+     "name": "Shashthi",
+     "paksha": "Krishna",
+     "fraction": 0.48831420799037534
+    },
+    "houses": {
+     "system": "whole_sign",
+     "ascendant": 325.74747037760835,
+     "midheaven": 54.06309031402657,
+     "cusps": [
+      300,
+      330,
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270
+     ]
+    },
+    "sunTimes": {
+     "sunrise": "1990-05-15T09:39:08.242Z",
+     "sunset": "1990-05-16T00:06:04.832Z",
+     "nextSunrise": "1990-05-16T09:38:11.770Z",
+     "dayLengthHours": 14.449052777777778
+    },
+    "precision": "ephemeris-grade",
+    "engineVersion": "ephemeris-1.1"
+   }
+  }
+ },
+ "ephemeris-new-york-dst-ascendant": {
+  "status": 200,
+  "response": {
+   "endpoint": "ephemeris",
+   "input": {
+    "birthDate": "1990-05-15",
+    "birthTime": "14:30",
+    "birthLatitude": 40.7128,
+    "birthLongitude": -74.006
+   },
+   "result": {
+    "timestampUtc": "1990-05-15T18:30:00.000Z",
+    "location": {
+     "latitude": 40.7128,
+     "longitude": -74.006
+    },
+    "ayanamsa": {
+     "name": "lahiri",
+     "degrees": 23.71555099475246,
+     "description": "Lahiri/Chitrapaksha"
+    },
+    "preferences": {
+     "ayanamsaName": "lahiri",
+     "houseSystem": "whole_sign",
+     "nodeType": "mean"
+    },
+    "tropical": [
+     {
+      "body": "Sun",
+      "longitude": 54.657039880583056,
+      "latitude": 0,
+      "distanceAu": 1,
+      "retrograde": false,
+      "sign": "Taurus",
+      "signDegree": 24.657039880583056
+     },
+     {
+      "body": "Moon",
+      "longitude": 300.51681037646756,
+      "latitude": -0.8558082839860264,
+      "distanceAu": 0.0026355081702308185,
+      "retrograde": false,
+      "sign": "Aquarius",
+      "signDegree": 0.5168103764675607
+     },
+     {
+      "body": "Mercury",
+      "longitude": 37.98215895500044,
+      "latitude": -2.571142061650201,
+      "distanceAu": 0.6044920318003447,
+      "retrograde": true,
+      "sign": "Taurus",
+      "signDegree": 7.982158955000443
+     },
+     {
+      "body": "Venus",
+      "longitude": 13.127375589055248,
+      "latitude": -1.8053981903490526,
+      "distanceAu": 1.0400726564343454,
+      "retrograde": false,
+      "sign": "Aries",
+      "signDegree": 13.127375589055248
+     },
+     {
+      "body": "Mars",
+      "longitude": 348.5352001493196,
+      "latitude": -1.7328649007284846,
+      "distanceAu": 1.455170907986014,
+      "retrograde": false,
+      "sign": "Pisces",
+      "signDegree": 18.53520014931962
+     },
+     {
+      "body": "Jupiter",
+      "longitude": 99.59310148789916,
+      "latitude": 0.14435470684435797,
+      "distanceAu": 5.865818347655169,
+      "retrograde": false,
+      "sign": "Cancer",
+      "signDegree": 9.593101487899162
+     },
+     {
+      "body": "Saturn",
+      "longitude": 295.2447542375494,
+      "latitude": 0.15553288760117692,
+      "distanceAu": 9.481420496638236,
+      "retrograde": true,
+      "sign": "Capricorn",
+      "signDegree": 25.244754237549387
+     },
+     {
+      "body": "Uranus",
+      "longitude": 279.17594503201735,
+      "latitude": -0.3165553516927494,
+      "distanceAu": 18.671686271172337,
+      "retrograde": true,
+      "sign": "Capricorn",
+      "signDegree": 9.175945032017353
+     },
+     {
+      "body": "Neptune",
+      "longitude": 284.3486399605797,
+      "latitude": 0.8733022470794026,
+      "distanceAu": 29.545256320763382,
+      "retrograde": true,
+      "sign": "Capricorn",
+      "signDegree": 14.348639960579703
+     },
+     {
+      "body": "Pluto",
+      "longitude": 226.16058934638568,
+      "latitude": 15.991002985495898,
+      "distanceAu": 28.694948704627553,
+      "retrograde": true,
+      "sign": "Scorpio",
+      "signDegree": 16.160589346385677
+     }
+    ],
+    "sidereal": [
+     {
+      "body": "Sun",
+      "longitude": 30.94148888583061,
+      "latitude": 0,
+      "distanceAu": 1,
+      "retrograde": false,
+      "sign": "Taurus",
+      "signDegree": 0.9414888858306085
+     },
+     {
+      "body": "Moon",
+      "longitude": 276.8012593817151,
+      "latitude": -0.8558082839860264,
+      "distanceAu": 0.0026355081702308185,
+      "retrograde": false,
+      "sign": "Capricorn",
+      "signDegree": 6.801259381715113
+     },
+     {
+      "body": "Mercury",
+      "longitude": 14.266607960247995,
+      "latitude": -2.571142061650201,
+      "distanceAu": 0.6044920318003447,
+      "retrograde": true,
+      "sign": "Aries",
+      "signDegree": 14.266607960247995
+     },
+     {
+      "body": "Venus",
+      "longitude": 349.4118245943028,
+      "latitude": -1.8053981903490526,
+      "distanceAu": 1.0400726564343454,
+      "retrograde": false,
+      "sign": "Pisces",
+      "signDegree": 19.411824594302743
+     },
+     {
+      "body": "Mars",
+      "longitude": 324.8196491545672,
+      "latitude": -1.7328649007284846,
+      "distanceAu": 1.455170907986014,
+      "retrograde": false,
+      "sign": "Aquarius",
+      "signDegree": 24.819649154567173
+     },
+     {
+      "body": "Jupiter",
+      "longitude": 75.87755049314671,
+      "latitude": 0.14435470684435797,
+      "distanceAu": 5.865818347655169,
+      "retrograde": false,
+      "sign": "Gemini",
+      "signDegree": 15.877550493146714
+     },
+     {
+      "body": "Saturn",
+      "longitude": 271.52920324279694,
+      "latitude": 0.15553288760117692,
+      "distanceAu": 9.481420496638236,
+      "retrograde": true,
+      "sign": "Capricorn",
+      "signDegree": 1.5292032427969389
+     },
+     {
+      "body": "Uranus",
+      "longitude": 255.4603940372649,
+      "latitude": -0.3165553516927494,
+      "distanceAu": 18.671686271172337,
+      "retrograde": true,
+      "sign": "Sagittarius",
+      "signDegree": 15.460394037264905
+     },
+     {
+      "body": "Neptune",
+      "longitude": 260.63308896582726,
+      "latitude": 0.8733022470794026,
+      "distanceAu": 29.545256320763382,
+      "retrograde": true,
+      "sign": "Sagittarius",
+      "signDegree": 20.633088965827255
+     },
+     {
+      "body": "Pluto",
+      "longitude": 202.44503835163323,
+      "latitude": 15.991002985495898,
+      "distanceAu": 28.694948704627553,
+      "retrograde": true,
+      "sign": "Libra",
+      "signDegree": 22.44503835163323
+     }
+    ],
+    "nodes": {
+     "mean": {
+      "rahu": 311.32157294055935,
+      "ketu": 131.32157294055935
+     },
+     "true": {
+      "rahu": 310.4939966342763,
+      "ketu": 130.4939966342763
+     }
+    },
+    "nakshatra": {
+     "index": 20,
+     "name": "Uttara Ashadha",
+     "ruler": "Sun",
+     "deity": "Vishvadevas",
+     "pada": 4,
+     "moonLongitudeSidereal": 276.8012593817151,
+     "moonLongitudeTropical": 300.51681037646756
+    },
+    "phase": {
+     "phaseName": "Waning Gibbous",
+     "phaseAngle": 245.8542020510364,
+     "illumination": 0.7055908414669517,
+     "fraction": 0.6829283390306566,
+     "daysIntoLunation": 20.167275995976514,
+     "nextNewMoon": "1990-05-24T11:47:40.478Z",
+     "nextFullMoon": "1990-06-08T11:01:51.520Z"
+    },
+    "tithi": {
+     "index": 21,
+     "name": "Shashthi",
+     "paksha": "Krishna",
+     "fraction": 0.48831420799037534
+    },
+    "houses": {
+     "system": "whole_sign",
+     "ascendant": 325.74747037760835,
+     "midheaven": 54.06309031402657,
+     "cusps": [
+      300,
+      330,
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270
+     ]
+    },
+    "sunTimes": {
+     "sunrise": "1990-05-15T09:39:08.242Z",
+     "sunset": "1990-05-16T00:06:04.832Z",
+     "nextSunrise": "1990-05-16T09:38:11.770Z",
+     "dayLengthHours": 14.449052777777778
+    },
+    "precision": "ephemeris-grade",
+    "engineVersion": "ephemeris-1.1"
+   }
+  }
+ },
+ "ephemeris-sydney-positions": {
+  "status": 200,
+  "response": {
+   "endpoint": "ephemeris",
+   "input": {
+    "birthDate": "1975-01-20",
+    "birthTime": "23:15",
+    "birthLatitude": -33.8688,
+    "birthLongitude": 151.2093
+   },
+   "result": {
+    "timestampUtc": "1975-01-20T12:15:00.000Z",
+    "location": {
+     "latitude": -33.8688,
+     "longitude": 151.2093
+    },
+    "ayanamsa": {
+     "name": "lahiri",
+     "degrees": 23.501736140771158,
+     "description": "Lahiri/Chitrapaksha"
+    },
+    "preferences": {
+     "ayanamsaName": "lahiri",
+     "houseSystem": "whole_sign",
+     "nodeType": "mean"
+    },
+    "tropical": [
+     {
+      "body": "Sun",
+      "longitude": 299.8154568479488,
+      "latitude": 0,
+      "distanceAu": 1,
+      "retrograde": false,
+      "sign": "Capricorn",
+      "signDegree": 29.81545684794878
+     },
+     {
+      "body": "Moon",
+      "longitude": 28.396449380413117,
+      "latitude": 3.3316752693693132,
+      "distanceAu": 0.002639014806487859,
+      "retrograde": false,
+      "sign": "Aries",
+      "signDegree": 28.396449380413117
+     },
+     {
+      "body": "Mercury",
+      "longitude": 317.84483696820155,
+      "latitude": -0.818599270258454,
+      "distanceAu": 1.0577132256986204,
+      "retrograde": false,
+      "sign": "Aquarius",
+      "signDegree": 17.844836968201548
+     },
+     {
+      "body": "Venus",
+      "longitude": 317.8298297701115,
+      "latitude": -1.5431421300935642,
+      "distanceAu": 1.5957150376381841,
+      "retrograde": false,
+      "sign": "Aquarius",
+      "signDegree": 17.829829770111473
+     },
+     {
+      "body": "Mars",
+      "longitude": 269.07048716432234,
+      "latitude": -0.4224561969484731,
+      "distanceAu": 2.259967351128019,
+      "retrograde": false,
+      "sign": "Sagittarius",
+      "signDegree": 29.070487164322344
+     },
+     {
+      "body": "Jupiter",
+      "longitude": 346.9363734823803,
+      "latitude": -1.1218061458935968,
+      "distanceAu": 5.580955543328608,
+      "retrograde": false,
+      "sign": "Pisces",
+      "signDegree": 16.936373482380304
+     },
+     {
+      "body": "Saturn",
+      "longitude": 104.2809642225389,
+      "latitude": -0.36156683224212327,
+      "distanceAu": 8.077616297631568,
+      "retrograde": true,
+      "sign": "Cancer",
+      "signDegree": 14.280964222538898
+     },
+     {
+      "body": "Uranus",
+      "longitude": 212.34616269053174,
+      "latitude": 0.5439378998307981,
+      "distanceAu": 18.482587469555263,
+      "retrograde": false,
+      "sign": "Scorpio",
+      "signDegree": 2.3461626905317416
+     },
+     {
+      "body": "Neptune",
+      "longitude": 251.0302777394329,
+      "latitude": 1.5304322228525744,
+      "distanceAu": 30.9444075081322,
+      "retrograde": false,
+      "sign": "Sagittarius",
+      "signDegree": 11.030277739432904
+     },
+     {
+      "body": "Pluto",
+      "longitude": 189.23457648246938,
+      "latitude": 16.951780936307713,
+      "distanceAu": 30.468987617699206,
+      "retrograde": true,
+      "sign": "Libra",
+      "signDegree": 9.234576482469379
+     }
+    ],
+    "sidereal": [
+     {
+      "body": "Sun",
+      "longitude": 276.3137207071776,
+      "latitude": 0,
+      "distanceAu": 1,
+      "retrograde": false,
+      "sign": "Capricorn",
+      "signDegree": 6.313720707177595
+     },
+     {
+      "body": "Moon",
+      "longitude": 4.8947132396419875,
+      "latitude": 3.3316752693693132,
+      "distanceAu": 0.002639014806487859,
+      "retrograde": false,
+      "sign": "Aries",
+      "signDegree": 4.8947132396419875
+     },
+     {
+      "body": "Mercury",
+      "longitude": 294.34310082743036,
+      "latitude": -0.818599270258454,
+      "distanceAu": 1.0577132256986204,
+      "retrograde": false,
+      "sign": "Capricorn",
+      "signDegree": 24.343100827430362
+     },
+     {
+      "body": "Venus",
+      "longitude": 294.3280936293403,
+      "latitude": -1.5431421300935642,
+      "distanceAu": 1.5957150376381841,
+      "retrograde": false,
+      "sign": "Capricorn",
+      "signDegree": 24.328093629340287
+     },
+     {
+      "body": "Mars",
+      "longitude": 245.56875102355116,
+      "latitude": -0.4224561969484731,
+      "distanceAu": 2.259967351128019,
+      "retrograde": false,
+      "sign": "Sagittarius",
+      "signDegree": 5.568751023551158
+     },
+     {
+      "body": "Jupiter",
+      "longitude": 323.4346373416091,
+      "latitude": -1.1218061458935968,
+      "distanceAu": 5.580955543328608,
+      "retrograde": false,
+      "sign": "Aquarius",
+      "signDegree": 23.43463734160912
+     },
+     {
+      "body": "Saturn",
+      "longitude": 80.77922808176777,
+      "latitude": -0.36156683224212327,
+      "distanceAu": 8.077616297631568,
+      "retrograde": true,
+      "sign": "Gemini",
+      "signDegree": 20.77922808176777
+     },
+     {
+      "body": "Uranus",
+      "longitude": 188.84442654976056,
+      "latitude": 0.5439378998307981,
+      "distanceAu": 18.482587469555263,
+      "retrograde": false,
+      "sign": "Libra",
+      "signDegree": 8.844426549760556
+     },
+     {
+      "body": "Neptune",
+      "longitude": 227.52854159866172,
+      "latitude": 1.5304322228525744,
+      "distanceAu": 30.9444075081322,
+      "retrograde": false,
+      "sign": "Scorpio",
+      "signDegree": 17.528541598661718
+     },
+     {
+      "body": "Pluto",
+      "longitude": 165.7328403416982,
+      "latitude": 16.951780936307713,
+      "distanceAu": 30.468987617699206,
+      "retrograde": true,
+      "sign": "Virgo",
+      "signDegree": 15.732840341698193
+     }
+    ],
+    "nodes": {
+     "mean": {
+      "rahu": 247.5588377510636,
+      "ketu": 67.5588377510636
+     },
+     "true": {
+      "rahu": 248.91681448161285,
+      "ketu": 68.91681448161285
+     }
+    },
+    "nakshatra": {
+     "index": 0,
+     "name": "Ashwini",
+     "ruler": "Ketu",
+     "deity": "Ashwini Kumaras",
+     "pada": 2,
+     "moonLongitudeSidereal": 4.8947132396419875,
+     "moonLongitudeTropical": 28.396449380413117
+    },
+    "phase": {
+     "phaseName": "First Quarter",
+     "phaseAngle": 88.57511461292302,
+     "illumination": 0.4889280935331347,
+     "fraction": 0.24604198503589728,
+     "daysIntoLunation": 7.2657647006710615,
+     "nextNewMoon": "1975-02-11T05:17:35.588Z",
+     "nextFullMoon": "1975-01-27T15:10:03.373Z"
+    },
+    "tithi": {
+     "index": 8,
+     "name": "Ashtami",
+     "paksha": "Shukla",
+     "fraction": 0.3817493777053613
+    },
+    "houses": {
+     "system": "whole_sign",
+     "ascendant": 342.96989208269406,
+     "midheaven": 70.36733025292654,
+     "cusps": [
+      330,
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270,
+      300
+     ]
+    },
+    "sunTimes": {
+     "sunrise": "1975-01-20T19:04:46.857Z",
+     "sunset": "1975-01-21T09:07:20.488Z",
+     "nextSunrise": "1975-01-21T19:05:46.036Z",
+     "dayLengthHours": 14.042675277777779
+    },
+    "precision": "ephemeris-grade",
+    "engineVersion": "ephemeris-1.1"
+   }
+  }
+ },
+ "ephemeris-sydney-ascendant": {
+  "status": 200,
+  "response": {
+   "endpoint": "ephemeris",
+   "input": {
+    "birthDate": "1975-01-20",
+    "birthTime": "23:15",
+    "birthLatitude": -33.8688,
+    "birthLongitude": 151.2093
+   },
+   "result": {
+    "timestampUtc": "1975-01-20T12:15:00.000Z",
+    "location": {
+     "latitude": -33.8688,
+     "longitude": 151.2093
+    },
+    "ayanamsa": {
+     "name": "lahiri",
+     "degrees": 23.501736140771158,
+     "description": "Lahiri/Chitrapaksha"
+    },
+    "preferences": {
+     "ayanamsaName": "lahiri",
+     "houseSystem": "whole_sign",
+     "nodeType": "mean"
+    },
+    "tropical": [
+     {
+      "body": "Sun",
+      "longitude": 299.8154568479488,
+      "latitude": 0,
+      "distanceAu": 1,
+      "retrograde": false,
+      "sign": "Capricorn",
+      "signDegree": 29.81545684794878
+     },
+     {
+      "body": "Moon",
+      "longitude": 28.396449380413117,
+      "latitude": 3.3316752693693132,
+      "distanceAu": 0.002639014806487859,
+      "retrograde": false,
+      "sign": "Aries",
+      "signDegree": 28.396449380413117
+     },
+     {
+      "body": "Mercury",
+      "longitude": 317.84483696820155,
+      "latitude": -0.818599270258454,
+      "distanceAu": 1.0577132256986204,
+      "retrograde": false,
+      "sign": "Aquarius",
+      "signDegree": 17.844836968201548
+     },
+     {
+      "body": "Venus",
+      "longitude": 317.8298297701115,
+      "latitude": -1.5431421300935642,
+      "distanceAu": 1.5957150376381841,
+      "retrograde": false,
+      "sign": "Aquarius",
+      "signDegree": 17.829829770111473
+     },
+     {
+      "body": "Mars",
+      "longitude": 269.07048716432234,
+      "latitude": -0.4224561969484731,
+      "distanceAu": 2.259967351128019,
+      "retrograde": false,
+      "sign": "Sagittarius",
+      "signDegree": 29.070487164322344
+     },
+     {
+      "body": "Jupiter",
+      "longitude": 346.9363734823803,
+      "latitude": -1.1218061458935968,
+      "distanceAu": 5.580955543328608,
+      "retrograde": false,
+      "sign": "Pisces",
+      "signDegree": 16.936373482380304
+     },
+     {
+      "body": "Saturn",
+      "longitude": 104.2809642225389,
+      "latitude": -0.36156683224212327,
+      "distanceAu": 8.077616297631568,
+      "retrograde": true,
+      "sign": "Cancer",
+      "signDegree": 14.280964222538898
+     },
+     {
+      "body": "Uranus",
+      "longitude": 212.34616269053174,
+      "latitude": 0.5439378998307981,
+      "distanceAu": 18.482587469555263,
+      "retrograde": false,
+      "sign": "Scorpio",
+      "signDegree": 2.3461626905317416
+     },
+     {
+      "body": "Neptune",
+      "longitude": 251.0302777394329,
+      "latitude": 1.5304322228525744,
+      "distanceAu": 30.9444075081322,
+      "retrograde": false,
+      "sign": "Sagittarius",
+      "signDegree": 11.030277739432904
+     },
+     {
+      "body": "Pluto",
+      "longitude": 189.23457648246938,
+      "latitude": 16.951780936307713,
+      "distanceAu": 30.468987617699206,
+      "retrograde": true,
+      "sign": "Libra",
+      "signDegree": 9.234576482469379
+     }
+    ],
+    "sidereal": [
+     {
+      "body": "Sun",
+      "longitude": 276.3137207071776,
+      "latitude": 0,
+      "distanceAu": 1,
+      "retrograde": false,
+      "sign": "Capricorn",
+      "signDegree": 6.313720707177595
+     },
+     {
+      "body": "Moon",
+      "longitude": 4.8947132396419875,
+      "latitude": 3.3316752693693132,
+      "distanceAu": 0.002639014806487859,
+      "retrograde": false,
+      "sign": "Aries",
+      "signDegree": 4.8947132396419875
+     },
+     {
+      "body": "Mercury",
+      "longitude": 294.34310082743036,
+      "latitude": -0.818599270258454,
+      "distanceAu": 1.0577132256986204,
+      "retrograde": false,
+      "sign": "Capricorn",
+      "signDegree": 24.343100827430362
+     },
+     {
+      "body": "Venus",
+      "longitude": 294.3280936293403,
+      "latitude": -1.5431421300935642,
+      "distanceAu": 1.5957150376381841,
+      "retrograde": false,
+      "sign": "Capricorn",
+      "signDegree": 24.328093629340287
+     },
+     {
+      "body": "Mars",
+      "longitude": 245.56875102355116,
+      "latitude": -0.4224561969484731,
+      "distanceAu": 2.259967351128019,
+      "retrograde": false,
+      "sign": "Sagittarius",
+      "signDegree": 5.568751023551158
+     },
+     {
+      "body": "Jupiter",
+      "longitude": 323.4346373416091,
+      "latitude": -1.1218061458935968,
+      "distanceAu": 5.580955543328608,
+      "retrograde": false,
+      "sign": "Aquarius",
+      "signDegree": 23.43463734160912
+     },
+     {
+      "body": "Saturn",
+      "longitude": 80.77922808176777,
+      "latitude": -0.36156683224212327,
+      "distanceAu": 8.077616297631568,
+      "retrograde": true,
+      "sign": "Gemini",
+      "signDegree": 20.77922808176777
+     },
+     {
+      "body": "Uranus",
+      "longitude": 188.84442654976056,
+      "latitude": 0.5439378998307981,
+      "distanceAu": 18.482587469555263,
+      "retrograde": false,
+      "sign": "Libra",
+      "signDegree": 8.844426549760556
+     },
+     {
+      "body": "Neptune",
+      "longitude": 227.52854159866172,
+      "latitude": 1.5304322228525744,
+      "distanceAu": 30.9444075081322,
+      "retrograde": false,
+      "sign": "Scorpio",
+      "signDegree": 17.528541598661718
+     },
+     {
+      "body": "Pluto",
+      "longitude": 165.7328403416982,
+      "latitude": 16.951780936307713,
+      "distanceAu": 30.468987617699206,
+      "retrograde": true,
+      "sign": "Virgo",
+      "signDegree": 15.732840341698193
+     }
+    ],
+    "nodes": {
+     "mean": {
+      "rahu": 247.5588377510636,
+      "ketu": 67.5588377510636
+     },
+     "true": {
+      "rahu": 248.91681448161285,
+      "ketu": 68.91681448161285
+     }
+    },
+    "nakshatra": {
+     "index": 0,
+     "name": "Ashwini",
+     "ruler": "Ketu",
+     "deity": "Ashwini Kumaras",
+     "pada": 2,
+     "moonLongitudeSidereal": 4.8947132396419875,
+     "moonLongitudeTropical": 28.396449380413117
+    },
+    "phase": {
+     "phaseName": "First Quarter",
+     "phaseAngle": 88.57511461292302,
+     "illumination": 0.4889280935331347,
+     "fraction": 0.24604198503589728,
+     "daysIntoLunation": 7.2657647006710615,
+     "nextNewMoon": "1975-02-11T05:17:35.588Z",
+     "nextFullMoon": "1975-01-27T15:10:03.373Z"
+    },
+    "tithi": {
+     "index": 8,
+     "name": "Ashtami",
+     "paksha": "Shukla",
+     "fraction": 0.3817493777053613
+    },
+    "houses": {
+     "system": "whole_sign",
+     "ascendant": 342.96989208269406,
+     "midheaven": 70.36733025292654,
+     "cusps": [
+      330,
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270,
+      300
+     ]
+    },
+    "sunTimes": {
+     "sunrise": "1975-01-20T19:04:46.857Z",
+     "sunset": "1975-01-21T09:07:20.488Z",
+     "nextSunrise": "1975-01-21T19:05:46.036Z",
+     "dayLengthHours": 14.042675277777779
+    },
+    "precision": "ephemeris-grade",
+    "engineVersion": "ephemeris-1.1"
+   }
+  }
+ },
+ "panchanga-elements": {
+  "status": 200,
+  "response": {
+   "endpoint": "panchanga",
+   "input": {
+    "birthDate": "2026-03-01",
+    "birthTime": "12:00",
+    "birthLatitude": 28.6139,
+    "birthLongitude": 77.209
+   },
+   "result": {
+    "vara": {
+     "index": 0,
+     "name": "Sunday",
+     "lord": "Sun"
+    },
+    "tithi": {
+     "index": 13,
+     "name": "Trayodashi",
+     "paksha": "Shukla",
+     "fraction": 0.6822542943269904
+    },
+    "nakshatra": {
+     "index": 8,
+     "name": "Ashlesha",
+     "ruler": "Mercury",
+     "deity": "Nagas",
+     "pada": 1
+    },
+    "yoga": {
+     "index": 8,
+     "name": "Shula",
+     "fraction": 0.515721283354534
+    },
+    "karana": {
+     "index": 25,
+     "name": "Taitila"
+    },
+    "hora": {
+     "planetaryHour": "Jupiter",
+     "hourIndex": 6,
+     "isDay": true
+    },
+    "kaalas": {
+     "rahu": {
+      "start": "2026-03-01T11:24:05.821Z",
+      "end": "2026-03-01T12:50:53.768Z"
+     },
+     "yamaganda": {
+      "start": "2026-03-01T05:36:54.033Z",
+      "end": "2026-03-01T07:03:41.980Z"
+     },
+     "gulika": {
+      "start": "2026-03-01T09:57:17.874Z",
+      "end": "2026-03-01T11:24:05.821Z"
+     },
+     "abhijit": {
+      "start": "2026-03-01T06:40:33.194Z",
+      "end": "2026-03-01T07:26:50.766Z"
+     }
+    },
+    "sunrise": "2026-03-01T01:16:30.193Z",
+    "sunset": "2026-03-01T12:50:53.768Z",
+    "nextSunrise": "2026-03-02T01:15:27.885Z",
+    "dayLengthHours": 11.573215277777777,
+    "note": "Panchanga derived from ephemeris-grade Sun/Moon positions; kaalas require lat/lon and accurate sunrise."
+   }
+  }
+ },
+ "panchanga-yoga": {
+  "status": 200,
+  "response": {
+   "endpoint": "panchanga",
+   "input": {
+    "birthDate": "2026-03-01",
+    "birthTime": "12:00",
+    "birthLatitude": 28.6139,
+    "birthLongitude": 77.209
+   },
+   "result": {
+    "vara": {
+     "index": 0,
+     "name": "Sunday",
+     "lord": "Sun"
+    },
+    "tithi": {
+     "index": 13,
+     "name": "Trayodashi",
+     "paksha": "Shukla",
+     "fraction": 0.6822542943269904
+    },
+    "nakshatra": {
+     "index": 8,
+     "name": "Ashlesha",
+     "ruler": "Mercury",
+     "deity": "Nagas",
+     "pada": 1
+    },
+    "yoga": {
+     "index": 8,
+     "name": "Shula",
+     "fraction": 0.515721283354534
+    },
+    "karana": {
+     "index": 25,
+     "name": "Taitila"
+    },
+    "hora": {
+     "planetaryHour": "Jupiter",
+     "hourIndex": 6,
+     "isDay": true
+    },
+    "kaalas": {
+     "rahu": {
+      "start": "2026-03-01T11:24:05.821Z",
+      "end": "2026-03-01T12:50:53.768Z"
+     },
+     "yamaganda": {
+      "start": "2026-03-01T05:36:54.033Z",
+      "end": "2026-03-01T07:03:41.980Z"
+     },
+     "gulika": {
+      "start": "2026-03-01T09:57:17.874Z",
+      "end": "2026-03-01T11:24:05.821Z"
+     },
+     "abhijit": {
+      "start": "2026-03-01T06:40:33.194Z",
+      "end": "2026-03-01T07:26:50.766Z"
+     }
+    },
+    "sunrise": "2026-03-01T01:16:30.193Z",
+    "sunset": "2026-03-01T12:50:53.768Z",
+    "nextSunrise": "2026-03-02T01:15:27.885Z",
+    "dayLengthHours": 11.573215277777777,
+    "note": "Panchanga derived from ephemeris-grade Sun/Moon positions; kaalas require lat/lon and accurate sunrise."
+   }
+  }
+ },
+ "panchanga-weekday-is-local": {
+  "status": 200,
+  "response": {
+   "endpoint": "panchanga",
+   "input": {
+    "birthDate": "2026-06-04",
+    "birthTime": "21:00",
+    "birthLatitude": 40.7128,
+    "birthLongitude": -74.006
+   },
+   "result": {
+    "vara": {
+     "index": 5,
+     "name": "Friday",
+     "lord": "Venus"
+    },
+    "tithi": {
+     "index": 20,
+     "name": "Panchami",
+     "paksha": "Krishna",
+     "fraction": 0.26901811144693016
+    },
+    "nakshatra": {
+     "index": 21,
+     "name": "Shravana",
+     "ruler": "Moon",
+     "deity": "Vishnu",
+     "pada": 1
+    },
+    "yoga": {
+     "index": 1,
+     "name": "Priti",
+     "fraction": 0.5034696863597418
+    },
+    "karana": {
+     "index": 38,
+     "name": "Kaulava"
+    },
+    "hora": null,
+    "kaalas": {
+     "rahu": {
+      "start": "2026-06-05T15:02:26.010Z",
+      "end": "2026-06-05T16:54:42.426Z"
+     },
+     "yamaganda": {
+      "start": "2026-06-05T18:46:58.842Z",
+      "end": "2026-06-05T20:39:15.258Z"
+     },
+     "gulika": {
+      "start": "2026-06-05T11:17:53.178Z",
+      "end": "2026-06-05T13:10:09.594Z"
+     },
+     "abhijit": {
+      "start": "2026-06-05T16:24:46.048Z",
+      "end": "2026-06-05T17:24:38.804Z"
+     }
+    },
+    "sunrise": "2026-06-05T09:25:36.762Z",
+    "sunset": "2026-06-06T00:23:48.091Z",
+    "nextSunrise": "2026-06-06T09:25:19.771Z",
+    "dayLengthHours": 14.96981361111111,
+    "note": "Panchanga derived from ephemeris-grade Sun/Moon positions; kaalas require lat/lon and accurate sunrise."
+   }
+  }
+ },
+ "mcp-life-path": {
+  "status": 200,
+  "response": {
+   "result": {
+    "month": 5,
+    "day": 6,
+    "year": 1,
+    "sum": 12,
+    "lifePath": 3,
+    "isMaster": false,
+    "isKarmicDebt": false,
+    "karmicDebt": null,
+    "display": "12/3"
+   }
+  }
+ },
+ "mcp-personal-year": {
+  "status": 200,
+  "response": {
+   "result": 4
+  }
+ },
+ "mcp-karmic-debt": {
+  "status": 200,
+  "response": {
+   "result": {
+    "hasKarmicDebt": false,
+    "debts": [],
+    "lifePath": 3
+   }
+  }
+ },
+ "mcp-mayan-long-count": {
+  "status": 200,
+  "response": {
+   "result": {
+    "tzolkin": {
+     "tone": 13,
+     "signIndex": 1,
+     "sign": "Imix",
+     "meaning": "Crocodile / Water Lily",
+     "display": "13 Imix"
+    },
+    "haab": {
+     "day": 3,
+     "month": "Kankin",
+     "monthIndex": 13,
+     "display": "3 Kankin"
+    },
+    "longCount": {
+     "baktun": 13,
+     "katun": 0,
+     "tun": 0,
+     "uinal": 0,
+     "kin": 0,
+     "display": "13.0.0.0.0",
+     "totalDays": 1872000
+    }
+   }
+  }
+ },
+ "mcp-mayan-tzolkin": {
+  "status": 200,
+  "response": {
+   "result": {
+    "tzolkin": {
+     "tone": 13,
+     "signIndex": 1,
+     "sign": "Imix",
+     "meaning": "Crocodile / Water Lily",
+     "display": "13 Imix"
+    },
+    "haab": {
+     "day": 3,
+     "month": "Kankin",
+     "monthIndex": 13,
+     "display": "3 Kankin"
+    },
+    "longCount": {
+     "baktun": 13,
+     "katun": 0,
+     "tun": 0,
+     "uinal": 0,
+     "kin": 0,
+     "display": "13.0.0.0.0",
+     "totalDays": 1872000
+    }
+   }
+  }
+ },
+ "mcp-error-impossible-date": {
+  "status": 500,
+  "response": {
+   "error": "Internal Server Error"
+  }
+ }
 }

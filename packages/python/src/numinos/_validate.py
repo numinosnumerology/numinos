@@ -6,10 +6,12 @@ result for the wrong input.
 """
 
 import datetime
+import functools
 import math
 import numbers
 import re
-from typing import Any, Callable, Dict, NoReturn
+import zoneinfo
+from typing import Any, Callable, Dict, FrozenSet, NoReturn
 
 from .errors import NuminosValidationError
 
@@ -79,14 +81,31 @@ def _date(field: str, value: Any) -> Any:
     return value
 
 
+@functools.lru_cache(maxsize=None)
+def _known_timezones() -> FrozenSet[str]:
+    """Empty where Python has no time zone data, which is normal on Windows."""
+    return frozenset(name.casefold() for name in zoneinfo.available_timezones())
+
+
+_timezone_format = _matches(r"[A-Za-z][A-Za-z0-9_+\-/]*",
+                            "must be an IANA name such as America/New_York, not an offset")
+
+
+def _timezone(field: str, value: Any) -> Any:
+    _timezone_format(field, value)
+    known = _known_timezones()
+    if known and value.casefold() not in known:
+        _fail(field, "is not a known IANA time zone")
+    return value
+
+
 _CHECKS: Dict[str, Callable[[str, Any], Any]] = {
     "birth_date": _date,
     "birth_time": _matches(r"([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?",
                            "must be a string in 24-hour HH:MM or HH:MM:SS format"),
     "birth_latitude": _range(-90, 90),
     "birth_longitude": _range(-180, 180),
-    "birth_timezone": _matches(r"[A-Za-z][A-Za-z0-9_+\-/]*",
-                               "must be an IANA name such as America/New_York, not an offset"),
+    "birth_timezone": _timezone,
     "ayanamsa_name": _one_of("lahiri", "raman", "krishnamurti"),
     "house_system": _one_of("whole_sign", "placidus"),
     "node_type": _one_of("mean", "true"),
@@ -95,7 +114,7 @@ _CHECKS: Dict[str, Callable[[str, Any], Any]] = {
     "number": _range(-1e15, 1e15, whole=True),
     "target_year": _range(1, 9999, whole=True),
 }
-_OPTIONAL = {"target_year", "birth_timezone", "ayanamsa_name", "house_system", "node_type"}
+_OPTIONAL = {"target_year", "ayanamsa_name", "house_system", "node_type"}
 
 
 def camel(name: str) -> str:

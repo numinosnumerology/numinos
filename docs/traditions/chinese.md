@@ -34,6 +34,8 @@ Wood, Fire, Earth, Metal, Water — balanced across the pillars to reveal domina
 {"endpoint": "lo-shu-grid", "birthDate": "1990-05-15"}
 ```
 
-Returns per-digit `counts` plus the rendered `grid` with `present` flags per cell, `missing` numbers, and element mappings.
+Returns the `counts` per digit and the `grid`, with `present` for each cell. Missing numbers, elements, the animal year and the Kua number come from the MCP tool `calculate_chinese`, which starts the Chinese year on 4 February.
+
+> **Known issue:** the Kua number is wrong, and the tool does not ask for the gender it depends on. Details: [verification](../verification.md#known-wrong-results).
 
 MCP tools: `calculate_chinese`.

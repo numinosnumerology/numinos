@@ -8,8 +8,11 @@ export const profile: number = (await client.fullProfile({ fullName: 'Ada', birt
 export const own: { x: 1 } = await client.call<{ x: 1 }>('a-future-endpoint', { any: true });
 await client.lifePath('1990-05-15', { signal: new AbortController().signal, timeoutMs: 5 });
 
-const input: AstrologyInput = { birthDate: '1990-05-15', birthTime: '14:30', birthLatitude: 1, birthLongitude: 1 };
+const input: AstrologyInput = { birthDate: '1990-05-15', birthTime: '14:30', birthLatitude: 1, birthLongitude: 1, birthTimezone: 'UTC' };
+export const ascendant: number = (await client.ephemeris(input)).houses.ascendant;
 await client.ephemeris({ ...input, ayanamsaName: 'raman' });
+// @ts-expect-error the time zone is required
+await client.ephemeris({ birthDate: '1990-05-15', birthTime: '14:30', birthLatitude: 1, birthLongitude: 1 });
 // @ts-expect-error misspelled option
 await client.ephemeris({ ...input, ayanamsa: 'raman' });
 // @ts-expect-error not an ayanamsa the API has

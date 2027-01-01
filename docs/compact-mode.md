@@ -37,8 +37,7 @@ Nested objects are mapped recursively; unknown keys pass through unchanged, so n
 
 ## When to use it
 
-- **AI agent pipelines** — results go back into an LLM context window, where shorter names leave more room.
-- **High-volume batch jobs** — responses are smaller.
+- **MCP tool calls** — results go straight into a model's context, and compact answers are 29–50% smaller.
 - **Not for humans** — dashboards and debuggers should use full mode for readability.
 
 ## Example
@@ -57,13 +56,27 @@ Compact mode:
 
 ## How much it saves
 
-It depends on how much of a response is field names. Measured on the example above (minified JSON, `o200k_base` tokenizer):
+Over REST, little. Measured live on 2027-01-01 (minified JSON, `o200k_base` tokenizer):
 
-| | Full | Compact | Saved |
+| REST endpoint | Full | Compact | Saved |
 |---|---:|---:|---:|
-| Characters | 138 | 120 | 13% |
-| Tokens | 46 | 44 | 4% |
+| `full-profile` | 791 | 752 | 5% |
+| `life-path` | 46 | 44 | 4% |
+| All others | — | — | 0–8% |
 
-Short answers save little, because common words such as `reduced` are already one token. Large answers such as `full-profile` have more names to shorten, but no measurement of them is published yet. To measure every endpoint with your own key and tokenizer, run `python3 benchmarks/measure_compact.py`.
+Common words such as `reduced` are already one token, so a shorter name rarely helps.
+
+Over MCP, more, but for another reason. Full MCP answers are indented for reading and compact ones are not, so nearly all of the saving is white space:
+
+| MCP tool | Full | Compact | Saved |
+|---|---:|---:|---:|
+| `calculate_full_profile` | 13,502 | 7,634 | 43% |
+| `calculate_ephemeris` | 2,309 | 1,631 | 29% |
+| `calculate_western` | 723 | 360 | 50% |
+| `calculate_life_path` | 73 | 44 | 40% |
+
+Use compact mode for MCP calls. For REST, parse the answer and keep only the fields you need: that saves more.
+
+To repeat the REST measurement with your own key, run `python3 benchmarks/measure_compact.py`.
 
 The full key map is implemented identically in the API and documented in the OpenAPI spec at https://www.numinosnumerology.com/.well-known/openapi.json.

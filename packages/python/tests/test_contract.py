@@ -51,10 +51,20 @@ def test_api_spelling_and_unknown_options_are_refused_not_ignored():
     client = NuminosClient("nmk_test", base_url=BASE)
     for wrong in ({"ayanamsa": "raman"}, {"ayanamsaName": "raman"}, {"birthTimezone": "Asia/Kolkata"}):
         with pytest.raises(TypeError):
-            client.ephemeris("1990-05-15", "14:30", 1.0, 1.0, **wrong)
+            client.ephemeris("1990-05-15", "14:30", 1.0, 1.0, **{"birth_timezone": "UTC", **wrong})
 
 
 @pytest.mark.parametrize("bad", [True, None, "1", float("nan"), float("inf"), 1j])
 def test_numbers_must_be_numbers(bad):
     with pytest.raises(NuminosValidationError):
-        NuminosClient("nmk_test", base_url=BASE).ephemeris("1990-05-15", "14:30", bad, 1.0)
+        NuminosClient("nmk_test", base_url=BASE).ephemeris("1990-05-15", "14:30", bad, 1.0, birth_timezone="UTC")
+
+
+def test_timezones_are_only_checked_by_name_where_python_has_the_data(monkeypatch):
+    monkeypatch.setattr("numinos._validate._known_timezones", frozenset)  # as on Windows without tzdata
+    with respx.mock:
+        respx.post(BASE).mock(return_value=httpx.Response(200, json={"result": {}}))
+        client = NuminosClient("nmk_test", base_url=BASE)
+        client.ephemeris("1990-05-15", "14:30", 1.0, 1.0, birth_timezone="Asia/Kolkata")
+        with pytest.raises(NuminosValidationError):
+            client.ephemeris("1990-05-15", "14:30", 1.0, 1.0, birth_timezone="+05:30")

@@ -5,7 +5,8 @@ All notable changes to the NUMINOS API, MCP server, and this documentation. Date
 ## [Unreleased]
 
 ### SDKs
-- Results are typed for all 17 endpoints, in TypeScript and Python (`py.typed`).
+- Results are typed for all 17 endpoints, in TypeScript and Python (`py.typed`), and the types are tested against recorded live answers.
+- `birthTimezone` is required for `ephemeris`, `panchanga` and `chart-d1`, and unknown zones are refused. The API would silently read the time as UTC.
 - Unknown options, impossible dates and empty names are refused before a request is sent.
 - Retries reuse one `Idempotency-Key`. A recharge whose answer was lost is never repeated on its own: the error carries the key to use.
 - Timeouts cover the whole answer, including the body. Redirects are refused, and keys are removed from error messages.
@@ -14,7 +15,7 @@ All notable changes to the NUMINOS API, MCP server, and this documentation. Date
 - A release is refused until every benchmark has passed against the live API.
 
 ### Changed
-- Compact mode: the "40–52% fewer tokens" claim is withdrawn, because it could not be reproduced. The documented example saves 4% of tokens. `benchmarks/measure_compact.py` measures it.
+- Compact mode: the "40–52% fewer tokens" claim is replaced by measurements. REST saves 0–8%. MCP saves 29–50%, nearly all of it white space. See `docs/compact-mode.md`.
 - The recharge examples buy at most one recharge per run.
 - The 5 free calls are counted per account and shared across its agent keys.
 - MCP server: notifications get an empty 202, and the event-stream GET gets a 405. Standard MCP clients can now connect. Checked live on 2027-01-01.
@@ -27,15 +28,20 @@ All notable changes to the NUMINOS API, MCP server, and this documentation. Date
 
 ### Fixed
 - Letter and value tables for abjad, isopsephy, katapayadi and the Elder Futhark, and the Zoroastrian day names.
-- Worked examples in `docs/endpoints.md`, recomputed with the reference engine.
-- Golden vectors with wrong expected values. All remain unverified until a live run.
+- Worked examples in `docs/endpoints.md`, checked against the live API. Personal Year keeps master numbers (22 in the example).
+- Golden vectors with wrong expected values.
+- REST `full-profile` is documented as the eleven calculations it returns. All 16 traditions come from the MCP tool `calculate_full_profile`.
+- `gematria` is documented for Latin and Hebrew text only.
 - Python package build, and strict type errors in the TypeScript examples.
 - Examples and SDK READMEs read `lifePath.reduced`, the field the API documents.
 - Claude Desktop setup, which needs the `mcp-remote` bridge.
 - `server.json` and `context7.json` now match their published schemas.
 
 ### Added
-- `docs/data-handling.md`, and seven benchmarks for accents, apostrophes, compact mode and year boundaries.
+- First recorded live run, on 2027-01-01: 40 of 53 benchmarks pass. The other 13 are wrong answers from the API, listed in `docs/verification.md`. No package is released until they pass.
+- `benchmarks/check_parity.py` compares REST with MCP for the same input.
+- Result schemas for every endpoint in `spec/openapi.json`.
+- `docs/data-handling.md`, and benchmarks for accents, apostrophes, compact mode, year boundaries and astronomy.
 - Code of conduct, and issue forms that ask for what is needed to reproduce a problem.
 - `docs/get-a-key.md`, linked from every entry point.
 - Secret scanning, Dependabot, package install tests, link and version checks in CI.
@@ -50,14 +56,14 @@ All notable changes to the NUMINOS API, MCP server, and this documentation. Date
 - HTTP 402 agentic payment protocol: autonomous recharge via `agent-pay`, balance endpoint, payment status reconciliation, auto-recharge with saved Stripe payment methods, 3D Secure support.
 - Agent keys (`nag_` prefix) with prepaid balance, 5 free calls per account, $0.04/call, spending limits.
 - `Idempotency-Key` header support on calculation and recharge requests.
-- Compact mode: `"compact": true` for 40–52% token reduction.
+- Compact mode: `"compact": true` for shorter field names.
 - MCP server card at `/.well-known/mcp/server-card.json`.
 - Knowledge graph endpoint (`/numinos-knowledge`, public).
 - Vedic endpoints: `ephemeris`, `panchanga`, `chart-d1` with ayanamsa, house system, and node-type options.
 
 ### Verified
 - MCP surface: 46 tools, 38 resources, 5 prompts (protocol 2025-03-26), live-verified 2027-01-01.
-- All 16 traditions computed in `full-profile`.
+- All 16 traditions computed in the MCP tool `calculate_full_profile`.
 
 ## [1.0.0] — 2026
 

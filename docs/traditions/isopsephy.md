@@ -44,15 +44,15 @@ Note the archaic letters — stigma (6), koppa (90), sampi (900) — which moder
 
 - `total` — sum of all letter values in the submitted text.
 - `reduced` — digital root of the total.
-- `letter_values` — per-letter breakdown for auditability.
+- `breakdown` — per-letter breakdown for auditability.
 - Cross-reference with the Western Pythagorean reading of the same name transliterated, so you can compare traditions in one call.
 
-## API endpoint
+## API
+
+MCP tool `calculate_isopsephy`:
 
 ```json
-{"endpoint": "gematria", "text": "σοφια"}
+{"name": "calculate_isopsephy", "arguments": {"text": "σοφια"}}
 ```
 
-The `gematria` endpoint returns isopsephy values for Greek input alongside Hebrew and simple English gematria — the engine detects script per character.
-
-MCP tools: `calculate_isopsephy`.
+Returns the `total` (781 here), `reduced` and a `breakdown` per letter. The REST endpoint `gematria` returns 0 for Greek text. REST has no endpoint for this tradition.

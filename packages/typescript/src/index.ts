@@ -12,9 +12,9 @@
 
 import { NuminosApiError, NuminosValidationError } from './errors.js';
 import type {
-  AgentBalance, AstrologyInput, AstrologyResult, BirthdayResult, Endpoint, FullProfileInput,
+  AgentBalance, AstrologyInput, BirthdayResult, ChartD1Result, Endpoint, EphemerisResult, FullProfileInput,
   FullProfileResult, GematriaResult, KarmicDebtResult, LifePathResult, LoShuGridResult,
-  MasterNumbersResult, NameResult, PaymentStatus, PersonalYearResult, PinnaclesResult,
+  MasterNumbersResult, NameResult, PanchangaResult, PaymentStatus, PersonalYearResult, PinnaclesResult,
   RechargeOption, RechargeResult, RequestOptions, ResultOf, VortexResult,
 } from './types.js';
 import { checkParams } from './validate.js';
@@ -176,17 +176,20 @@ export class NuminosClient<Compact extends boolean = false> {
 
   // --- Composite and astrological ---------------------------------------------------
 
-  /** All 16 traditions in one call. */
+  /** The 11 single-endpoint number results for one person, in one call. */
   async fullProfile(input: FullProfileInput, options?: RequestOptions): Promise<ResultOf<FullProfileResult, Compact>> {
     return this.call('full-profile', checkParams(input, ['fullName', 'birthDate'], ['targetYear']), options);
   }
-  async ephemeris(input: AstrologyInput, options?: RequestOptions): Promise<ResultOf<AstrologyResult, Compact>> {
+  /** Positions of Sun to Pluto, lunar nodes, moon phase and house cusps. */
+  async ephemeris(input: AstrologyInput, options?: RequestOptions): Promise<ResultOf<EphemerisResult, Compact>> {
     return this.call('ephemeris', checkParams(input, ASTROLOGY_REQUIRED, ASTROLOGY_OPTIONAL), options);
   }
-  async panchanga(input: AstrologyInput, options?: RequestOptions): Promise<ResultOf<AstrologyResult, Compact>> {
+  /** Vedic almanac for the moment of birth. */
+  async panchanga(input: AstrologyInput, options?: RequestOptions): Promise<ResultOf<PanchangaResult, Compact>> {
     return this.call('panchanga', checkParams(input, ASTROLOGY_REQUIRED, ASTROLOGY_OPTIONAL), options);
   }
-  async chartD1(input: AstrologyInput, options?: RequestOptions): Promise<ResultOf<AstrologyResult, Compact>> {
+  /** Vedic birth chart (D1, rashi). */
+  async chartD1(input: AstrologyInput, options?: RequestOptions): Promise<ResultOf<ChartD1Result, Compact>> {
     return this.call('chart-d1', checkParams(input, ASTROLOGY_REQUIRED, ASTROLOGY_OPTIONAL), options);
   }
 
@@ -352,8 +355,8 @@ export class NuminosClient<Compact extends boolean = false> {
   }
 }
 
-const ASTROLOGY_REQUIRED = ['birthDate', 'birthTime', 'birthLatitude', 'birthLongitude'];
-const ASTROLOGY_OPTIONAL = ['birthTimezone', 'ayanamsaName', 'houseSystem', 'nodeType'];
+const ASTROLOGY_REQUIRED = ['birthDate', 'birthTime', 'birthLatitude', 'birthLongitude', 'birthTimezone'];
+const ASTROLOGY_OPTIONAL = ['ayanamsaName', 'houseSystem', 'nodeType'];
 
 function checkKey(value: unknown): string {
   const key = typeof value === 'string' ? value.trim() : '';

@@ -42,10 +42,13 @@ Response: `{ "result": { ...structured JSON... } }`. Errors: `{ "error", "messag
 | Lo Shu grid | `lo-shu-grid` | `birthDate` |
 | Vortex | `vortex` | `number` |
 | Pinnacles | `pinnacles` | `birthDate` |
-| Everything (16 traditions) | `full-profile` | `fullName`, `birthDate` |
-| Planet positions | `ephemeris` | `birthDate`, `birthTime`, `birthLatitude`, `birthLongitude` |
+| Eleven core calculations at once | `full-profile` | `fullName`, `birthDate` |
+| All 16 traditions | MCP tool `calculate_full_profile` | `fullName`, `birthDate` |
+| Planet positions | `ephemeris` | `birthDate`, `birthTime`, `birthLatitude`, `birthLongitude`, `birthTimezone` (always; UTC is assumed without it) |
 | Vedic calendar | `panchanga` | same as ephemeris |
 | Vedic D1 chart | `chart-d1` | same as ephemeris |
+
+Known wrong at the moment: the ascendant and houses (180 degrees off), the panchanga yoga, yamaganda and weekday, the Mayan Tzolkin, the Kua number, dasha start dates and some runes. Do not present these as facts. List: `docs/verification.md`.
 
 ## Compact mode (for LLM pipelines)
 

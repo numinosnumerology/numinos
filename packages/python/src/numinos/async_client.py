@@ -150,40 +150,40 @@ class AsyncNuminosClient(Core):
     # --- Composite and astrological ----------------------------------
 
     async def full_profile(self, full_name: str, birth_date: str, *,
-                           target_year: Optional[int] = None) -> Dict[str, Any]:
-        """All 16 traditions in one call. ``target_year`` sets the Personal Year block."""
-        return cast(Dict[str, Any], await self.call("full-profile", check_params(
+                           target_year: Optional[int] = None) -> t.FullProfileResult:
+        """The 11 single-endpoint number results for one person, in one call."""
+        return cast(t.FullProfileResult, await self.call("full-profile", check_params(
             full_name=full_name, birth_date=birth_date, target_year=target_year)))
 
     async def ephemeris(
         self, birth_date: str, birth_time: str, birth_latitude: float, birth_longitude: float, *,
-        birth_timezone: Optional[str] = None, ayanamsa_name: Optional[str] = None,
+        birth_timezone: str, ayanamsa_name: Optional[str] = None,
         house_system: Optional[str] = None, node_type: Optional[str] = None,
-    ) -> Dict[str, Any]:
-        """Planetary positions. Local birth time; ``birth_timezone`` is an IANA name."""
-        return cast(Dict[str, Any], await self.call("ephemeris", check_params(
+    ) -> t.EphemerisResult:
+        """Planetary positions. Local birth time; ``birth_timezone`` is its IANA name, or ``UTC``."""
+        return cast(t.EphemerisResult, await self.call("ephemeris", check_params(
             birth_date=birth_date, birth_time=birth_time, birth_latitude=birth_latitude,
             birth_longitude=birth_longitude, birth_timezone=birth_timezone, ayanamsa_name=ayanamsa_name,
             house_system=house_system, node_type=node_type)))
 
     async def panchanga(
         self, birth_date: str, birth_time: str, birth_latitude: float, birth_longitude: float, *,
-        birth_timezone: Optional[str] = None, ayanamsa_name: Optional[str] = None,
+        birth_timezone: str, ayanamsa_name: Optional[str] = None,
         house_system: Optional[str] = None, node_type: Optional[str] = None,
-    ) -> Dict[str, Any]:
-        """Vedic almanac for the moment of birth. Local birth time; ``birth_timezone`` is an IANA name."""
-        return cast(Dict[str, Any], await self.call("panchanga", check_params(
+    ) -> t.PanchangaResult:
+        """Vedic almanac for the moment of birth. Local birth time; ``birth_timezone`` is its IANA name, or ``UTC``."""
+        return cast(t.PanchangaResult, await self.call("panchanga", check_params(
             birth_date=birth_date, birth_time=birth_time, birth_latitude=birth_latitude,
             birth_longitude=birth_longitude, birth_timezone=birth_timezone, ayanamsa_name=ayanamsa_name,
             house_system=house_system, node_type=node_type)))
 
     async def chart_d1(
         self, birth_date: str, birth_time: str, birth_latitude: float, birth_longitude: float, *,
-        birth_timezone: Optional[str] = None, ayanamsa_name: Optional[str] = None,
+        birth_timezone: str, ayanamsa_name: Optional[str] = None,
         house_system: Optional[str] = None, node_type: Optional[str] = None,
-    ) -> Dict[str, Any]:
-        """Vedic birth chart (D1, rashi). Local birth time; ``birth_timezone`` is an IANA name."""
-        return cast(Dict[str, Any], await self.call("chart-d1", check_params(
+    ) -> t.ChartD1Result:
+        """Vedic birth chart (D1, rashi). Local birth time; ``birth_timezone`` is its IANA name, or ``UTC``."""
+        return cast(t.ChartD1Result, await self.call("chart-d1", check_params(
             birth_date=birth_date, birth_time=birth_time, birth_latitude=birth_latitude,
             birth_longitude=birth_longitude, birth_timezone=birth_timezone, ayanamsa_name=ayanamsa_name,
             house_system=house_system, node_type=node_type)))

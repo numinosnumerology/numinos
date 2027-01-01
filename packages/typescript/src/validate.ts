@@ -50,7 +50,13 @@ const time: Check = (field, value) => {
 
 const timezone: Check = (field, value) => {
   if (typeof value !== 'string' || !/^[A-Za-z][A-Za-z0-9_+\-/]*$/.test(value)) {
-    fail(field, 'must be an IANA name such as America/New_York, not an offset');
+    return fail(field, 'must be an IANA name such as America/New_York, not an offset');
+  }
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: value });
+  } catch {
+    // The API would silently read the time as UTC.
+    fail(field, 'is not a known time zone. Use an IANA name such as America/New_York');
   }
 };
 
@@ -84,7 +90,7 @@ export function checkParams(
     if (!required.includes(name) && !optional.includes(name)) {
       fail(name, `unknown parameter. Accepted: ${[...required, ...optional].join(', ')}`);
     }
-    if (value !== undefined) {
+    if (value !== undefined && !(value === null && required.includes(name))) {
       CHECKS[name]!(name, value);
       params[name] = value;
     }
