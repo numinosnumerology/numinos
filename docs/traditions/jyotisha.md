@@ -1,0 +1,39 @@
+# Jyotisha (Vedic Numerology and Astrology)
+
+The Vedic tradition contributes both numerology and the astronomical backbone of the platform: 27 Nakshatra lunar mansions, Dasha planetary periods, and the full Panchanga.
+
+## The 27 Nakshatras
+
+Each Nakshatra spans 13°20' of the ecliptic and carries a planetary ruler and presiding deity:
+
+| # | Nakshatra | Ruler | Deity |
+|---|---|---|---|
+| 1 | Ashwini | Ketu | Ashwini Kumaras |
+| 2 | Bharani | Venus | Yama |
+| 3 | Krittika | Sun | Agni |
+| 4 | Rohini | Moon | Brahma |
+| 5 | Mrigashira | Mars | Soma |
+| ... | ... | ... | ... |
+| 27 | Revati | Mercury | Pushan |
+
+(Full table returned by every Nakshatra-bearing endpoint, including degrees and pada.)
+
+## Vimshottari Dasha
+
+Planetary periods timed from the Moon's Nakshatra at birth: a 120-year cycle through Ketu (7y), Venus (20y), Sun (6y), Moon (10y), Mars (7y), Rahu (18y), Jupiter (16y), Saturn (19y), Mercury (17y). Sub-periods (Bhukti) nest inside.
+
+## Panchanga
+
+Five limbs of the Vedic day: **Vara** (weekday lord), **Tithi** (lunar day, 30 per month), **Nakshatra** (Moon's mansion), **Yoga** (Sun+Moon angular combination, 27), **Karana** (half-tithi, 11 names).
+
+## API endpoints
+
+```json
+{"endpoint": "ephemeris", "birthDate": "1990-05-15", "birthTime": "14:30", "birthLatitude": 40.7128, "birthLongitude": "-74.006"}
+{"endpoint": "panchanga", "birthDate": "1990-05-15", "birthTime": "14:30", "birthLatitude": 40.7128, "birthLongitude": -74.006}
+{"endpoint": "chart-d1", "birthDate": "1990-05-15", "birthTime": "14:30", "birthLatitude": 40.7128, "birthLongitude": -74.006}
+```
+
+Options: `ayanamsaName` (`lahiri` | `raman` | `krishnamurti`), `houseSystem` (`whole_sign` | `placidus`), `nodeType` (`mean` | `true`).
+
+MCP tools: `calculate_jyotisha`, `calculate_ephemeris`, `calculate_panchanga`.

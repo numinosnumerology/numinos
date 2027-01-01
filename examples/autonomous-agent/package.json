@@ -1,0 +1,17 @@
+{
+  "name": "numinos-example-autonomous-agent",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "NUMINOS HTTP 402 autonomous agent-pay loop (live + dry-run mock modes). Zero dependencies.",
+  "scripts": {
+    "start": "tsx agent.ts",
+    "dry-run": "tsx agent.ts --dry-run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.0"
+  }
+}

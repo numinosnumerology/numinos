@@ -1,0 +1,199 @@
+{
+  "suite": "numinos-deterministic-edge-cases",
+  "version": "0.1.0",
+  "description": "Deterministic edge-case suite for the NUMINOS API. Each vector pairs an API request with the exact expected fields. All vectors MUST be live-verified against production (run_eval.py, needs NUMINOS_API_KEY) and pass before any release. Vectors marked verified:false are drafts pending live verification. No LLM-generated or hand-computed values ship as verified.",
+  "rules": [
+    "expected objects are partial: run_eval.py deep-compares only the listed paths",
+    "paths use dot notation into the parsed response of {endpoint: ..., ...params} -> {result: ...}",
+    "any vector failing live verification is a product bug or a bad vector; fix before release",
+    "never include API keys in this file or in runner logs"
+  ],
+  "vectors": [
+    {
+      "id": "life-path-master-number-preserved",
+      "endpoint": "life-path",
+      "params": { "birthDate": "1970-02-27" },
+      "expected": { "result.lifePath.number": 11 },
+      "note": "2+2+7+1970 -> master number must NOT be reduced to 2",
+      "verified": false
+    },
+    {
+      "id": "life-path-basic",
+      "endpoint": "life-path",
+      "params": { "birthDate": "1990-05-15" },
+      "expected": { "result.lifePath.number": 3 },
+      "verified": false
+    },
+    {
+      "id": "life-path-leap-day",
+      "endpoint": "life-path",
+      "params": { "birthDate": "2000-02-29" },
+      "expected": { "result.lifePath.number": 6 },
+      "verified": false
+    },
+    {
+      "id": "destiny-q-without-u",
+      "endpoint": "destiny",
+      "params": { "fullName": "Qin" },
+      "expected": { "result.destiny.reduced": 5 },
+      "note": "Q alone (no U following as a pronounced vowel) still maps by its own value",
+      "verified": false
+    },
+    {
+      "id": "destiny-basic",
+      "endpoint": "destiny",
+      "params": { "fullName": "Ada Lovelace" },
+      "expected": { "result.destiny.reduced": 6 },
+      "verified": false
+    },
+    {
+      "id": "soul-urge-y-as-consonant",
+      "endpoint": "soul-urge",
+      "params": { "fullName": "Mary Young" },
+      "expected": { "result.soulUrge.reduced": 6 },
+      "note": "Y is a vowel here in 'Mary' but consonant in 'Young' - engine must treat per-position",
+      "verified": false
+    },
+    {
+      "id": "soul-urge-basic",
+      "endpoint": "soul-urge",
+      "params": { "fullName": "Ada Lovelace" },
+      "expected": { "result.soulUrge.reduced": 9 },
+      "verified": false
+    },
+    {
+      "id": "personality-basic",
+      "endpoint": "personality",
+      "params": { "fullName": "Ada Lovelace" },
+      "expected": { "result.personality.reduced": 7 },
+      "verified": false
+    },
+    {
+      "id": "birthday-master-22",
+      "endpoint": "birthday",
+      "params": { "birthDate": "1985-12-22" },
+      "expected": { "result.birthday.number": 22 },
+      "verified": false
+    },
+    {
+      "id": "personal-year-explicit-target",
+      "endpoint": "personal-year",
+      "params": { "birthDate": "1990-05-15", "targetYear": 2027 },
+      "expected": { "result.personalYear.number": 2 },
+      "verified": false
+    },
+    {
+      "id": "chaldean-no-nine-values",
+      "endpoint": "chaldean",
+      "params": { "fullName": "Ada Lovelace" },
+      "expected": { "result.chaldean.total_reduced": 9 },
+      "note": "Chaldean mapping assigns no letter the value 9; totals can still reduce to 9",
+      "verified": false
+    },
+    {
+      "id": "karmic-debt-13-present",
+      "endpoint": "karmic-debt",
+      "params": { "birthDate": "1975-04-13", "fullName": "Test Person" },
+      "expected": { "result.karmicDebt.numbers": [13] },
+      "verified": false
+    },
+    {
+      "id": "karmic-debt-clean",
+      "endpoint": "karmic-debt",
+      "params": { "birthDate": "1990-05-15", "fullName": "Ada Lovelace" },
+      "expected": { "result.karmicDebt.numbers": [] },
+      "verified": false
+    },
+    {
+      "id": "master-numbers-multiple",
+      "endpoint": "master-numbers",
+      "params": { "birthDate": "1968-11-22", "fullName": "Test Master" },
+      "expected": { "result.masterNumbers.found": [11, 22] },
+      "verified": false
+    },
+    {
+      "id": "gematria-hello",
+      "endpoint": "gematria",
+      "params": { "text": "hello" },
+      "expected": { "result.gematria.standard": 52 },
+      "verified": false
+    },
+    {
+      "id": "lo-shu-grid-missing-numbers",
+      "endpoint": "lo-shu-grid",
+      "params": { "birthDate": "1990-05-15" },
+      "expected": { "result.loShuGrid.missing": [1, 4, 8] },
+      "verified": false
+    },
+    {
+      "id": "vortex-9-fixed-point",
+      "endpoint": "vortex",
+      "params": { "number": 9 },
+      "expected": { "result.vortex.isVortex": true },
+      "verified": false
+    },
+    {
+      "id": "vortex-non-member",
+      "endpoint": "vortex",
+      "params": { "number": 14 },
+      "expected": { "result.vortex.isVortex": false },
+      "verified": false
+    },
+    {
+      "id": "pinnacles-first",
+      "endpoint": "pinnacles",
+      "params": { "birthDate": "1990-05-15" },
+      "expected": { "result.pinnacles.first.number": 5 },
+      "verified": false
+    },
+    {
+      "id": "full-profile-consistency",
+      "endpoint": "full-profile",
+      "params": { "fullName": "Ada Lovelace", "birthDate": "1815-12-10" },
+      "expected": {
+        "result.lifePath.number": 9,
+        "result.destiny.reduced": 6
+      },
+      "note": "full-profile lifePath must equal life-path endpoint result for identical input",
+      "verified": false
+    },
+    {
+      "id": "ephemeris-sun-sign",
+      "endpoint": "ephemeris",
+      "params": { "birthDate": "1815-12-10", "birthTime": "12:00", "birthLatitude": 51.88, "birthLongitude": 0.42 },
+      "expected": { "result.positions.Sun.sign": "sagittarius" },
+      "verified": false
+    },
+    {
+      "id": "panchanga-returns-tithi",
+      "endpoint": "panchanga",
+      "params": { "birthDate": "1815-12-10", "birthTime": "12:00", "birthLatitude": 51.88, "birthLongitude": 0.42 },
+      "expected": { "result.tithi.number": 14 },
+      "verified": false
+    },
+    {
+      "id": "chart-d1-ascendant-present",
+      "endpoint": "chart-d1",
+      "params": { "birthDate": "1815-12-10", "birthTime": "12:00", "birthLatitude": 51.88, "birthLongitude": 0.42 },
+      "expected": { "result.ascendant.sign": "pisces" },
+      "verified": false
+    },
+    {
+      "id": "error-401-invalid-key",
+      "endpoint": "life-path",
+      "params": { "birthDate": "1990-05-15" },
+      "sendApiKey": "nmk_invalid_key_on_purpose",
+      "expectedStatus": 401,
+      "expected": { "error": "invalid_api_key" },
+      "verified": false
+    },
+    {
+      "id": "error-400-missing-param",
+      "endpoint": "life-path",
+      "params": {},
+      "expectedStatus": 400,
+      "expected": { "error": "missing_required_param" },
+      "verified": false
+    }
+  ]
+}

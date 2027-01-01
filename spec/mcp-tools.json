@@ -1,0 +1,1210 @@
+{
+  "server": "numinos",
+  "serverVersion": "2.0.0",
+  "protocolVersion": "2025-03-26",
+  "exportedAt": "2027-01-01",
+  "toolCount": 46,
+  "tools": [
+    {
+      "name": "calculate_life_path",
+      "description": "Calculate the Life Path Number from a birth date. The most important number in numerology, representing the life journey and core purpose.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "birthDate"
+        ]
+      }
+    },
+    {
+      "name": "calculate_destiny",
+      "description": "Calculate the Destiny (Expression) Number from a full birth name. Represents natural talents, abilities, and life purpose.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "description": "Full birth name as written"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "fullName"
+        ]
+      }
+    },
+    {
+      "name": "calculate_soul_urge",
+      "description": "Calculate the Soul Urge (Heart's Desire) Number from vowels in the full name. Represents inner motivations and deepest desires.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "description": "Full birth name as written"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "fullName"
+        ]
+      }
+    },
+    {
+      "name": "calculate_personality",
+      "description": "Calculate the Personality Number from consonants in the full name. Represents how others perceive the individual.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "description": "Full birth name as written"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "fullName"
+        ]
+      }
+    },
+    {
+      "name": "calculate_birthday_number",
+      "description": "Calculate the Birthday Number from a birth date. Represents a sub-influence on the Life Path.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "birthDate"
+        ]
+      }
+    },
+    {
+      "name": "calculate_personal_year",
+      "description": "Calculate the Personal Year Number for a given birth date and target year. Shows the numerological theme for that year.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "targetYear": {
+            "type": "number",
+            "description": "Year to calculate for (defaults to current year)"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "birthDate"
+        ]
+      }
+    },
+    {
+      "name": "calculate_maturity",
+      "description": "Calculate the Maturity Number (Life Path + Destiny). Represents the merged life purpose that emerges around age 35-45.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "fullName": {
+            "type": "string",
+            "description": "Full birth name as written"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "birthDate",
+          "fullName"
+        ]
+      }
+    },
+    {
+      "name": "calculate_pinnacles",
+      "description": "Calculate the four Pinnacle Numbers and four Challenge Numbers from a birth date. Shows major life cycles and their challenges with age ranges.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "birthDate"
+        ]
+      }
+    },
+    {
+      "name": "calculate_bridges",
+      "description": "Calculate Bridge Numbers (absolute differences between core numbers). Shows how to connect and harmonize different aspects of the personality.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "fullName": {
+            "type": "string",
+            "description": "Full birth name as written"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "birthDate",
+          "fullName"
+        ]
+      }
+    },
+    {
+      "name": "calculate_inclusion_table",
+      "description": "Calculate the Inclusion Table (Table of Karmic Lessons) from a full name. Shows how many times each number 1-9 appears, missing numbers, subconscious self, and hidden passion.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "description": "Full birth name as written"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "fullName"
+        ]
+      }
+    },
+    {
+      "name": "detect_karmic_debt",
+      "description": "Detect Karmic Debt Numbers (13, 14, 16, 19) in a birth date and name. These indicate past-life patterns requiring resolution.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "fullName": {
+            "type": "string",
+            "description": "Full birth name as written"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "birthDate",
+          "fullName"
+        ]
+      }
+    },
+    {
+      "name": "find_master_numbers",
+      "description": "Find Master Numbers (11, 22, 33, 44) in a birth date and name. Master Numbers are never reduced in NUMINOS.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "fullName": {
+            "type": "string",
+            "description": "Full birth name as written"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "birthDate",
+          "fullName"
+        ]
+      }
+    },
+    {
+      "name": "calculate_cornerstone_capstone",
+      "description": "Calculate the Cornerstone (first consonant of first name), Capstone (last consonant of first name), and First Vowel. Shows how a person approaches life and completes things.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "description": "First name only"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "firstName"
+        ]
+      }
+    },
+    {
+      "name": "calculate_western",
+      "description": "Calculate Western/Pythagorean numerology: life path, destiny, soul urge, personality, maturity, birthday, bridges, pinnacles, challenges, inclusion table, and personal year/month/day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "description": "Full birth name as written"
+          },
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "currentName": {
+            "type": "string",
+            "description": "Current name (if different from birth name)"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "fullName",
+          "birthDate"
+        ]
+      }
+    },
+    {
+      "name": "calculate_chaldean",
+      "description": "Calculate Chaldean numerology. In the Chaldean system, letters are assigned values 1-8 (never 9). Returns the numeroscope with name and date components.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "description": "Full birth name as written"
+          },
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "fullName",
+          "birthDate"
+        ]
+      }
+    },
+    {
+      "name": "calculate_gematria",
+      "description": "Calculate English Gematria values for a name or text. Returns full value, per-part breakdown, vowels, and consonants.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Text to calculate gematria for"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "calculate_kabbalistic",
+      "description": "Calculate Kabbalistic numerology: all methods (standard, reduced, ordinal), Notarikon, Atbash, Albam, and Sephirot mapping.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "description": "Full birth name as written"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "fullName"
+        ]
+      }
+    },
+    {
+      "name": "calculate_chinese",
+      "description": "Calculate Chinese numerology: animal sign, element, yin/yang, Kua number, Lo Shu grid, and element relations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "birthDate"
+        ]
+      }
+    },
+    {
+      "name": "calculate_tibetan",
+      "description": "Calculate Tibetan/Kalachakra numerology: rabjung cycle, mewa, parkha, five forces, obstacles, and nidana.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "birthDate"
+        ]
+      }
+    },
+    {
+      "name": "calculate_jain",
+      "description": "Calculate Jain numerology: cosmic time cycle, tirthankaras, and nine tattvas.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "birthDate"
+        ]
+      }
+    },
+    {
+      "name": "calculate_jyotisha",
+      "description": "Calculate Jyotisha (Vedic astrology) numerology: nakshatra, Vimshottari dasha sequence, and planetary karaka.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "birthDate"
+        ]
+      }
+    },
+    {
+      "name": "calculate_abjad",
+      "description": "Calculate Abjad (Arabic) numerology: total value, Bismillah comparison, Jafr, and Wafq.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Name or text in Arabic or Latin letters"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "calculate_isopsephy",
+      "description": "Calculate Greek Isopsephy: total value and Beast (666) comparison.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Name or text in Greek or Latin letters"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "calculate_agrippan",
+      "description": "Calculate Agrippan (Renaissance magic) numerology: total value and planetary correspondences.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Name or text"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "calculate_katapayadi",
+      "description": "Calculate Katapayadi (Indian syllabic numerology): total value and melakarta raga mapping.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Name or text in Sanskrit or Latin letters"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "calculate_zoroastrian",
+      "description": "Calculate Zoroastrian numerology: profile and HHH (Holy, Humata, Hukhta) triangle.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "fullName": {
+            "type": "string",
+            "description": "Full birth name as written"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "birthDate",
+          "fullName"
+        ]
+      }
+    },
+    {
+      "name": "calculate_vortex",
+      "description": "Calculate Vortex Mathematics: Tesla 3-6-9, doubling circuit, sacred geometry, Fibonacci check, phi analysis, and frequency assignment.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "number",
+            "description": "Any number to compute the vortex circuit for"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "number"
+        ]
+      }
+    },
+    {
+      "name": "calculate_mayan",
+      "description": "Calculate Mayan calendric numerology: Tzolkin day sign, Haab month, and Long Count.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "birthDate"
+        ]
+      }
+    },
+    {
+      "name": "calculate_runic",
+      "description": "Calculate Norse Runic numerology: runic value and rune associations for a name.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Name or text"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "calculate_full_profile",
+      "description": "Calculate a complete numerological profile — all 16 traditions, all core numbers, pinnacles, karmic debt, master numbers, inclusion table, bridges, timing, and (if birth time/location provided) ephemeris, panchanga, chart D1, tithi numerology, pattern matrix, and Numinos Imprint.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "description": "Full birth name as written"
+          },
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "currentName": {
+            "type": "string",
+            "description": "Current name (if different from birth name)"
+          },
+          "birthTime": {
+            "type": "string",
+            "description": "Birth time in HH:MM format (optional, required for ephemeris)"
+          },
+          "birthLatitude": {
+            "type": "number",
+            "description": "Birth latitude (optional, required for ephemeris)"
+          },
+          "birthLongitude": {
+            "type": "number",
+            "description": "Birth longitude (optional, required for ephemeris)"
+          },
+          "birthTimezone": {
+            "type": "string",
+            "description": "IANA timezone (e.g. America/New_York). Optional but recommended for ephemeris."
+          },
+          "birthTimeKnown": {
+            "type": "boolean",
+            "description": "Whether birth time is known and accurate"
+          },
+          "relocation": {
+            "type": "object",
+            "properties": {
+              "latitude": {
+                "type": "number"
+              },
+              "longitude": {
+                "type": "number"
+              }
+            },
+            "description": "Relocation coordinates (optional)"
+          },
+          "ayanamsaName": {
+            "type": "string",
+            "enum": [
+              "lahiri",
+              "raman",
+              "krishnamurti"
+            ],
+            "description": "Ayanamsa for sidereal calculations (default: lahiri)"
+          },
+          "houseSystem": {
+            "type": "string",
+            "enum": [
+              "whole_sign",
+              "placidus"
+            ],
+            "description": "House system for chart D1 (default: whole_sign)"
+          },
+          "nodeType": {
+            "type": "string",
+            "enum": [
+              "mean",
+              "true"
+            ],
+            "description": "Node type for Rahu/Ketu (default: mean)"
+          },
+          "targetYear": {
+            "type": "number",
+            "description": "Year for personal year calculation (defaults to current year)"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "fullName",
+          "birthDate"
+        ]
+      }
+    },
+    {
+      "name": "calculate_ephemeris",
+      "description": "Calculate ephemeris snapshot: tropical and sidereal planet positions, signs, degrees, retrogrades, nodes, nakshatra, moon phase, tithi, houses, and ayanamsa. Requires birth time and location.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "birthTime": {
+            "type": "string",
+            "description": "Birth time in HH:MM format"
+          },
+          "birthLatitude": {
+            "type": "number"
+          },
+          "birthLongitude": {
+            "type": "number"
+          },
+          "birthTimezone": {
+            "type": "string",
+            "description": "IANA timezone"
+          },
+          "birthTimeKnown": {
+            "type": "boolean"
+          },
+          "relocation": {
+            "type": "object",
+            "properties": {
+              "latitude": {
+                "type": "number"
+              },
+              "longitude": {
+                "type": "number"
+              }
+            }
+          },
+          "ayanamsaName": {
+            "type": "string",
+            "enum": [
+              "lahiri",
+              "raman",
+              "krishnamurti"
+            ]
+          },
+          "houseSystem": {
+            "type": "string",
+            "enum": [
+              "whole_sign",
+              "placidus"
+            ]
+          },
+          "nodeType": {
+            "type": "string",
+            "enum": [
+              "mean",
+              "true"
+            ]
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "birthDate",
+          "birthTime",
+          "birthLatitude",
+          "birthLongitude"
+        ]
+      }
+    },
+    {
+      "name": "calculate_panchanga",
+      "description": "Calculate Panchanga (Vedic calendar): vara, tithi, nakshatra, yoga, karana, hora, kaalas, and sunrise/sunset. Requires birth time and location.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "birthTime": {
+            "type": "string",
+            "description": "Birth time in HH:MM format"
+          },
+          "birthLatitude": {
+            "type": "number"
+          },
+          "birthLongitude": {
+            "type": "number"
+          },
+          "birthTimezone": {
+            "type": "string",
+            "description": "IANA timezone"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "birthDate",
+          "birthTime",
+          "birthLatitude",
+          "birthLongitude"
+        ]
+      }
+    },
+    {
+      "name": "calculate_chart_d1",
+      "description": "Calculate the D1 (Rasi) birth chart: ascendant, midheaven, house system, all placements with sign/house/nakshatra/pada, and element/modality balance. Requires birth time and location.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "birthTime": {
+            "type": "string",
+            "description": "Birth time in HH:MM format"
+          },
+          "birthLatitude": {
+            "type": "number"
+          },
+          "birthLongitude": {
+            "type": "number"
+          },
+          "birthTimezone": {
+            "type": "string",
+            "description": "IANA timezone"
+          },
+          "ayanamsaName": {
+            "type": "string",
+            "enum": [
+              "lahiri",
+              "raman",
+              "krishnamurti"
+            ]
+          },
+          "houseSystem": {
+            "type": "string",
+            "enum": [
+              "whole_sign",
+              "placidus"
+            ]
+          },
+          "nodeType": {
+            "type": "string",
+            "enum": [
+              "mean",
+              "true"
+            ]
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "birthDate",
+          "birthTime",
+          "birthLatitude",
+          "birthLongitude"
+        ]
+      }
+    },
+    {
+      "name": "get_cosmic_clock",
+      "description": "Get a lightweight cosmic clock snapshot: universal day number for the current moment or a specified timestamp. Full planetary hours, moon phase, lunar mansion, and solar phase require the dedicated cosmic-clock edge function.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "description": "ISO 8601 timestamp (defaults to now)"
+          },
+          "timezone": {
+            "type": "string",
+            "description": "IANA timezone (defaults to UTC)"
+          },
+          "latitude": {
+            "type": "number",
+            "description": "Latitude for planetary hours (optional)"
+          },
+          "longitude": {
+            "type": "number",
+            "description": "Longitude for planetary hours (optional)"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_personal_timing",
+      "description": "Get personal timing for a birth date on a target date: personal day/month/year numbers, current pinnacle/challenge, and how they interact with the cosmic clock.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "targetDate": {
+            "type": "string",
+            "description": "Target date in YYYY-MM-DD format (defaults to today)"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "birthDate"
+        ]
+      }
+    },
+    {
+      "name": "calculate_compatibility",
+      "description": "Calculate compatibility between two people. Returns overall score, per-tradition scores, resonance points, growth points, and tension axes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "personA": {
+            "type": "object",
+            "properties": {
+              "fullName": {
+                "type": "string",
+                "description": "Full birth name as written"
+              },
+              "birthDate": {
+                "type": "string",
+                "description": "Birth date in YYYY-MM-DD format",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              }
+            },
+            "required": [
+              "fullName",
+              "birthDate"
+            ]
+          },
+          "personB": {
+            "type": "object",
+            "properties": {
+              "fullName": {
+                "type": "string",
+                "description": "Full birth name as written"
+              },
+              "birthDate": {
+                "type": "string",
+                "description": "Birth date in YYYY-MM-DD format",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              }
+            },
+            "required": [
+              "fullName",
+              "birthDate"
+            ]
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "personA",
+          "personB"
+        ]
+      }
+    },
+    {
+      "name": "verify_calculation",
+      "description": "Self-check tool: accepts a calculation type, inputs, and expected output, recomputes internally, and returns whether the result matches. Lets NUMINOS verify its own calculations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "calculationType": {
+            "type": "string",
+            "description": "The tool name to verify (e.g. calculate_life_path)"
+          },
+          "inputs": {
+            "type": "object",
+            "description": "The inputs that were used for the original calculation"
+          },
+          "expectedOutput": {
+            "type": "object",
+            "description": "The expected output to verify against"
+          }
+        },
+        "required": [
+          "calculationType",
+          "inputs",
+          "expectedOutput"
+        ]
+      }
+    },
+    {
+      "name": "cross_check_traditions",
+      "description": "Cross-check internal consistency across traditions in a full profile result. Checks that element balances sum correctly, bridge numbers match expected differences, and tradition numbers are internally consistent.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "profileResult": {
+            "type": "object",
+            "description": "A full profile result from calculate_full_profile"
+          }
+        },
+        "required": [
+          "profileResult"
+        ]
+      }
+    },
+    {
+      "name": "compare_readings",
+      "description": "Compare two full profile results (e.g. same person, different name spelling or birth time). Returns a structured diff of every number that changed, by how much, and which tradition is affected.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "readingA": {
+            "type": "object",
+            "description": "First full profile result"
+          },
+          "readingB": {
+            "type": "object",
+            "description": "Second full profile result"
+          }
+        },
+        "required": [
+          "readingA",
+          "readingB"
+        ]
+      }
+    },
+    {
+      "name": "get_engine_metadata",
+      "description": "Returns engine version, calculation precision, ayanamsa values, astronomy library version, and a manifest of all available tools with their current schema versions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "validate_birth_data",
+      "description": "Validate birth data before calculation. Returns whether the combination is valid, whether time is required for the requested calculations, and what will be unavailable without it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "birthTime": {
+            "type": "string",
+            "description": "Birth time in HH:MM format (optional)"
+          },
+          "birthLatitude": {
+            "type": "number"
+          },
+          "birthLongitude": {
+            "type": "number"
+          },
+          "requestedCalculations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of tool names you plan to call (optional)"
+          }
+        },
+        "required": [
+          "birthDate"
+        ]
+      }
+    },
+    {
+      "name": "find_pattern_resonances",
+      "description": "Find pattern resonances across traditions in a full profile result. Identifies numbers that repeat across traditions (agreement buckets), numbers that diverge (tension axes), and returns structured resonance/tension pairs with strength scores.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "profileResult": {
+            "type": "object",
+            "description": "A full profile result from calculate_full_profile"
+          }
+        },
+        "required": [
+          "profileResult"
+        ]
+      }
+    },
+    {
+      "name": "get_imprint",
+      "description": "Get the full Numinos Imprint: archetype, core signature, dominant triad, element profile, coherence score, temporal resonance, tradition summaries, inclusion lattice, and chord topology.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "description": "Birth date in YYYY-MM-DD format",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "fullName": {
+            "type": "string",
+            "description": "Full birth name as written"
+          },
+          "birthTime": {
+            "type": "string",
+            "description": "Birth time in HH:MM format (optional)"
+          },
+          "birthLatitude": {
+            "type": "number"
+          },
+          "birthLongitude": {
+            "type": "number"
+          },
+          "birthTimezone": {
+            "type": "string"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+          }
+        },
+        "required": [
+          "birthDate",
+          "fullName"
+        ]
+      }
+    },
+    {
+      "name": "get_capabilities",
+      "description": "Returns the full list of available tools, their input schemas, which require birth time, which require location, which traditions are available, and the current plan's feature flags.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_tool_schema",
+      "description": "Returns the JSON Schema input definition and an example input/output pair for a specific tool.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "toolName": {
+            "type": "string",
+            "description": "The tool name to get the schema for"
+          }
+        },
+        "required": [
+          "toolName"
+        ]
+      }
+    },
+    {
+      "name": "get_citation",
+      "description": "Returns the correct NUMINOS attribution string and a structured provenance object for any calculation result.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "_description": "Recorded API responses for --mocked benchmark runs (CI). Populated by running a live pass: NUMINOS_API_KEY=nmk_... python3 benchmarks/run_eval.py --record. Keys are vector ids; each holds the raw status + response the API returned. Contains no secrets.",
+  "_note": "This file starts empty. CI's mocked run is a no-op (all vectors SKIP) until a live pass has recorded fixtures. Do not hand-edit responses."
+}

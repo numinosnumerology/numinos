@@ -1,0 +1,53 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.numinosnumerology/mcp",
+  "display_name": "NUMINOS",
+  "description": "NUMINOS Numerology & Astrology MCP server: 46 tools across 16 numerological traditions plus ephemeris, panchanga, and Vedic D1 chart. Deterministic, structured JSON calculations with compact mode and HTTP 402 agent payments.",
+  "version": "2.0.0",
+  "created_at": "2026-12-01T00:00:00Z",
+  "updated_at": "2027-01-01T00:00:00Z",
+  "status": "active",
+  "icons": [
+    {
+      "src": "https://www.numinosnumerology.com/favicon-512.png",
+      "sizes": ["512x512"],
+      "mimeType": "image/png"
+    }
+  ],
+  "publisher": {
+    "name": "NUMINOS",
+    "url": "https://www.numinosnumerology.com",
+    "contactEmail": "info@numinosnumerology.com"
+  },
+  "namespace_proofs": [
+    {
+      "namespace": "com.numinosnumerology",
+      "proof_method": "dns",
+      "verified_at": "2026-12-01T00:00:00Z"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "NUMINOS API key (nag_ agent key or nmk_ plan key). Get one at https://www.numinosnumerology.com/api",
+          "is_required": true,
+          "is_secret": true
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/numinosnumerology/numinos",
+    "source": "external"
+  },
+  "licenses": [
+    {
+      "name": "Proprietary (engine). Docs and examples readable/citeable.",
+      "url": "https://github.com/numinosnumerology/numinos/blob/main/LICENSE"
+    }
+  ]
+}

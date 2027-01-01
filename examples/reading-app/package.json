@@ -1,0 +1,17 @@
+{
+  "name": "numinos-example-reading-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Minimal NUMINOS reading-app backend example (live + dry-run modes). Zero dependencies.",
+  "scripts": {
+    "start": "tsx main.ts",
+    "dry-run": "tsx main.ts --dry-run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.0"
+  }
+}

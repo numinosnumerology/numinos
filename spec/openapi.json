@@ -1,0 +1,1227 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NUMINOS Numerology and Astrology API",
+    "version": "1.1.0",
+    "description": "The definitive multi-tradition numerology and astrology calculation API. 17 endpoints covering 16 numerological traditions plus ephemeris, panchanga, and Vedic D1 chart. Includes MCP server and agentic payment protocol (HTTP 402) for autonomous AI agent integration.",
+    "contact": {
+      "name": "NUMINOS",
+      "url": "https://www.numinosnumerology.com",
+      "email": "info@numinosnumerology.com"
+    },
+    "license": {
+      "name": "Commercial use requires Architect plan or agent key credits",
+      "url": "https://www.numinosnumerology.com/pricing"
+    },
+    "externalDocs": {
+      "url": "https://www.numinosnumerology.com/api",
+      "description": "Full API documentation with examples and guides"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1",
+      "description": "NUMINOS API production server"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Core Numerology",
+      "description": "Life Path, Destiny, Soul Urge, Personality, Birthday, Personal Year"
+    },
+    {
+      "name": "Multi-Tradition",
+      "description": "Chaldean, Gematria, Lo Shu Grid, Vortex, Pinnacles, Karmic Debt, Master Numbers"
+    },
+    {
+      "name": "Astrology",
+      "description": "Ephemeris, Panchanga, Vedic D1 Chart"
+    },
+    {
+      "name": "Agentic Payments",
+      "description": "Agent recharge, balance checking, payment status"
+    },
+    {
+      "name": "Discovery",
+      "description": "Knowledge graph, MCP server, OpenAPI metadata"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Pass your NUMINOS API key (prefix: nmk_) or Agent key (prefix: nag_) in the X-API-Key header. Agent keys draw from a prepaid credit balance and support the HTTP 402 payment protocol."
+      }
+    },
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "invalid_request"
+          },
+          "message": {
+            "type": "string",
+            "example": "Missing required field: birthDate"
+          },
+          "remediation": {
+            "type": "string",
+            "description": "Human-readable suggestion for fixing the error",
+            "example": "Check that birthDate is in YYYY-MM-DD format."
+          }
+        }
+      },
+      "PaymentRequiredResponse": {
+        "type": "object",
+        "description": "Returned as HTTP 402 when agent credits are exhausted. Agents can autonomously recharge by POSTing to the pay_endpoint.",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "payment_required"
+          },
+          "message": {
+            "type": "string",
+            "example": "Agent has insufficient credits for this call."
+          },
+          "payment_url": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://www.numinosnumerology.com/pricing"
+          },
+          "price_cents": {
+            "type": "integer",
+            "example": 4
+          },
+          "auto_pay_eligible": {
+            "type": "boolean",
+            "example": true
+          },
+          "pay_endpoint": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/agent-pay"
+          },
+          "balance_endpoint": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/agent-pay/balance"
+          },
+          "balance_cents": {
+            "type": "integer",
+            "example": 0
+          },
+          "spending_limit_cents": {
+            "type": "integer",
+            "example": 2000
+          },
+          "period_spent_cents": {
+            "type": "integer",
+            "example": 200
+          },
+          "limit_exceeded": {
+            "type": "boolean",
+            "example": false
+          },
+          "remediation": {
+            "type": "string",
+            "example": "Recharge your agent key by POSTing to the pay_endpoint with recharge_option (small/medium/large), then retry this call."
+          },
+          "authentication_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Present only when 3D Secure authentication is required by the card issuer."
+          }
+        }
+      },
+      "LifePathRequest": {
+        "type": "object",
+        "required": [
+          "endpoint",
+          "birthDate"
+        ],
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "enum": [
+              "life-path"
+            ]
+          },
+          "birthDate": {
+            "type": "string",
+            "format": "date",
+            "example": "1990-05-15"
+          },
+          "compact": {
+            "type": "boolean",
+            "default": false,
+            "description": "Token-optimized response (40-52% reduction)"
+          }
+        }
+      },
+      "LifePathResult": {
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "example": "life-path"
+          },
+          "input": {
+            "type": "object",
+            "properties": {
+              "birthDate": {
+                "type": "string",
+                "example": "1990-05-15"
+              }
+            }
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "reduced": {
+                "type": "integer",
+                "example": 3
+              },
+              "master": {
+                "type": "boolean",
+                "example": false
+              },
+              "breakdown": {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "month": {
+                    "type": "integer",
+                    "example": 5
+                  },
+                  "day": {
+                    "type": "integer",
+                    "example": 6
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NameRequest": {
+        "type": "object",
+        "required": [
+          "endpoint",
+          "fullName"
+        ],
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "enum": [
+              "destiny",
+              "soul-urge",
+              "personality",
+              "chaldean"
+            ]
+          },
+          "fullName": {
+            "type": "string",
+            "example": "John Smith"
+          },
+          "compact": {
+            "type": "boolean",
+            "default": false,
+            "description": "Token-optimized response (40-52% reduction)"
+          }
+        }
+      },
+      "NameResult": {
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "example": "destiny"
+          },
+          "input": {
+            "type": "object",
+            "properties": {
+              "fullName": {
+                "type": "string",
+                "example": "John Smith"
+              }
+            }
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer",
+                "example": 163
+              },
+              "reduced": {
+                "type": "integer",
+                "example": 1
+              },
+              "master": {
+                "type": "boolean",
+                "example": false
+              },
+              "breakdown": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "letter": {
+                      "type": "string",
+                      "example": "j"
+                    },
+                    "value": {
+                      "type": "integer",
+                      "example": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "DateRequest": {
+        "type": "object",
+        "required": [
+          "endpoint",
+          "birthDate"
+        ],
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "enum": [
+              "birthday",
+              "personal-year",
+              "lo-shu-grid",
+              "pinnacles"
+            ]
+          },
+          "birthDate": {
+            "type": "string",
+            "format": "date",
+            "example": "1990-05-15"
+          },
+          "targetYear": {
+            "type": "integer",
+            "example": 2026,
+            "description": "Optional for personal-year"
+          },
+          "compact": {
+            "type": "boolean",
+            "default": false,
+            "description": "Token-optimized response (40-52% reduction)"
+          }
+        }
+      },
+      "DateNameRequest": {
+        "type": "object",
+        "required": [
+          "endpoint",
+          "birthDate",
+          "fullName"
+        ],
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "enum": [
+              "karmic-debt",
+              "master-numbers",
+              "full-profile"
+            ]
+          },
+          "birthDate": {
+            "type": "string",
+            "format": "date",
+            "example": "1990-05-15"
+          },
+          "fullName": {
+            "type": "string",
+            "example": "John Smith"
+          },
+          "targetYear": {
+            "type": "integer",
+            "example": 2026,
+            "description": "Optional for full-profile"
+          },
+          "compact": {
+            "type": "boolean",
+            "default": false,
+            "description": "Token-optimized response (40-52% reduction)"
+          }
+        }
+      },
+      "TextRequest": {
+        "type": "object",
+        "required": [
+          "endpoint",
+          "text"
+        ],
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "enum": [
+              "gematria"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "example": "Hello World"
+          },
+          "compact": {
+            "type": "boolean",
+            "default": false,
+            "description": "Token-optimized response (40-52% reduction)"
+          }
+        }
+      },
+      "NumberRequest": {
+        "type": "object",
+        "required": [
+          "endpoint",
+          "number"
+        ],
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "enum": [
+              "vortex"
+            ]
+          },
+          "number": {
+            "type": "integer",
+            "example": 42
+          },
+          "compact": {
+            "type": "boolean",
+            "default": false,
+            "description": "Token-optimized response (40-52% reduction)"
+          }
+        }
+      },
+      "EphemerisRequest": {
+        "type": "object",
+        "required": [
+          "endpoint",
+          "birthDate",
+          "birthTime",
+          "birthLatitude",
+          "birthLongitude"
+        ],
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "enum": [
+              "ephemeris",
+              "panchanga",
+              "chart-d1"
+            ]
+          },
+          "birthDate": {
+            "type": "string",
+            "format": "date",
+            "example": "1990-05-15"
+          },
+          "birthTime": {
+            "type": "string",
+            "example": "14:30",
+            "description": "HH:MM 24-hour format"
+          },
+          "birthLatitude": {
+            "type": "number",
+            "example": 40.7128
+          },
+          "birthLongitude": {
+            "type": "number",
+            "example": -74.006
+          },
+          "birthTimezone": {
+            "type": "string",
+            "example": "America/New_York",
+            "description": "IANA timezone (optional, improves accuracy)"
+          },
+          "ayanamsaName": {
+            "type": "string",
+            "enum": [
+              "lahiri",
+              "raman",
+              "krishnamurti"
+            ],
+            "default": "lahiri"
+          },
+          "houseSystem": {
+            "type": "string",
+            "enum": [
+              "whole_sign",
+              "placidus"
+            ],
+            "default": "whole_sign"
+          },
+          "nodeType": {
+            "type": "string",
+            "enum": [
+              "mean",
+              "true"
+            ],
+            "default": "mean",
+            "description": "Node type for Rahu/Ketu calculation"
+          },
+          "compact": {
+            "type": "boolean",
+            "default": false,
+            "description": "Token-optimized response (40-52% reduction)"
+          }
+        }
+      },
+      "AgentPayRequest": {
+        "type": "object",
+        "properties": {
+          "recharge_option": {
+            "type": "string",
+            "enum": [
+              "small",
+              "medium",
+              "large"
+            ],
+            "description": "small=$5/125 calls, medium=$20/500 calls, large=$50/1250 calls"
+          },
+          "amount_cents": {
+            "type": "integer",
+            "description": "Custom amount in cents (alternative to recharge_option)"
+          },
+          "auto_recharge": {
+            "type": "boolean",
+            "default": false,
+            "description": "If true, enables auto-recharge when credits drop below threshold"
+          }
+        },
+        "description": "Pass recharge_option (small/medium/large) or amount_cents, or enable auto_recharge on the agent key."
+      },
+      "AgentPayResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "message": {
+            "type": "string",
+            "example": "Credits recharged successfully."
+          },
+          "amount_cents": {
+            "type": "integer",
+            "example": 500
+          },
+          "calls_added": {
+            "type": "integer",
+            "example": 125
+          },
+          "new_balance_cents": {
+            "type": "integer",
+            "example": 500
+          },
+          "calls_available": {
+            "type": "integer",
+            "example": 125
+          },
+          "receipt_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "payment_intent_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "limit_exceeded": {
+            "type": "boolean",
+            "example": false
+          },
+          "spending_limit_cents": {
+            "type": "integer",
+            "example": 2000
+          },
+          "period_spent_cents": {
+            "type": "integer",
+            "example": 500
+          },
+          "balance_endpoint": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/agent-pay/balance"
+          }
+        }
+      },
+      "BalanceResponse": {
+        "type": "object",
+        "properties": {
+          "agent_key_status": {
+            "type": "string",
+            "example": "active"
+          },
+          "balance_cents": {
+            "type": "integer",
+            "example": 496
+          },
+          "calls_remaining": {
+            "type": "integer",
+            "example": 124
+          },
+          "free_calls_remaining": {
+            "type": "integer",
+            "example": 3
+          },
+          "total_calls_available": {
+            "type": "integer",
+            "example": 127
+          },
+          "spending_limit_cents": {
+            "type": "integer",
+            "example": 2000
+          },
+          "period_spent_cents": {
+            "type": "integer",
+            "example": 4
+          },
+          "auto_recharge": {
+            "type": "boolean",
+            "example": false
+          },
+          "auto_recharge_amount_cents": {
+            "type": "integer",
+            "example": 500
+          },
+          "last_recharge_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "per_call_cost_cents": {
+            "type": "integer",
+            "example": 4
+          },
+          "recharge_options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "example": "small"
+                },
+                "cents": {
+                  "type": "integer",
+                  "example": 500
+                },
+                "label": {
+                  "type": "string",
+                  "example": "$5.00"
+                },
+                "calls": {
+                  "type": "integer",
+                  "example": 125
+                }
+              }
+            }
+          }
+        }
+      },
+      "StatusResponse": {
+        "type": "object",
+        "properties": {
+          "payment_intent_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "succeeded",
+              "failed",
+              "refunded"
+            ]
+          },
+          "amount_cents": {
+            "type": "integer",
+            "example": 500
+          },
+          "service": {
+            "type": "string"
+          },
+          "stripe_payment_intent_id": {
+            "type": "string"
+          },
+          "receipt_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "error_message": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "CalculationResult": {
+        "type": "object",
+        "description": "Structured calculation result. Schema varies by endpoint. All results are deterministic.",
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "example": "life-path"
+          },
+          "input": {
+            "type": "object"
+          },
+          "result": {
+            "type": "object",
+            "description": "Endpoint-specific calculation results with deterministic values"
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "paths": {
+    "/numinos-api": {
+      "post": {
+        "tags": [
+          "Core Numerology",
+          "Multi-Tradition",
+          "Astrology"
+        ],
+        "summary": "Calculate (all endpoints)",
+        "description": "Single entry point for all 17 calculation endpoints. Pass the endpoint name in the request body to select the calculation.",
+        "operationId": "calculate",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Pass a unique key to safely retry this request without duplicate side effects."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "endpoint"
+                ],
+                "properties": {
+                  "endpoint": {
+                    "type": "string",
+                    "enum": [
+                      "life-path",
+                      "destiny",
+                      "soul-urge",
+                      "personality",
+                      "chaldean",
+                      "birthday",
+                      "personal-year",
+                      "karmic-debt",
+                      "master-numbers",
+                      "gematria",
+                      "lo-shu-grid",
+                      "vortex",
+                      "pinnacles",
+                      "full-profile",
+                      "ephemeris",
+                      "panchanga",
+                      "chart-d1"
+                    ]
+                  },
+                  "compact": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction for LLM consumption)"
+                  }
+                }
+              },
+              "examples": {
+                "lifePath": {
+                  "summary": "Life Path calculation",
+                  "value": {
+                    "endpoint": "life-path",
+                    "birthDate": "1990-05-15"
+                  }
+                },
+                "destiny": {
+                  "summary": "Destiny calculation",
+                  "value": {
+                    "endpoint": "destiny",
+                    "fullName": "Ada Lovelace"
+                  }
+                },
+                "fullProfile": {
+                  "summary": "Full profile (all calculations)",
+                  "value": {
+                    "endpoint": "full-profile",
+                    "fullName": "Ada Lovelace",
+                    "birthDate": "1815-12-10"
+                  }
+                },
+                "ephemeris": {
+                  "summary": "Ephemeris snapshot",
+                  "value": {
+                    "endpoint": "ephemeris",
+                    "birthDate": "1990-05-15",
+                    "birthTime": "14:30",
+                    "birthLatitude": 40.7128,
+                    "birthLongitude": -74.006
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful calculation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalculationResult"
+                },
+                "example": {
+                  "endpoint": "life-path",
+                  "input": {
+                    "birthDate": "1990-05-15"
+                  },
+                  "result": {
+                    "reduced": 3,
+                    "master": false,
+                    "breakdown": {
+                      "year": 1,
+                      "month": 5,
+                      "day": 6
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required — agent credits exhausted. Agents can autonomously recharge via the pay_endpoint.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequiredResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until rate limit resets"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/numinos-mcp": {
+      "post": {
+        "tags": [
+          "Discovery"
+        ],
+        "summary": "MCP Server (JSON-RPC 2.0)",
+        "description": "Model Context Protocol server. Supports tools/call, resources/list, resources/read, prompts/list, prompts/get. 46 tools, 38 resources, 5 prompts. Discovery manifest at /.well-known/mcp.json.",
+        "operationId": "mcp",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "jsonrpc",
+                  "method"
+                ],
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string",
+                    "enum": [
+                      "2.0"
+                    ]
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "tools/list",
+                      "tools/call",
+                      "resources/list",
+                      "resources/read",
+                      "prompts/list",
+                      "prompts/get"
+                    ]
+                  },
+                  "params": {
+                    "type": "object"
+                  },
+                  "id": {
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response"
+          },
+          "402": {
+            "description": "Payment required — agent credits exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequiredResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing API key"
+          }
+        }
+      }
+    },
+    "/agent-pay": {
+      "post": {
+        "tags": [
+          "Agentic Payments"
+        ],
+        "summary": "Agent Pay — Autonomous Recharge",
+        "description": "Allows AI agents to autonomously recharge their prepaid credit balance. Requires an agent key (prefix: nag_). Supports Idempotency-Key header for safe retries. If auto_recharge is true and a saved payment method exists, the system will automatically charge the saved card when credits drop below threshold.",
+        "operationId": "agentPay",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Pass a unique key to safely retry this recharge request without double-charging."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentPayRequest"
+              },
+              "examples": {
+                "small": {
+                  "summary": "Small recharge ($5 / 125 calls)",
+                  "value": {
+                    "recharge_option": "small"
+                  }
+                },
+                "medium": {
+                  "summary": "Medium recharge ($20 / 500 calls)",
+                  "value": {
+                    "recharge_option": "medium"
+                  }
+                },
+                "large": {
+                  "summary": "Large recharge ($50 / 1250 calls)",
+                  "value": {
+                    "recharge_option": "large"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Recharge successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentPayResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required — no saved payment method or 3D Secure authentication needed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequiredResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing agent key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Agentic Payments"
+        ],
+        "summary": "Agent Pay — Service Info",
+        "description": "Returns service information, recharge options, and available endpoints for the agent-pay service.",
+        "operationId": "agentPayInfo",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Service information"
+          }
+        }
+      }
+    },
+    "/agent-pay/balance": {
+      "get": {
+        "tags": [
+          "Agentic Payments"
+        ],
+        "summary": "Agent Balance — Check Credit Balance",
+        "description": "Returns the agent's current credit balance, calls remaining, free calls remaining, spending limit, and auto-recharge status. Agents should call this before making API calls to check if they have sufficient credits.",
+        "operationId": "agentBalance",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Agent balance information",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BalanceResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing agent key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent-pay/status": {
+      "get": {
+        "tags": [
+          "Agentic Payments"
+        ],
+        "summary": "Agent Pay — Payment Status Check",
+        "description": "Check the status of a previous payment intent. Agents should call this after a recharge request that timed out or returned an ambiguous response to reconcile the payment state.",
+        "operationId": "agentPayStatus",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "payment_intent_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The payment intent ID returned from a previous recharge attempt."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment intent status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Payment intent not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing agent key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/numinos-knowledge": {
+      "get": {
+        "tags": [
+          "Discovery"
+        ],
+        "summary": "Knowledge Graph (public, no auth)",
+        "description": "Returns the complete structured knowledge graph: 16 traditions, 21 calculation definitions with formulas, cross-tradition relationships, and API endpoint references. No authentication required.",
+        "operationId": "knowledgeGraph",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Knowledge graph JSON"
+          }
+        }
+      }
+    }
+  },
+  "x-agentic-payments": {
+    "protocol": "http_402",
+    "description": "NUMINOS supports autonomous agentic payments. Agent keys (prefix: nag_) get 5 free calls, then $0.04/call from prepaid balance. When exhausted, API returns HTTP 402 with pay_endpoint for autonomous recharge. Auto-recharge supported with saved Stripe payment methods.",
+    "agent_key_prefix": "nag_",
+    "free_allowance": 5,
+    "per_call_cost_cents": 4,
+    "pay_endpoint": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/agent-pay",
+    "balance_endpoint": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/agent-pay/balance",
+    "status_endpoint": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/agent-pay/status",
+    "pricing_catalog": "https://www.numinosnumerology.com/.well-known/pricing.json",
+    "recharge_options": [
+      {
+        "id": "small",
+        "cents": 500,
+        "display": "$5.00",
+        "calls": 125
+      },
+      {
+        "id": "medium",
+        "cents": 2000,
+        "display": "$20.00",
+        "calls": 500
+      },
+      {
+        "id": "large",
+        "cents": 5000,
+        "display": "$50.00",
+        "calls": 1250
+      }
+    ],
+    "auto_recharge": true,
+    "three_d_secure_support": true,
+    "idempotency_support": true,
+    "idempotency_header": "Idempotency-Key"
+  },
+  "x-mcp": {
+    "discovery": "https://www.numinosnumerology.com/.well-known/mcp.json",
+    "serverCard": "https://www.numinosnumerology.com/.well-known/mcp/server-card.json",
+    "transport": "jsonrpc-2.0",
+    "protocol_version": "2025-03-26",
+    "tool_count": 45,
+    "resource_count": 38,
+    "prompt_count": 5
+  },
+  "x-codeSamples": [
+    {
+      "lang": "curl",
+      "source": "curl -X POST https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api \\\n  -H \"Content-Type: application/json\" \\\n  -H \"X-API-Key: nmk_your_key_here\" \\\n  -d '{\"endpoint\":\"life-path\",\"birthDate\":\"1990-05-15\"}'"
+    },
+    {
+      "lang": "Python",
+      "source": "import requests\n\nresp = requests.post(\n    \"https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api\",\n    headers={\"X-API-Key\": \"nmk_your_key_here\", \"Content-Type\": \"application/json\"},\n    json={\"endpoint\": \"life-path\", \"birthDate\": \"1990-05-15\"}\n)\nprint(resp.json())"
+    },
+    {
+      "lang": "JavaScript",
+      "source": "const res = await fetch(\"https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\", \"X-API-Key\": \"nmk_your_key_here\" },\n  body: JSON.stringify({ endpoint: \"life-path\", birthDate: \"1990-05-15\" })\n});\nconst data = await res.json();"
+    }
+  ],
+  "x-rateLimit": {
+    "description": "Rate limits per plan tier (calls per 24 hours)",
+    "tiers": {
+      "architect": 10000,
+      "master": 5000,
+      "oracle": 2000,
+      "adept": 500,
+      "initiate": 100,
+      "seeker": 10
+    },
+    "window": "24h",
+    "header": "Retry-After"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "numinos-example-compatibility",
+  "private": true,
+  "version": "1.0.0",
+  "description": "NUMINOS compatibility example (Python, numinos SDK). 1 runtime dependency: httpx.",
+  "scripts": {
+    "dry-run": "python3 app.py --dry-run",
+    "start": "python3 app.py"
+  }
+}

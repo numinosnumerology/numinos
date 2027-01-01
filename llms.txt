@@ -1,0 +1,34 @@
+# NUMINOS — Numerology & Astrology API for humans and agents
+
+Deterministic, structured numerology and astrology calculations. 17 REST endpoints, 46 MCP tools, 16 traditions (200+ values per full profile). JSON in, JSON out — never generated text. Compact mode cuts LLM tokens 40–52%. HTTP 402 agent-pay protocol lets autonomous agents self-recharge.
+
+- REST: POST https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api with {"endpoint": ...} + X-API-Key header
+- MCP: https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp (JSON-RPC 2.0, protocol 2025-03-26)
+- SDKs: npm `numinos` (zero deps) · PyPI `numinos` (1 dep: httpx)
+- Docs: https://www.numinosnumerology.com/api · Pricing: https://www.numinosnumerology.com/pricing
+
+## Docs
+
+- [Quickstart](docs/quickstart.md): first call in under a minute
+- [Endpoints](docs/endpoints.md): all 17 endpoints with params
+- [Authentication](docs/authentication.md): nmk_ plan keys and nag_ agent keys
+- [Errors and limits](docs/errors-and-limits.md): error shapes, retry semantics, rate limits
+- [Agent payments](docs/agent-payments.md): the HTTP 402 self-recharge protocol
+- [MCP server](docs/mcp.md): 46 tools, 38 resources, 5 prompts, client configs
+- [Compact mode](docs/compact-mode.md): 40–52% token reduction for LLM pipelines
+- [Citing NUMINOS](docs/citing-numinos.md): citation formats
+- [Traditions](docs/traditions/): engineering reference for all 16 traditions
+- [llms-full.txt](llms-full.txt): everything above in one file
+
+## Code
+
+- [packages/typescript](packages/typescript/): npm `numinos`, zero dependencies
+- [packages/python](packages/python/): PyPI `numinos`, 1 dependency (httpx), sync + async
+- [examples](examples/): runnable reading app, 402 autonomous agent (dry-run mode), compatibility, MCP configs
+- [spec](spec/): openapi.json + mcp-tools.json (authoritative, exported from the live server)
+- [benchmarks](benchmarks/): deterministic edge-case suite, live or mocked
+
+## Optional
+
+- [server.json](server.json): MCP Registry entry
+- [CITATION.cff](CITATION.cff): academic citation metadata
