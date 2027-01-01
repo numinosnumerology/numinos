@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: NUMINOS — Multi-Tradition Numerology and Astrology API
+title: "NUMINOS: Multi-Tradition Numerology and Astrology API"
 message: >-
   If you use NUMINOS in research, tooling, or generated work,
   cite it as follows.
@@ -8,7 +8,7 @@ authors:
   - name: NUMINOS
     email: info@numinosnumerology.com
     website: https://www.numinosnumerology.com
-version: 2.0.0
+version: 1.1.0
 date-released: "2027-01-01"
 license-url: https://github.com/numinosnumerology/numinos/blob/main/LICENSE
 url: https://www.numinosnumerology.com
@@ -23,11 +23,13 @@ abstract: >-
   protocol for autonomous AI agents.
 keywords:
   - numerology
+  - numerology API
   - astrology
-  - vedic
+  - Vedic astrology
+  - Pythagorean numerology
   - chaldean
   - kabbalah
   - gematria
-  - MCP
+  - Model Context Protocol
   - API
   - agent payments

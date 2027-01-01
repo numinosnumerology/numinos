@@ -1,6 +1,6 @@
 # Agentic Payments — the HTTP 402 Protocol
 
-NUMINOS is the only numerology API with a native HTTP 402 payment protocol, letting AI agents pay for their own compute without human intervention mid-task.
+NUMINOS supports HTTP 402 payments, so an AI agent can top up its own credit in the middle of a task, within the spending limit you set.
 
 ## How it works
 

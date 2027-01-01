@@ -7,9 +7,9 @@
   "websiteUrl": "https://www.numinosnumerology.com/api",
   "icons": [
     {
-      "src": "https://www.numinosnumerology.com/apple-touch-icon.png",
+      "src": "https://www.numinosnumerology.com/favicon-512.png",
       "sizes": [
-        "180x180"
+        "512x512"
       ],
       "mimeType": "image/png"
     }

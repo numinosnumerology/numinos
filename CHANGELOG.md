@@ -5,6 +5,12 @@ All notable changes to the NUMINOS API, MCP server, and this documentation. Date
 ## [Unreleased]
 
 ### Changed
+- The 5 free calls are counted per account and shared across its agent keys.
+- MCP server: notifications get an empty 202, and the event-stream GET gets a 405. Standard MCP clients can now connect. Checked live on 2027-01-01.
+- MCP and REST calls without a valid key return links to create a key and see prices.
+- README and citation guide rewritten: statements a reader can check instead of superlatives, APA and BibTeX formats, and how to cite a single result.
+- `CITATION.cff` gives the API version (1.1.0), as in the OpenAPI file.
+- TypeScript 7 and Vitest 5 for development, which removes two critical advisories in the test tools. The published packages are not affected.
 - The SDKs and examples are now MIT licensed. The engine, API and MCP server stay proprietary.
 - Package descriptions and keywords use the terms developers search for.
 
@@ -18,6 +24,7 @@ All notable changes to the NUMINOS API, MCP server, and this documentation. Date
 - `server.json` and `context7.json` now match their published schemas.
 
 ### Added
+- Code of conduct, and issue forms that ask for what is needed to reproduce a problem.
 - `docs/get-a-key.md`, linked from every entry point.
 - Secret scanning, Dependabot, package install tests, link and version checks in CI.
 - `RELEASING.md` and a release workflow that publishes only when the tag matches the package versions.
@@ -29,7 +36,7 @@ All notable changes to the NUMINOS API, MCP server, and this documentation. Date
 
 ### Added
 - HTTP 402 agentic payment protocol: autonomous recharge via `agent-pay`, balance endpoint, payment status reconciliation, auto-recharge with saved Stripe payment methods, 3D Secure support.
-- Agent keys (`nag_` prefix) with prepaid balance, 5 free calls, $0.04/call, spending limits.
+- Agent keys (`nag_` prefix) with prepaid balance, 5 free calls per account, $0.04/call, spending limits.
 - `Idempotency-Key` header support on calculation and recharge requests.
 - Compact mode: `"compact": true` for 40–52% token reduction.
 - MCP server card at `/.well-known/mcp/server-card.json`.

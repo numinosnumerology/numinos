@@ -6,7 +6,7 @@ Deterministic, structured numerology and astrology calculations. 17 REST endpoin
 - MCP: https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp (JSON-RPC 2.0, protocol 2025-03-26)
 - SDKs (first npm/PyPI release pending, install from source until then): TypeScript `numinos` (zero deps) · Python `numinos` (1 dep: httpx)
 - Docs: https://www.numinosnumerology.com/api · Pricing: https://www.numinosnumerology.com/pricing
-- Get a key: https://www.numinosnumerology.com/account (agent keys include 5 free calls, then $0.04/call; every calculation needs a key)
+- Get a key: https://www.numinosnumerology.com/account (5 free calls per account, shared across its agent keys, then $0.04/call; every calculation needs a key)
 
 ## Docs
 

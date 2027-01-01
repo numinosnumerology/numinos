@@ -64,6 +64,15 @@ if len(sys.argv) > 1:
 if len(set(versions.values())) != 1:
     errors.append(f"package versions disagree: {versions}")
 
+api_version = json.loads((ROOT / "spec/openapi.json").read_text(encoding="utf-8"))["info"]["version"]
+for name, pattern in (
+    ("CITATION.cff", r"^version: (\S+)"),
+    ("README.md", r"API\*, version ([\d.]+\d)"),
+    ("docs/citing-numinos.md", r"^  version = \{([^}]+)\}"),
+):
+    if find(name, pattern) != api_version:
+        errors.append(f"{name}: cited version {find(name, pattern)} is not the API version {api_version}")
+
 package = json.loads((ROOT / "packages/typescript/package.json").read_text(encoding="utf-8"))
 if package.get("license") != "MIT" or find("packages/python/pyproject.toml", r'^license = "([^"]+)"') != "MIT":
     errors.append("package metadata must declare the MIT license")
