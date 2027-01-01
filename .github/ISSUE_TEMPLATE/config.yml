@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Get an API key or add credit
+    url: https://www.numinosnumerology.com/account
+    about: Create keys, buy credit and manage your plan.
+  - name: Account or billing help
+    url: https://www.numinosnumerology.com/contact
+    about: Contact us privately. Please do not post account details in an issue.
+  - name: Report a security problem
+    url: https://github.com/numinosnumerology/numinos/blob/main/SECURITY.md
+    about: Report it by email, never in a public issue.

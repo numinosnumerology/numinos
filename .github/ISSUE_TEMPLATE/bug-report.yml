@@ -1,0 +1,41 @@
+name: SDK or example problem
+description: An SDK or example fails or returns something unexpected
+title: "Bug: "
+labels: [bug]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Which SDK or example
+      description: For example Python SDK 1.0.0, or examples/reading-app
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Language and version
+      description: For example Python 3.12 or Node 24
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Code or command you ran
+      description: Remove your API key and any real birth data first.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: What happened
+      description: The full error message, if there is one.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: false

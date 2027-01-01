@@ -9,11 +9,13 @@
 
 ## GitHub issues
 
-Use the issue templates:
+[Open an issue](https://github.com/numinosnumerology/numinos/issues/new/choose) and pick a form:
 
-- **Documentation fix** — anything in these docs that doesn't match live behavior
-- **Example broken** — a runnable example fails against the live API
-- **Feature request** — endpoint, tool, or documentation additions
+- **Documentation fix**: the docs do not match what the API returns
+- **SDK or example problem**: an SDK or example fails
+- **Feature request**: an endpoint, tool or page you need
+
+Never post API keys or real birth data in an issue.
 
 ## Email
 

@@ -8,7 +8,7 @@ Documentation, runnable examples, and discovery files for the NUMINOS Numerology
 
 ## Reporting a documentation error
 
-Accuracy is the highest priority. If an example, response, or count doesn't match live API behavior, open an issue with the template **Documentation fix** and include:
+Accuracy is the highest priority. If an example, response, or count doesn't match live API behavior, open an issue with the **Documentation fix** form and include:
 
 1. The file and line
 2. What the doc claims
