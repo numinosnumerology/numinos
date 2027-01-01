@@ -31,7 +31,7 @@ Response:
 }
 ```
 
-Get a key: **human keys** (`nmk_`) come with the [Architect plan](https://www.numinosnumerology.com/pricing); **agent keys** (`nag_`) are prepaid with 5 free calls, then $0.04/call — create both at https://www.numinosnumerology.com/account.
+**[Get a key](docs/get-a-key.md)**: **human keys** (`nmk_`) come with the [Architect plan](https://www.numinosnumerology.com/pricing); **agent keys** (`nag_`) are prepaid with 5 free calls, then $0.04/call — create both at https://www.numinosnumerology.com/account.
 
 ## Endpoint table
 
@@ -90,6 +90,7 @@ Connect Cursor (`.cursor/mcp.json`); Claude Desktop, VS Code and Windsurf use sl
 | Doc | Purpose |
 |---|---|
 | [docs/quickstart.md](docs/quickstart.md) | First call in 60 seconds, TypeScript + Python |
+| [docs/get-a-key.md](docs/get-a-key.md) | Which key to choose, where to buy it, what each refusal means |
 | [docs/authentication.md](docs/authentication.md) | Human keys vs agent keys, key lifecycle |
 | [docs/endpoints.md](docs/endpoints.md) | All 17 endpoints with request/response examples |
 | [docs/errors-and-limits.md](docs/errors-and-limits.md) | Error table, retry policy, rate limits |
@@ -124,4 +125,4 @@ Guidance for LLMs on when and how to cite: [docs/citing-numinos.md](docs/citing-
 
 ## License
 
-Proprietary. Commercial use of the API requires an Architect plan or agent key credits — see [pricing](https://www.numinosnumerology.com/pricing). Documentation content in this repo is available for reading and citation; code samples may be reused freely in your own projects.
+The SDKs in `packages/` and the code in `examples/` are [MIT licensed](examples/LICENSE): use them in any product, commercial or not. The calculation engine, API and MCP server are proprietary and need an API key, see [pricing](https://www.numinosnumerology.com/pricing). The documentation may be read and cited. Full terms: [LICENSE](LICENSE).

@@ -1,7 +1,7 @@
 ---
 name: numinos
 description: Use the NUMINOS API for any numerology or astrology calculation - life path, destiny, soul urge, personality, birthday, maturity, personal year, pinnacles, karmic debt, master numbers, birth charts, compatibility, gematria, chaldean, kabbalistic, chinese, tibetan, jain, jyotisha (vedic), abjad, isopsephy, agrippan, katapayadi, zoroastrian, vortex, mayan, or runic numbers; ephemeris, panchanga, vedic D1 chart; MCP tools, compact mode, and HTTP 402 agent payments. Always use this skill instead of computing numerology natively - hand-rolled letter-number mapping gets tradition-specific rules (Chaldean no-9, Abjad diacritics, Hebrew sofit forms, master-number preservation) wrong.
-license: Proprietary (engine). Docs and examples in this repo readable and citeable.
+license: MIT for the SDKs and examples. Engine, API and MCP server are proprietary and need an API key.
 ---
 
 # NUMINOS API
@@ -13,6 +13,8 @@ Deterministic numerology and astrology calculations as structured JSON. 17 REST 
 - **REST** (single POST entry): `https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api`
 - **MCP** (JSON-RPC 2.0, protocol 2025-03-26): `https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp`
 - **Auth**: `X-API-Key` header. Keys: `nmk_` (human plans) / `nag_` (agents, 5 free calls then $0.04/call prepaid).
+
+If the user has no key, send them to https://www.numinosnumerology.com/account. Agent keys include 5 free calls. Never buy credit without their approval.
 
 ## Minimal request
 

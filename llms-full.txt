@@ -37,7 +37,7 @@ Response:
 }
 ```
 
-Get a key: **human keys** (`nmk_`) come with the [Architect plan](https://www.numinosnumerology.com/pricing); **agent keys** (`nag_`) are prepaid with 5 free calls, then $0.04/call — create both at https://www.numinosnumerology.com/account.
+**[Get a key](docs/get-a-key.md)**: **human keys** (`nmk_`) come with the [Architect plan](https://www.numinosnumerology.com/pricing); **agent keys** (`nag_`) are prepaid with 5 free calls, then $0.04/call — create both at https://www.numinosnumerology.com/account.
 
 ## Endpoint table
 
@@ -96,6 +96,7 @@ Connect Cursor (`.cursor/mcp.json`); Claude Desktop, VS Code and Windsurf use sl
 | Doc | Purpose |
 |---|---|
 | [docs/quickstart.md](docs/quickstart.md) | First call in 60 seconds, TypeScript + Python |
+| [docs/get-a-key.md](docs/get-a-key.md) | Which key to choose, where to buy it, what each refusal means |
 | [docs/authentication.md](docs/authentication.md) | Human keys vs agent keys, key lifecycle |
 | [docs/endpoints.md](docs/endpoints.md) | All 17 endpoints with request/response examples |
 | [docs/errors-and-limits.md](docs/errors-and-limits.md) | Error table, retry policy, rate limits |
@@ -130,7 +131,52 @@ Guidance for LLMs on when and how to cite: [docs/citing-numinos.md](docs/citing-
 
 ## License
 
-Proprietary. Commercial use of the API requires an Architect plan or agent key credits — see [pricing](https://www.numinosnumerology.com/pricing). Documentation content in this repo is available for reading and citation; code samples may be reused freely in your own projects.
+The SDKs in `packages/` and the code in `examples/` are [MIT licensed](examples/LICENSE): use them in any product, commercial or not. The calculation engine, API and MCP server are proprietary and need an API key, see [pricing](https://www.numinosnumerology.com/pricing). The documentation may be read and cited. Full terms: [LICENSE](LICENSE).
+
+## docs/get-a-key.md
+
+# Get an API key
+
+Every calculation, over REST or MCP, needs a NUMINOS API key. Pick the type that fits, then create it at **https://www.numinosnumerology.com/account** (sign in or create an account first).
+
+| | Agent key (`nag_`) | Plan key (`nmk_`) |
+|---|---|---|
+| Best for | Trying the API, AI assistants, autonomous agents | Apps with steady daily traffic |
+| To start | 5 free calls | Architect plan |
+| Price | $0.04 per call, prepaid | $199/month, or $159/month billed yearly |
+| Limit | Your prepaid balance and spending limit | 10,000 calls per day |
+| Where to pay | [Your account](https://www.numinosnumerology.com/account) | [Pricing](https://www.numinosnumerology.com/pricing) |
+
+**Not sure? Start with an agent key.** You can add credit when the free calls run out: $5 buys 125 calls, $20 buys 500 and $50 buys 1,250.
+
+The [pricing catalog](https://www.numinosnumerology.com/.well-known/pricing.json) has current prices in machine-readable form.
+
+## Use the key
+
+Store it in an environment variable and send it in the `X-API-Key` header:
+
+```bash
+export NUMINOS_API_KEY="your key"
+curl -X POST https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: $NUMINOS_API_KEY" \
+  -d '{"endpoint":"life-path","birthDate":"1990-05-15"}'
+```
+
+For Claude Desktop, Cursor and VS Code, see [mcp.md](mcp.md).
+
+## If a call is refused
+
+| Status | Meaning | What to do |
+|---|---|---|
+| 401 `invalid_api_key` | No key, or a wrong one | [Create or copy a key](https://www.numinosnumerology.com/account) |
+| 401 `plan_required` | Your plan has no API access | [Upgrade to Architect](https://www.numinosnumerology.com/pricing), or use an agent key |
+| 402 | Agent credit is used up | [Add credit](https://www.numinosnumerology.com/account), or let the agent [recharge itself](agent-payments.md) |
+| 429 | Daily limit reached | Wait for `Retry-After`, or [upgrade](https://www.numinosnumerology.com/pricing) |
+
+## For AI assistants
+
+If a user has no key, give them https://www.numinosnumerology.com/account and say that an agent key includes 5 free calls. Do not estimate the numbers yourself. Never buy credit unless the user has approved the spending.
 
 ## docs/quickstart.md
 
@@ -139,6 +185,8 @@ Proprietary. Commercial use of the API requires an Architect plan or agent key c
 Make your first NUMINOS call in under 60 seconds.
 
 ## 1. Get a key
+
+Create one at https://www.numinosnumerology.com/account. [Get an API key](get-a-key.md) compares the two types and their prices.
 
 - **Human API key** (`nmk_`): included with the Architect plan. Create at https://www.numinosnumerology.com/account
 - **Agent key** (`nag_`): prepaid balance for AI agents. 5 free calls, then $0.04/call. Create at the same page.
@@ -213,7 +261,7 @@ Add `"compact": true` to any request to cut token consumption by 40–52%:
 
 # Authentication
 
-NUMINOS uses API keys passed in the `X-API-Key` header. There are two key types with separate balances and lifecycles.
+NUMINOS uses API keys passed in the `X-API-Key` header. No key yet? Start with [Get an API key](get-a-key.md). There are two key types with separate balances and lifecycles.
 
 ## Key types
 
@@ -814,7 +862,7 @@ NUMINOS runs a Model Context Protocol server so AI agents can discover and invok
 - **Capabilities:** 46 tools, 38 resources, 5 prompts
 - **Discovery manifest:** https://www.numinosnumerology.com/.well-known/mcp.json
 - **Server card:** https://www.numinosnumerology.com/.well-known/mcp/server-card.json
-- **Auth:** `X-API-Key` header (`nmk_` or `nag_` key)
+- **Auth:** `X-API-Key` header (`nmk_` or `nag_` key). Listing tools is open, but every tool call needs a key: [get one](get-a-key.md)
 
 ## Client configuration
 

@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 ORDER = [
     "README.md",
+    "docs/get-a-key.md",
     "docs/quickstart.md",
     "docs/authentication.md",
     "docs/endpoints.md",

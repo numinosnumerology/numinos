@@ -1,6 +1,6 @@
 # Authentication
 
-NUMINOS uses API keys passed in the `X-API-Key` header. There are two key types with separate balances and lifecycles.
+NUMINOS uses API keys passed in the `X-API-Key` header. No key yet? Start with [Get an API key](get-a-key.md). There are two key types with separate balances and lifecycles.
 
 ## Key types
 

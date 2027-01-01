@@ -7,7 +7,7 @@ NUMINOS runs a Model Context Protocol server so AI agents can discover and invok
 - **Capabilities:** 46 tools, 38 resources, 5 prompts
 - **Discovery manifest:** https://www.numinosnumerology.com/.well-known/mcp.json
 - **Server card:** https://www.numinosnumerology.com/.well-known/mcp/server-card.json
-- **Auth:** `X-API-Key` header (`nmk_` or `nag_` key)
+- **Auth:** `X-API-Key` header (`nmk_` or `nag_` key). Listing tools is open, but every tool call needs a key: [get one](get-a-key.md)
 
 ## Client configuration
 

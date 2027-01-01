@@ -25,7 +25,7 @@
       "headers": [
         {
           "name": "X-API-Key",
-          "description": "NUMINOS API key (nag_ agent key or nmk_ plan key). Get one at https://www.numinosnumerology.com/api",
+          "description": "NUMINOS API key (nag_ agent key or nmk_ plan key). Get one at https://www.numinosnumerology.com/account",
           "isRequired": true,
           "isSecret": true
         }
