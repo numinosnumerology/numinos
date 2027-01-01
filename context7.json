@@ -1,7 +1,7 @@
 {
   "projectTitle": "NUMINOS Numerology & Astrology API and MCP Server",
   "description": "NUMINOS is a multi-tradition numerology and astrology calculation engine: a REST API (17 endpoints) and an MCP server (46 tools, 38 resources, 5 prompts). It computes 16 numerological traditions simultaneously from name and birth data, producing 200+ structured, deterministic JSON calculations per reading. Includes compact mode (40-52% token reduction), HTTP 402 agent payments with idempotent recharge, and TypeScript/Python SDKs.",
-  "includeExtensions": ["md", "json", "txt", "py", "ts", "cjs", "cff"],
+  "includeExtensions": [".md", ".json", ".txt", ".py", ".ts", ".cjs", ".cff"],
   "excludeFolders": [
     ".github",
     "node_modules",

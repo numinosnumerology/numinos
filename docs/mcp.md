@@ -13,15 +13,15 @@ NUMINOS runs a Model Context Protocol server so AI agents can discover and invok
 
 ### Claude Desktop
 
-`claude_desktop_config.json`:
+`claude_desktop_config.json` only launches local servers, so connect through the `mcp-remote` bridge (needs Node.js):
 
 ```json
 {
   "mcpServers": {
     "numinos": {
-      "type": "url",
-      "url": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp",
-      "headers": { "X-API-Key": "nag_your_key_here" }
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp", "--header", "X-API-Key:${NUMINOS_KEY}"],
+      "env": { "NUMINOS_KEY": "nag_your_key_here" }
     }
   }
 }
@@ -35,7 +35,6 @@ NUMINOS runs a Model Context Protocol server so AI agents can discover and invok
 {
   "mcpServers": {
     "numinos": {
-      "type": "url",
       "url": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp",
       "headers": { "X-API-Key": "nag_your_key_here" }
     }
@@ -72,13 +71,13 @@ with the `X-API-Key` header. `initialize` returns `protocolVersion 2025-03-26` a
 ## Tool catalog (46 tools)
 
 ### Core numerology
-`calculate_life_path`, `calculate_destiny`, `calculate_soul_urge`, `calculate_personality`, `calculate_birthday_number`, `calculate_personal_year`, `calculate_maturity`, `calculate_bridges`, `calculate_cornerstone_capstone`, `calculate_inclusion_table`
+`calculate_life_path`, `calculate_destiny`, `calculate_soul_urge`, `calculate_personality`, `calculate_birthday_number`, `calculate_personal_year`, `calculate_maturity`, `calculate_bridges`, `calculate_cornerstone_capstone`, `calculate_inclusion_table`, `calculate_western`
 
 ### Per-tradition calculators
 `calculate_chaldean`, `calculate_kabbalistic`, `calculate_chinese`, `calculate_tibetan`, `calculate_jain`, `calculate_jyotisha`, `calculate_abjad`, `calculate_isopsephy`, `calculate_agrippan`, `calculate_katapayadi`, `calculate_zoroastrian`, `calculate_vortex`, `calculate_mayan`, `calculate_runic`, `calculate_gematria`
 
 ### Astrology and ephemeris
-`calculate_ephemeris`, `calculate_panchanga`
+`calculate_ephemeris`, `calculate_panchanga`, `calculate_chart_d1`
 
 ### Unified profile and synthesis
 `calculate_full_profile`, `get_imprint`

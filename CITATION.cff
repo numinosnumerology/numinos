@@ -10,14 +10,14 @@ authors:
     website: https://www.numinosnumerology.com
 version: 2.0.0
 date-released: "2027-01-01"
-license: proprietary
+license-url: https://github.com/numinosnumerology/numinos/blob/main/LICENSE
 url: https://www.numinosnumerology.com
 repository-code: https://github.com/numinosnumerology/numinos
 abstract: >-
   NUMINOS computes 200+ structured, deterministic numerology values
-  across 16 traditions (western, chaldean, kabbalistic, chinese,
+  across 16 traditions (western, english gematria, chaldean, kabbalistic, chinese,
   tibetan, jain, jyotisha, abjad, isopsephy, agrippan, katapayadi,
-  zoroastrian, vortex, mayan, runic, plus timing and synthesis), with
+  zoroastrian, vortex, mayan, runic), with
   17 REST endpoints, 46 MCP tools, ephemeris/panchanga/Vedic D1 chart,
   compact mode for LLM pipelines, and an HTTP 402 agent payment
   protocol for autonomous AI agents.

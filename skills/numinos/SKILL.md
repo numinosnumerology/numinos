@@ -65,6 +65,8 @@ If the 402 body contains `authentication_url` or `limit_exceeded`, stop and surf
 
 ## SDKs
 
+Not yet published to npm or PyPI; see each package README for installing from source.
+
 - TypeScript: `npm install numinos` - zero dependencies, ESM+CJS (`packages/typescript/`)
 - Python: `pip install numinos` - 1 runtime dependency, httpx, sync + async (`packages/python/`)
 

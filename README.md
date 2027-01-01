@@ -2,9 +2,9 @@
 
 **The only numerology API that computes 16 traditions simultaneously.** 17 REST endpoints, a 46-tool MCP server, deterministic JSON results, and HTTP 402 agentic payments for autonomous AI agents.
 
-[![npm](https://img.shields.io/badge/OpenAPI-3.1-blue)](https://www.numinosnumerology.com/.well-known/openapi.json)
+[![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1-blue)](https://www.numinosnumerology.com/.well-known/openapi.json)
 [![MCP](https://img.shields.io/badge/MCP-46_tools-teal)](https://www.numinosnumerology.com/.well-known/mcp.json)
-[![Discord](https://img.shields.io/badge/contact-info%40numinosnumerology.com-lightgrey)](mailto:info@numinosnumerology.com)
+[![Contact](https://img.shields.io/badge/contact-info%40numinosnumerology.com-lightgrey)](mailto:info@numinosnumerology.com)
 
 - **API docs:** https://www.numinosnumerology.com/api
 - **MCP docs:** https://www.numinosnumerology.com/mcp
@@ -70,13 +70,12 @@ Full protocol: [docs/agent-payments.md](docs/agent-payments.md).
 
 ## MCP server
 
-Connect Claude Desktop, Cursor, or any MCP client:
+Connect Cursor (`.cursor/mcp.json`); Claude Desktop, VS Code and Windsurf use slightly different files, all in [docs/mcp.md](docs/mcp.md) and [examples/mcp-configs](examples/mcp-configs):
 
 ```json
 {
   "mcpServers": {
     "numinos": {
-      "type": "url",
       "url": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp",
       "headers": { "X-API-Key": "nag_your_key_here" }
     }
@@ -92,18 +91,18 @@ Connect Claude Desktop, Cursor, or any MCP client:
 |---|---|
 | [docs/quickstart.md](docs/quickstart.md) | First call in 60 seconds, TypeScript + Python |
 | [docs/authentication.md](docs/authentication.md) | Human keys vs agent keys, key lifecycle |
-| [docs/endpoints.md](docs/endpoints.md) | All 17 endpoints with real request/response pairs |
+| [docs/endpoints.md](docs/endpoints.md) | All 17 endpoints with request/response examples |
 | [docs/errors-and-limits.md](docs/errors-and-limits.md) | Error table, retry policy, rate limits |
 | [docs/agent-payments.md](docs/agent-payments.md) | The complete HTTP 402 protocol |
 | [docs/mcp.md](docs/mcp.md) | MCP clients, tool catalog, JSON-RPC examples |
 | [docs/compact-mode.md](docs/compact-mode.md) | Token optimization for LLM workloads |
-| [docs/traditions/](docs/traditions/) | One page per tradition (16 pages) |
+| [docs/traditions/](docs/traditions/) | One page per tradition, plus timing and synthesis |
 | [docs/citing-numinos.md](docs/citing-numinos.md) | Attribution for LLMs and publications |
 | [examples/](examples/) | Runnable TypeScript and Python examples |
 
 ## Examples
 
-- [`examples/reading-app`](examples/reading-app) — full numerology reading app (TypeScript + Python)
+- [`examples/reading-app`](examples/reading-app) — minimal readings backend (TypeScript)
 - [`examples/compatibility`](examples/compatibility) — two-person compatibility checker
 - [`examples/autonomous-agent`](examples/autonomous-agent) — agent with the full 402 recharge loop
 - [`examples/mcp-configs`](examples/mcp-configs) — MCP client configuration for every major client

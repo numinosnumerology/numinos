@@ -6,15 +6,15 @@ Get an agent key (`nag_`) at https://www.numinosnumerology.com/account — 5 fre
 
 ## Claude Desktop
 
-`Settings → Developer → Edit Config`, or edit `claude_desktop_config.json` directly:
+`Settings → Developer → Edit Config` opens `claude_desktop_config.json`. That file only launches local servers, so connect through the `mcp-remote` bridge (needs Node.js):
 
 ```json
 {
   "mcpServers": {
     "numinos": {
-      "type": "url",
-      "url": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp",
-      "headers": { "X-API-Key": "nag_your_key_here" }
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp", "--header", "X-API-Key:${NUMINOS_KEY}"],
+      "env": { "NUMINOS_KEY": "nag_your_key_here" }
     }
   }
 }
@@ -30,7 +30,6 @@ Restart Claude Desktop. Ask: *"Use NUMINOS to calculate the life path for a birt
 {
   "mcpServers": {
     "numinos": {
-      "type": "url",
       "url": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp",
       "headers": { "X-API-Key": "nag_your_key_here" }
     }
@@ -98,6 +97,6 @@ curl -X POST https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp \
 | Symptom | Cause | Fix |
 |---|---|---|
 | HTTP 401 on every call | Missing/invalid `X-API-Key` header | Check the header name and key prefix (`nag_` or `nmk_`) |
-| HTTP 402 mid-session | Prepaid balance exhausted | See [agent-payments](../docs/agent-payments.md) — the agent can self-recharge |
+| HTTP 402 mid-session | Prepaid balance exhausted | See [agent-payments](../../docs/agent-payments.md) — the agent can self-recharge |
 | `protocolVersion` mismatch | Client pinned to an older spec | Server speaks `2025-03-26`; update the client or pin the same version |
 | Tools list empty | Key has no MCP access | Agent keys include MCP by default; for plan keys check your tier at /account |

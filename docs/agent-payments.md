@@ -105,7 +105,7 @@ async function callNuminos(body: object, apiKey: string) {
 }
 ```
 
-A complete runnable version with timeout reconciliation is in [`examples/autonomous-agent`](../examples/autonomous-agent).
+This version is abridged: it does not retry a recharge whose response was lost. A runnable version that does, reusing the same `Idempotency-Key`, is in [`examples/autonomous-agent`](../examples/autonomous-agent).
 
 ## Balance check before long jobs
 

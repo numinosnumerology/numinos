@@ -30,4 +30,4 @@ Accuracy is the highest priority. If an example, response, or count doesn't matc
 
 ## Security
 
-Never commit API keys, tokens, or personal birth data. See [SECURITY.md](../SECURITY.md) for disclosure procedures.
+Never commit API keys, tokens, or personal birth data. See [SECURITY.md](SECURITY.md) for disclosure procedures.
