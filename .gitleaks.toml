@@ -1,0 +1,19 @@
+title = "NUMINOS secret scan"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "numinos-api-key"
+description = "NUMINOS API key (nmk_ plan key or nag_ agent key)"
+regex = '''\b(?:nmk|nag)_[A-Za-z0-9]{16,}\b'''
+keywords = ["nmk_", "nag_"]
+
+# Placeholders used in the docs. Real keys never match these patterns.
+[[allowlists]]
+description = "Documentation placeholders"
+regexTarget = "match"
+regexes = [
+  '''(?:nmk|nag)_your_key''',
+  '''Idempotency-Key: (?:recharge|[0-9a-f]{8}-|\$|<)''',
+]

@@ -24,7 +24,9 @@ All code here talks to the live API or to mocked HTTP fixtures.
 ## Commands
 
 ```bash
-scripts/validate.sh        # full local validation (what CI runs)
+bash scripts/validate.sh               # full local validation
+python3 scripts/check-repo.py          # JSON, links, licenses, versions, dependencies
+python3 scripts/build-llms-full.py     # regenerate llms-full.txt after editing docs
 bash scripts/check-drift.sh            # doc/spec count consistency
 cd packages/typescript && npm ci && npm run build && npm test
 cd packages/python && pip install -e '.[dev]' && pytest
@@ -50,6 +52,6 @@ context7.json  Context7 indexing config
 
 ## Publishing
 
-Releases are tag-driven via `.github/workflows/release.yml`: npm Trusted
+Step-by-step guide: `RELEASING.md`. Releases are tag-driven via `.github/workflows/release.yml`: npm Trusted
 Publishing (provenance) + PyPI Trusted Publisher. No static tokens. Do not
 add `NPM_TOKEN`/`PYPI_TOKEN` secrets — they are unused by design.

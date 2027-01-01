@@ -2,7 +2,7 @@
 """Generates llms-full.txt by concatenating repo docs in reading order.
 
 Run from repo root: python3 scripts/build-llms-full.py
-CI regenerates this on every docs change (build-llms-full.yml).
+Commit the result with your docs change: CI fails if the file is stale.
 """
 
 from pathlib import Path

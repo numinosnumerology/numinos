@@ -2,6 +2,24 @@
 
 All notable changes to the NUMINOS API, MCP server, and this documentation. Dates are ISO format. The API follows semantic versioning via the OpenAPI spec version.
 
+## [Unreleased]
+
+### Fixed
+- Letter and value tables for abjad, isopsephy, katapayadi and the Elder Futhark, and the Zoroastrian day names.
+- Worked examples in `docs/endpoints.md`, recomputed with the reference engine.
+- Golden vectors with wrong expected values. All remain unverified until a live run.
+- Python package build, and strict type errors in the TypeScript examples.
+- Examples and SDK READMEs read `lifePath.reduced`, the field the API documents.
+- Claude Desktop setup, which needs the `mcp-remote` bridge.
+- `server.json` and `context7.json` now match their published schemas.
+
+### Added
+- Secret scanning, Dependabot, package install tests, link and version checks in CI.
+- `RELEASING.md` and a release workflow that publishes only when the tag matches the package versions.
+
+### Removed
+- The workflow that committed `llms-full.txt` directly to `main`. CI now fails if the file is stale.
+
 ## [1.1.0] — 2026-12
 
 ### Added

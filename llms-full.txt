@@ -8,9 +8,9 @@ Generated from github.com/numinosnumerology/numinos. Live API: https://ejobcpsqu
 
 **The only numerology API that computes 16 traditions simultaneously.** 17 REST endpoints, a 46-tool MCP server, deterministic JSON results, and HTTP 402 agentic payments for autonomous AI agents.
 
-[![npm](https://img.shields.io/badge/OpenAPI-3.1-blue)](https://www.numinosnumerology.com/.well-known/openapi.json)
+[![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1-blue)](https://www.numinosnumerology.com/.well-known/openapi.json)
 [![MCP](https://img.shields.io/badge/MCP-46_tools-teal)](https://www.numinosnumerology.com/.well-known/mcp.json)
-[![Discord](https://img.shields.io/badge/contact-info%40numinosnumerology.com-lightgrey)](mailto:info@numinosnumerology.com)
+[![Contact](https://img.shields.io/badge/contact-info%40numinosnumerology.com-lightgrey)](mailto:info@numinosnumerology.com)
 
 - **API docs:** https://www.numinosnumerology.com/api
 - **MCP docs:** https://www.numinosnumerology.com/mcp
@@ -76,13 +76,12 @@ Full protocol: [docs/agent-payments.md](docs/agent-payments.md).
 
 ## MCP server
 
-Connect Claude Desktop, Cursor, or any MCP client:
+Connect Cursor (`.cursor/mcp.json`); Claude Desktop, VS Code and Windsurf use slightly different files, all in [docs/mcp.md](docs/mcp.md) and [examples/mcp-configs](examples/mcp-configs):
 
 ```json
 {
   "mcpServers": {
     "numinos": {
-      "type": "url",
       "url": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp",
       "headers": { "X-API-Key": "nag_your_key_here" }
     }
@@ -98,18 +97,18 @@ Connect Claude Desktop, Cursor, or any MCP client:
 |---|---|
 | [docs/quickstart.md](docs/quickstart.md) | First call in 60 seconds, TypeScript + Python |
 | [docs/authentication.md](docs/authentication.md) | Human keys vs agent keys, key lifecycle |
-| [docs/endpoints.md](docs/endpoints.md) | All 17 endpoints with real request/response pairs |
+| [docs/endpoints.md](docs/endpoints.md) | All 17 endpoints with request/response examples |
 | [docs/errors-and-limits.md](docs/errors-and-limits.md) | Error table, retry policy, rate limits |
 | [docs/agent-payments.md](docs/agent-payments.md) | The complete HTTP 402 protocol |
 | [docs/mcp.md](docs/mcp.md) | MCP clients, tool catalog, JSON-RPC examples |
 | [docs/compact-mode.md](docs/compact-mode.md) | Token optimization for LLM workloads |
-| [docs/traditions/](docs/traditions/) | One page per tradition (16 pages) |
+| [docs/traditions/](docs/traditions/) | One page per tradition, plus timing and synthesis |
 | [docs/citing-numinos.md](docs/citing-numinos.md) | Attribution for LLMs and publications |
 | [examples/](examples/) | Runnable TypeScript and Python examples |
 
 ## Examples
 
-- [`examples/reading-app`](examples/reading-app) — full numerology reading app (TypeScript + Python)
+- [`examples/reading-app`](examples/reading-app) — minimal readings backend (TypeScript)
 - [`examples/compatibility`](examples/compatibility) — two-person compatibility checker
 - [`examples/autonomous-agent`](examples/autonomous-agent) — agent with the full 402 recharge loop
 - [`examples/mcp-configs`](examples/mcp-configs) — MCP client configuration for every major client
@@ -280,6 +279,8 @@ Content-Type: application/json
 
 Select the calculation with the `endpoint` field in the JSON body. Results are deterministic: the same input always produces the same output. Add `"compact": true` to any request for 40–52% fewer tokens.
 
+> The numbers in these examples were recalculated on 2027-01-01 from the published letter tables and the NUMINOS reference engine. They have not yet been replayed against the live API with a key; `benchmarks/run_eval.py` does that.
+
 ---
 
 ## life-path
@@ -317,8 +318,8 @@ Destiny (Expression) number from the full birth name — all letters, Pythagorea
   "endpoint": "destiny",
   "input": {"fullName": "Ada Lovelace"},
   "result": {
-    "total": 96,
-    "reduced": 6,
+    "total": 36,
+    "reduced": 9,
     "master": false,
     "breakdown": [{"letter": "a", "value": 1}, {"letter": "d", "value": 4}]
   }
@@ -362,7 +363,7 @@ Personal Year cycle for any target year (defaults to the current year).
   "endpoint": "personal-year",
   "input": {"birthDate": "1990-05-15", "targetYear": 2027},
   "result": {
-    "personalYear": 1,
+    "personalYear": 4,
     "master": false,
     "universalYear": 2,
     "breakdown": {"birthMonth": 5, "birthDay": 6, "currentYear": 2}
@@ -415,7 +416,7 @@ Scans Life Path and Expression positions for master numbers (11, 22, 33, 44).
   "result": {
     "masters": [],
     "lifePath": 3,
-    "expression": 6
+    "expression": 9
   }
 }
 ```
@@ -455,11 +456,11 @@ The 3x3 Lo Shu magic square tally from a birth date.
   "endpoint": "lo-shu-grid",
   "input": {"birthDate": "1990-05-15"},
   "result": {
-    "counts": {"1": 1, "2": 0, "3": 0, "4": 1, "5": 1, "6": 0, "7": 0, "8": 0, "9": 1},
+    "counts": {"1": 2, "2": 0, "3": 0, "4": 0, "5": 2, "6": 0, "7": 0, "8": 0, "9": 2},
     "grid": [
-      [{"number": 4, "count": 1, "present": true}, {"number": 9, "count": 1, "present": true}, {"number": 2, "count": 0, "present": false}],
-      [{"number": 3, "count": 0, "present": false}, {"number": 5, "count": 1, "present": true}, {"number": 7, "count": 0, "present": false}],
-      [{"number": 8, "count": 0, "present": false}, {"number": 1, "count": 1, "present": true}, {"number": 6, "count": 0, "present": false}]
+      [{"number": 4, "count": 0, "present": false}, {"number": 9, "count": 2, "present": true}, {"number": 2, "count": 0, "present": false}],
+      [{"number": 3, "count": 0, "present": false}, {"number": 5, "count": 2, "present": true}, {"number": 7, "count": 0, "present": false}],
+      [{"number": 8, "count": 0, "present": false}, {"number": 1, "count": 2, "present": true}, {"number": 6, "count": 0, "present": false}]
     ]
   }
 }
@@ -495,15 +496,15 @@ The four Pinnacle and four Challenge cycles with age timing.
   "input": {"birthDate": "1990-05-15"},
   "result": {
     "pinnacles": [
-      {"number": 2, "startAge": 0, "endAge": 33},
-      {"number": 2, "startAge": 34, "endAge": 42},
-      {"number": 4, "startAge": 43, "endAge": 51},
+      {"number": 11, "startAge": 0, "endAge": 33},
+      {"number": 7, "startAge": 34, "endAge": 42},
+      {"number": 9, "startAge": 43, "endAge": 51},
       {"number": 6, "startAge": 52, "endAge": null}
     ],
     "challenges": [
-      {"number": 4, "startAge": 0, "endAge": 33},
-      {"number": 4, "startAge": 34, "endAge": 42},
-      {"number": 2, "startAge": 43, "endAge": 51},
+      {"number": 1, "startAge": 0, "endAge": 33},
+      {"number": 5, "startAge": 34, "endAge": 42},
+      {"number": 4, "startAge": 43, "endAge": 51},
       {"number": 4, "startAge": 52, "endAge": null}
     ],
     "lifePath": 3
@@ -766,7 +767,7 @@ async function callNuminos(body: object, apiKey: string) {
 }
 ```
 
-A complete runnable version with timeout reconciliation is in [`examples/autonomous-agent`](../examples/autonomous-agent).
+This version is abridged: it does not retry a recharge whose response was lost. A runnable version that does, reusing the same `Idempotency-Key`, is in [`examples/autonomous-agent`](../examples/autonomous-agent).
 
 ## Balance check before long jobs
 
@@ -819,15 +820,15 @@ NUMINOS runs a Model Context Protocol server so AI agents can discover and invok
 
 ### Claude Desktop
 
-`claude_desktop_config.json`:
+`claude_desktop_config.json` only launches local servers, so connect through the `mcp-remote` bridge (needs Node.js):
 
 ```json
 {
   "mcpServers": {
     "numinos": {
-      "type": "url",
-      "url": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp",
-      "headers": { "X-API-Key": "nag_your_key_here" }
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp", "--header", "X-API-Key:${NUMINOS_KEY}"],
+      "env": { "NUMINOS_KEY": "nag_your_key_here" }
     }
   }
 }
@@ -841,7 +842,6 @@ NUMINOS runs a Model Context Protocol server so AI agents can discover and invok
 {
   "mcpServers": {
     "numinos": {
-      "type": "url",
       "url": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp",
       "headers": { "X-API-Key": "nag_your_key_here" }
     }
@@ -878,13 +878,13 @@ with the `X-API-Key` header. `initialize` returns `protocolVersion 2025-03-26` a
 ## Tool catalog (46 tools)
 
 ### Core numerology
-`calculate_life_path`, `calculate_destiny`, `calculate_soul_urge`, `calculate_personality`, `calculate_birthday_number`, `calculate_personal_year`, `calculate_maturity`, `calculate_bridges`, `calculate_cornerstone_capstone`, `calculate_inclusion_table`
+`calculate_life_path`, `calculate_destiny`, `calculate_soul_urge`, `calculate_personality`, `calculate_birthday_number`, `calculate_personal_year`, `calculate_maturity`, `calculate_bridges`, `calculate_cornerstone_capstone`, `calculate_inclusion_table`, `calculate_western`
 
 ### Per-tradition calculators
 `calculate_chaldean`, `calculate_kabbalistic`, `calculate_chinese`, `calculate_tibetan`, `calculate_jain`, `calculate_jyotisha`, `calculate_abjad`, `calculate_isopsephy`, `calculate_agrippan`, `calculate_katapayadi`, `calculate_zoroastrian`, `calculate_vortex`, `calculate_mayan`, `calculate_runic`, `calculate_gematria`
 
 ### Astrology and ephemeris
-`calculate_ephemeris`, `calculate_panchanga`
+`calculate_ephemeris`, `calculate_panchanga`, `calculate_chart_d1`
 
 ### Unified profile and synthesis
 `calculate_full_profile`, `get_imprint`
@@ -1064,11 +1064,11 @@ NUMINOS is a structured calculation and knowledge layer — not a text-generatio
 
 # Abjad (Arabic Numerology)
 
-The Abjad al-Kabir ("great Abjad") system assigns values 1–1000 to the 28 Arabic letters in groups of nine. Widely used across the Islamic world for name analysis and chronograms — dates encoded in phrases whose letter totals yield the year.
+The Abjad al-Kabir ("great Abjad") system assigns values 1–1000 to the 28 Arabic letters: nine units, nine tens, nine hundreds, and 1000. Widely used across the Islamic world for name analysis and chronograms — dates encoded in phrases whose letter totals yield the year.
 
 ## Letter values (Abjad al-Kabir)
 
-| Value | Letters |
+| Value | Letter |
 |---|---|
 | 1 | ا (alif) |
 | 2 | ب (ba) |
@@ -1077,20 +1077,29 @@ The Abjad al-Kabir ("great Abjad") system assigns values 1–1000 to the 28 Arab
 | 5 | ه (ha) |
 | 6 | و (waw) |
 | 7 | ز (zay) |
-| 8 | ح (ha) |
-| 9 | ط (ta) |
+| 8 | ح (ḥa) |
+| 9 | ط (ṭa) |
 | 10 | ي (ya) |
-| 20 | ك (kaf), ل (lam) |
-| 30 | م (mim), ن (nun) |
-| 40 | س (sin), ع (ayn) |
-| 50 | ف (fa), ص (sad) |
-| 60 | ق (qad), ر (ra) |
-| 70 | ش (shin), ت (ta) |
-| 80 | ث (tha), خ (kha) |
-| 90 | ذ (dhal), ض (dad) |
-| 100 | ظ (zha), غ (ghayn) ... up to 1000 |
+| 20 | ك (kaf) |
+| 30 | ل (lam) |
+| 40 | م (mim) |
+| 50 | ن (nun) |
+| 60 | س (sin) |
+| 70 | ع (ayn) |
+| 80 | ف (fa) |
+| 90 | ص (ṣad) |
+| 100 | ق (qaf) |
+| 200 | ر (ra) |
+| 300 | ش (shin) |
+| 400 | ت (ta) |
+| 500 | ث (tha) |
+| 600 | خ (kha) |
+| 700 | ذ (dhal) |
+| 800 | ض (ḍad) |
+| 900 | ظ (ẓa) |
+| 1000 | غ (ghayn) |
 
-The sequence follows the archaic ḥabāʼī letter order (ابجد هوز حطي كلمن سعفص قرشت ثخذ ظغ), not modern alphabet position.
+The sequence follows the archaic ḥabāʼī letter order (ابجد هوز حطي كلمن سعفص قرشت ثخذ ضظغ), not modern alphabet position.
 
 ## Edge cases the engine handles
 
@@ -1174,8 +1183,8 @@ Response shape (abridged):
 {
   "result": {
     "chaldean": {
-      "total": 46,
-      "reduced": 9,
+      "total": 39,
+      "reduced": 3,
       "master": null,
       "breakdown": [
         {"letter": "A", "value": 1}, {"letter": "d", "value": 4},
@@ -1240,21 +1249,39 @@ The ancient Greek practice of summing letter values using the Milesian numeral s
 
 ## How it reads
 
-Like Hebrew gematria, isopsephy treats words with equal totals as kin: the practice is inscribed on the Delphi temple ("know thyself" partitions into meaningful sums). Words sharing a total were read as related in essence — ancient writers built whole arguments on such equations.
+Like Hebrew gematria, isopsephy treats words with equal totals as kin: a graffito at Pompeii reads "I love her whose number is 545". Words sharing a total were read as related in essence.
 
 ## Letter values (Milesian / Ionic system)
 
-| Value | Letters |
+| Value | Letter |
 |---|---|
-| 1 | Α (alpha), Β (beta), Γ (gamma), Δ (delta), Ε (epsilon) |
-| 6 | Ϝ (stigma/digamma) |
-| 7 | Ζ (zeta), Η (eta), Θ (theta) |
-| 10 | Ι (iota), Κ (kappa), Λ (lambda), Μ (mu), Ν (nu) |
-| 20 | Ξ (xi), Ο (omicron), Π (pi) |
-| 30 | Ϙ (koppa), Ρ (rho) |
-| 100 | Σ (sigma), Τ (tau), Υ (upsilon), Φ (phi) |
-| 200 | Χ (chi), Ψ (psi), Ω (omega) |
-| 300 | Ϡ (sampi) |
+| 1 | Α (alpha) |
+| 2 | Β (beta) |
+| 3 | Γ (gamma) |
+| 4 | Δ (delta) |
+| 5 | Ε (epsilon) |
+| 6 | Ϛ (stigma/digamma) |
+| 7 | Ζ (zeta) |
+| 8 | Η (eta) |
+| 9 | Θ (theta) |
+| 10 | Ι (iota) |
+| 20 | Κ (kappa) |
+| 30 | Λ (lambda) |
+| 40 | Μ (mu) |
+| 50 | Ν (nu) |
+| 60 | Ξ (xi) |
+| 70 | Ο (omicron) |
+| 80 | Π (pi) |
+| 90 | Ϙ (koppa) |
+| 100 | Ρ (rho) |
+| 200 | Σ (sigma) |
+| 300 | Τ (tau) |
+| 400 | Υ (upsilon) |
+| 500 | Φ (phi) |
+| 600 | Χ (chi) |
+| 700 | Ψ (psi) |
+| 800 | Ω (omega) |
+| 900 | Ϡ (sampi) |
 
 Note the archaic letters — stigma (6), koppa (90), sampi (900) — which modern Greek dropped but isopsephy requires. Accents, breathings, and diacritics do not affect values; final sigma (ς) counts as sigma (200).
 
@@ -1296,7 +1323,7 @@ Jain tradition reads numbers through the cosmology of time cycles: the Kalachakr
 ## API endpoint
 
 ```json
-{"endpoint": "full-profile", "fullName": "Mahavir", "birthDate": "-0599-03-30"}
+{"endpoint": "full-profile", "fullName": "Mahavir", "birthDate": "1990-05-15"}
 ```
 
 Jain values appear inside the `traditions.jain` block of a full profile, alongside every other tradition, with the same `{total, reduced, ...}` shape.
@@ -1336,14 +1363,14 @@ Five limbs of the Vedic day: **Vara** (weekday lord), **Tithi** (lunar day, 30 p
 ## API endpoints
 
 ```json
-{"endpoint": "ephemeris", "birthDate": "1990-05-15", "birthTime": "14:30", "birthLatitude": 40.7128, "birthLongitude": "-74.006"}
+{"endpoint": "ephemeris", "birthDate": "1990-05-15", "birthTime": "14:30", "birthLatitude": 40.7128, "birthLongitude": -74.006}
 {"endpoint": "panchanga", "birthDate": "1990-05-15", "birthTime": "14:30", "birthLatitude": 40.7128, "birthLongitude": -74.006}
 {"endpoint": "chart-d1", "birthDate": "1990-05-15", "birthTime": "14:30", "birthLatitude": 40.7128, "birthLongitude": -74.006}
 ```
 
 Options: `ayanamsaName` (`lahiri` | `raman` | `krishnamurti`), `houseSystem` (`whole_sign` | `placidus`), `nodeType` (`mean` | `true`).
 
-MCP tools: `calculate_jyotisha`, `calculate_ephemeris`, `calculate_panchanga`.
+MCP tools: `calculate_jyotisha`, `calculate_ephemeris`, `calculate_panchanga`, `calculate_chart_d1`.
 
 ## docs/traditions/kabbalistic.md
 
@@ -1391,24 +1418,24 @@ MCP tools: `calculate_gematria`, `calculate_kabbalistic`.
 
 # Katapayadi Numerology
 
-The South Indian Sanskrit system where a word's *leading digits* determine its value: letters map to digits 1–9 by the mnemonic kā-ṭa-pa-yā-adi ("beginning with ka, ta, pa, ya"). Its most famous application is codifying the 72 Melakarta ragas of Carnatic music — each raga's name encodes its scale numerically.
+The South Indian Sanskrit system where consonants stand for the digits 0–9. The name is the mnemonic ka-ṭa-pa-yā-ādi ("beginning with ka, ṭa, pa, ya"): each of those four letters starts a run that counts from 1. Its most famous application is codifying the 72 Melakarta ragas of Carnatic music — each raga's name encodes its scale numerically.
 
 ## The mapping (Sanskrit vargas)
 
-| Digit | Consonant families |
-|---|---|
-| 1 | क ख ग घ ङ (ka-varga); य र ल व partially |
-| 2 | च छ ज झ ञ (ca-varga) |
-| 3 | ट ठ ड ढ ण (ṭa-varga) |
-| 4 | त थ द ध न (ta-varga) |
-| 5 | प फ ब भ म (pa-varga) |
-| 6 | य (ya) |
-| 7 | र (ra) |
-| 8 | ल (la) |
-| 9 | व (va) |
-| 0 | vowels and the anusvara |
+| Digit | ka-group | ṭa-group | pa-group | ya-group |
+|---|---|---|---|---|
+| 1 | क ka | ट ṭa | प pa | य ya |
+| 2 | ख kha | ठ ṭha | फ pha | र ra |
+| 3 | ग ga | ड ḍa | ब ba | ल la |
+| 4 | घ gha | ढ ḍha | भ bha | व va |
+| 5 | ङ ṅa | ण ṇa | म ma | श śa |
+| 6 | च ca | त ta | — | ष ṣa |
+| 7 | छ cha | थ tha | — | स sa |
+| 8 | ज ja | द da | — | ह ha |
+| 9 | झ jha | ध dha | — | — |
+| 0 | ञ ña | न na | — | — |
 
-Reading rule (and the tradition's signature quirk): digits are read in **reverse order** — the *last* letter of the word contributes the *most significant* digit. Vowels at word start are ignored; standalone vowels contribute 0.
+Reading rule (and the tradition's signature quirk): digits are read in **reverse order** — the *last* letter of the word contributes the *most significant* digit. A vowel attached to a consonant adds nothing; a standalone vowel counts as 0. Example: *Mecakalyani* begins ma (5), ca (6), read in reverse as 65, its melakarta number.
 
 ## Edge cases the engine handles
 
@@ -1464,14 +1491,14 @@ The 24-rune Elder Futhark alphabet, ordered f-u-th-a-r-k, carries numerological 
 
 | # | Rune | # | Rune | # | Rune |
 |---|---|---|---|---|---|
-| 1 | Fehu | 9 | Nauthiz | 17 | Ehwaz |
-| 2 | Uruz | 10 | Isa | 18 | Mannaz |
-| 3 | Thurisaz | 11 | Jera | 19 | Laguz |
-| 4 | Ansuz | 12 | Eihwaz | 20 | Ingwaz |
-| 5 | Raidho | 13 | Perthro | 21 | Dagaz |
-| 6 | Kenaz | 14 | Algiz | 22 | Othala |
-| 7 | Gebo | 15 | Sowilo | 23 | (wrap to Fehu cycle) |
-| 8 | Wunjo | 16 | Tiwaz | 24 | (wrap to Uruz cycle) |
+| 1 | Fehu | 9 | Hagalaz | 17 | Tiwaz |
+| 2 | Uruz | 10 | Nauthiz | 18 | Berkano |
+| 3 | Thurisaz | 11 | Isa | 19 | Ehwaz |
+| 4 | Ansuz | 12 | Jera | 20 | Mannaz |
+| 5 | Raidho | 13 | Eihwaz | 21 | Laguz |
+| 6 | Kenaz | 14 | Perthro | 22 | Ingwaz |
+| 7 | Gebo | 15 | Algiz | 23 | Dagaz |
+| 8 | Wunjo | 16 | Sowilo | 24 | Othala |
 
 ## Aettir (life-cycle domains)
 
@@ -1483,7 +1510,7 @@ The 24-rune Elder Futhark alphabet, ordered f-u-th-a-r-k, carries numerological 
 
 - **Thurisaz and other digraph names**: the rune *name* is never letter-mapped — only its position value is used.
 - **Numbers above 24** wrap through the cycle (25 → 1) with the completed turns noted in the result.
-- **Master-number interplay**: western 11/22 are mapped to their rune positions (11 = Jera, 22 = Othala) without being reduced first.
+- **Master-number interplay**: western 11/22 are mapped to their rune positions (11 = Isa, 22 = Ingwaz) without being reduced first.
 
 ## What the engine computes
 
@@ -1573,11 +1600,11 @@ MCP tools: `calculate_tibetan`.
 
 # Timing Numerology
 
-The sixteenth tradition synthesizes all others into a timing system: cycles within cycles that tell you *when*, not just *what*.
+A cross-tradition layer on top of the 16 traditions: cycles within cycles that tell you *when*, not just *what*.
 
 ## Cycles computed
 
-- **Personal Year** (1–9): nine-year arc from new beginnings (1) through completion (9); years 2027 = universal 2+2+7=2 cooperation.
+- **Personal Year** (1–9): nine-year arc from new beginnings (1) through completion (9); 2027 is universal year 2+0+2+7 = 11 → 2.
 - **Personal Month / Personal Day**: the year cycle nested monthly and daily.
 - **Universal Year/Month/Day**: the collective number everyone shares.
 - **Pinnacles & Challenges**: four-phase life timeline with exact age windows.
@@ -1689,21 +1716,21 @@ The dominant modern numerological system, assigning values 1–9 to letters base
 {"endpoint": "pinnacles", "birthDate": "1990-05-15"}
 ```
 
-MCP tools: `calculate_life_path`, `calculate_destiny`, `calculate_soul_urge`, `calculate_personality`, `calculate_birthday_number`, `calculate_personal_year`, `calculate_maturity`, `calculate_bridges`, `calculate_cornerstone_capstone`, `calculate_inclusion_table`, `detect_karmic_debt`, `find_master_numbers`, `calculate_pinnacles`.
+MCP tools: `calculate_western`, `calculate_life_path`, `calculate_destiny`, `calculate_soul_urge`, `calculate_personality`, `calculate_birthday_number`, `calculate_personal_year`, `calculate_maturity`, `calculate_bridges`, `calculate_cornerstone_capstone`, `calculate_inclusion_table`, `detect_karmic_debt`, `find_master_numbers`, `calculate_pinnacles`.
 
 ## docs/traditions/zoroastrian.md
 
 # Zoroastrian Calendar Numerology
 
-The ancient Persian religious calendar: 30 day-names (Roj) rotating through 12 month-names (Mah), each day governed by a yazata or Amesha Spenta. Four times a month, the Roj and Mah share a name — those days are festival days (Jashan).
+The ancient Persian religious calendar: 30 day-names (Roj) rotating through 12 month-names (Mah), each day governed by a yazata or Amesha Spenta. When the Roj and Mah share a name, the day is a festival (Jashan). That happens once in each month, and four times in the month of Dae, because Hormuzd and the three Dae-pa days are all dedicated to the creator.
 
 ## The 30 Rojs (days)
 
-Ohrmazd, Bahman, Ardibehesht, Khordad, Amardad, Shahrevar, Mahre Spand, Avan, Adar, Khorshed, Mohor, Bahram, Ram, Govad, Din, Din, Ashtad, Ashtad, Atar, Bahram, Ram, Govad, Din, Din, Srosh, Srosh, Rashnu, Fravardin, Behram, Ram.
+1. Hormuzd, 2. Bahman, 3. Ardibehesht, 4. Shahrevar, 5. Spandarmad, 6. Khordad, 7. Amardad, 8. Dae-pa-Adar, 9. Adar, 10. Avan, 11. Khorshed, 12. Mohor, 13. Tir, 14. Gosh, 15. Dae-pa-Meher, 16. Meher, 17. Srosh, 18. Rashne, 19. Fravardin, 20. Behram, 21. Ram, 22. Govad, 23. Dae-pa-Din, 24. Din, 25. Ashishvangh, 26. Ashtad, 27. Asman, 28. Zamyad, 29. Marespand, 30. Aneran.
 
 ## The 12 Mahs (months)
 
-Farvardin, Ardibehesht, Khordad, Tira, Amardad, Shahrevar, Mehr, Aban, Adar, Dae, Bahman, Spandarmad — each with a patron Amesha Spenta (e.g. Farvardin — Fravashis; Bahman — Vohu Manah/Good Mind).
+Fravardin, Ardibehesht, Khordad, Tir, Amardad, Shahrevar, Meher, Avan, Adar, Dae, Bahman, Spandarmad — each with a patron Amesha Spenta (e.g. Fravardin — Fravashis; Bahman — Vohu Manah/Good Mind).
 
 ## What NUMINOS computes
 
