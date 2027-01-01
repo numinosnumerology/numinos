@@ -10,6 +10,8 @@ Content-Type: application/json
 
 Select the calculation with the `endpoint` field in the JSON body. Results are deterministic: the same input always produces the same output. Add `"compact": true` to any request for 40–52% fewer tokens.
 
+> The numbers in these examples were recalculated on 2027-01-01 from the published letter tables and the NUMINOS reference engine. They have not yet been replayed against the live API with a key; `benchmarks/run_eval.py` does that.
+
 ---
 
 ## life-path
@@ -47,8 +49,8 @@ Destiny (Expression) number from the full birth name — all letters, Pythagorea
   "endpoint": "destiny",
   "input": {"fullName": "Ada Lovelace"},
   "result": {
-    "total": 96,
-    "reduced": 6,
+    "total": 36,
+    "reduced": 9,
     "master": false,
     "breakdown": [{"letter": "a", "value": 1}, {"letter": "d", "value": 4}]
   }
@@ -92,7 +94,7 @@ Personal Year cycle for any target year (defaults to the current year).
   "endpoint": "personal-year",
   "input": {"birthDate": "1990-05-15", "targetYear": 2027},
   "result": {
-    "personalYear": 1,
+    "personalYear": 4,
     "master": false,
     "universalYear": 2,
     "breakdown": {"birthMonth": 5, "birthDay": 6, "currentYear": 2}
@@ -145,7 +147,7 @@ Scans Life Path and Expression positions for master numbers (11, 22, 33, 44).
   "result": {
     "masters": [],
     "lifePath": 3,
-    "expression": 6
+    "expression": 9
   }
 }
 ```
@@ -185,11 +187,11 @@ The 3x3 Lo Shu magic square tally from a birth date.
   "endpoint": "lo-shu-grid",
   "input": {"birthDate": "1990-05-15"},
   "result": {
-    "counts": {"1": 1, "2": 0, "3": 0, "4": 1, "5": 1, "6": 0, "7": 0, "8": 0, "9": 1},
+    "counts": {"1": 2, "2": 0, "3": 0, "4": 0, "5": 2, "6": 0, "7": 0, "8": 0, "9": 2},
     "grid": [
-      [{"number": 4, "count": 1, "present": true}, {"number": 9, "count": 1, "present": true}, {"number": 2, "count": 0, "present": false}],
-      [{"number": 3, "count": 0, "present": false}, {"number": 5, "count": 1, "present": true}, {"number": 7, "count": 0, "present": false}],
-      [{"number": 8, "count": 0, "present": false}, {"number": 1, "count": 1, "present": true}, {"number": 6, "count": 0, "present": false}]
+      [{"number": 4, "count": 0, "present": false}, {"number": 9, "count": 2, "present": true}, {"number": 2, "count": 0, "present": false}],
+      [{"number": 3, "count": 0, "present": false}, {"number": 5, "count": 2, "present": true}, {"number": 7, "count": 0, "present": false}],
+      [{"number": 8, "count": 0, "present": false}, {"number": 1, "count": 2, "present": true}, {"number": 6, "count": 0, "present": false}]
     ]
   }
 }
@@ -225,15 +227,15 @@ The four Pinnacle and four Challenge cycles with age timing.
   "input": {"birthDate": "1990-05-15"},
   "result": {
     "pinnacles": [
-      {"number": 2, "startAge": 0, "endAge": 33},
-      {"number": 2, "startAge": 34, "endAge": 42},
-      {"number": 4, "startAge": 43, "endAge": 51},
+      {"number": 11, "startAge": 0, "endAge": 33},
+      {"number": 7, "startAge": 34, "endAge": 42},
+      {"number": 9, "startAge": 43, "endAge": 51},
       {"number": 6, "startAge": 52, "endAge": null}
     ],
     "challenges": [
-      {"number": 4, "startAge": 0, "endAge": 33},
-      {"number": 4, "startAge": 34, "endAge": 42},
-      {"number": 2, "startAge": 43, "endAge": 51},
+      {"number": 1, "startAge": 0, "endAge": 33},
+      {"number": 5, "startAge": 34, "endAge": 42},
+      {"number": 4, "startAge": 43, "endAge": 51},
       {"number": 4, "startAge": 52, "endAge": null}
     ],
     "lifePath": 3

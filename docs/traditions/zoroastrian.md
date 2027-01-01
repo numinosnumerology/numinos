@@ -1,14 +1,14 @@
 # Zoroastrian Calendar Numerology
 
-The ancient Persian religious calendar: 30 day-names (Roj) rotating through 12 month-names (Mah), each day governed by a yazata or Amesha Spenta. Four times a month, the Roj and Mah share a name — those days are festival days (Jashan).
+The ancient Persian religious calendar: 30 day-names (Roj) rotating through 12 month-names (Mah), each day governed by a yazata or Amesha Spenta. When the Roj and Mah share a name, the day is a festival (Jashan). That happens once in each month, and four times in the month of Dae, because Hormuzd and the three Dae-pa days are all dedicated to the creator.
 
 ## The 30 Rojs (days)
 
-Ohrmazd, Bahman, Ardibehesht, Khordad, Amardad, Shahrevar, Mahre Spand, Avan, Adar, Khorshed, Mohor, Bahram, Ram, Govad, Din, Din, Ashtad, Ashtad, Atar, Bahram, Ram, Govad, Din, Din, Srosh, Srosh, Rashnu, Fravardin, Behram, Ram.
+1. Hormuzd, 2. Bahman, 3. Ardibehesht, 4. Shahrevar, 5. Spandarmad, 6. Khordad, 7. Amardad, 8. Dae-pa-Adar, 9. Adar, 10. Avan, 11. Khorshed, 12. Mohor, 13. Tir, 14. Gosh, 15. Dae-pa-Meher, 16. Meher, 17. Srosh, 18. Rashne, 19. Fravardin, 20. Behram, 21. Ram, 22. Govad, 23. Dae-pa-Din, 24. Din, 25. Ashishvangh, 26. Ashtad, 27. Asman, 28. Zamyad, 29. Marespand, 30. Aneran.
 
 ## The 12 Mahs (months)
 
-Farvardin, Ardibehesht, Khordad, Tira, Amardad, Shahrevar, Mehr, Aban, Adar, Dae, Bahman, Spandarmad — each with a patron Amesha Spenta (e.g. Farvardin — Fravashis; Bahman — Vohu Manah/Good Mind).
+Fravardin, Ardibehesht, Khordad, Tir, Amardad, Shahrevar, Meher, Avan, Adar, Dae, Bahman, Spandarmad — each with a patron Amesha Spenta (e.g. Fravardin — Fravashis; Bahman — Vohu Manah/Good Mind).
 
 ## What NUMINOS computes
 

@@ -42,4 +42,4 @@ The dominant modern numerological system, assigning values 1–9 to letters base
 {"endpoint": "pinnacles", "birthDate": "1990-05-15"}
 ```
 
-MCP tools: `calculate_life_path`, `calculate_destiny`, `calculate_soul_urge`, `calculate_personality`, `calculate_birthday_number`, `calculate_personal_year`, `calculate_maturity`, `calculate_bridges`, `calculate_cornerstone_capstone`, `calculate_inclusion_table`, `detect_karmic_debt`, `find_master_numbers`, `calculate_pinnacles`.
+MCP tools: `calculate_western`, `calculate_life_path`, `calculate_destiny`, `calculate_soul_urge`, `calculate_personality`, `calculate_birthday_number`, `calculate_personal_year`, `calculate_maturity`, `calculate_bridges`, `calculate_cornerstone_capstone`, `calculate_inclusion_table`, `detect_karmic_debt`, `find_master_numbers`, `calculate_pinnacles`.

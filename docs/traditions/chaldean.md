@@ -34,8 +34,8 @@ Response shape (abridged):
 {
   "result": {
     "chaldean": {
-      "total": 46,
-      "reduced": 9,
+      "total": 39,
+      "reduced": 3,
       "master": null,
       "breakdown": [
         {"letter": "A", "value": 1}, {"letter": "d", "value": 4},

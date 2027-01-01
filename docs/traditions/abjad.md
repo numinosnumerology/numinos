@@ -1,10 +1,10 @@
 # Abjad (Arabic Numerology)
 
-The Abjad al-Kabir ("great Abjad") system assigns values 1–1000 to the 28 Arabic letters in groups of nine. Widely used across the Islamic world for name analysis and chronograms — dates encoded in phrases whose letter totals yield the year.
+The Abjad al-Kabir ("great Abjad") system assigns values 1–1000 to the 28 Arabic letters: nine units, nine tens, nine hundreds, and 1000. Widely used across the Islamic world for name analysis and chronograms — dates encoded in phrases whose letter totals yield the year.
 
 ## Letter values (Abjad al-Kabir)
 
-| Value | Letters |
+| Value | Letter |
 |---|---|
 | 1 | ا (alif) |
 | 2 | ب (ba) |
@@ -13,20 +13,29 @@ The Abjad al-Kabir ("great Abjad") system assigns values 1–1000 to the 28 Arab
 | 5 | ه (ha) |
 | 6 | و (waw) |
 | 7 | ز (zay) |
-| 8 | ح (ha) |
-| 9 | ط (ta) |
+| 8 | ح (ḥa) |
+| 9 | ط (ṭa) |
 | 10 | ي (ya) |
-| 20 | ك (kaf), ل (lam) |
-| 30 | م (mim), ن (nun) |
-| 40 | س (sin), ع (ayn) |
-| 50 | ف (fa), ص (sad) |
-| 60 | ق (qad), ر (ra) |
-| 70 | ش (shin), ت (ta) |
-| 80 | ث (tha), خ (kha) |
-| 90 | ذ (dhal), ض (dad) |
-| 100 | ظ (zha), غ (ghayn) ... up to 1000 |
+| 20 | ك (kaf) |
+| 30 | ل (lam) |
+| 40 | م (mim) |
+| 50 | ن (nun) |
+| 60 | س (sin) |
+| 70 | ع (ayn) |
+| 80 | ف (fa) |
+| 90 | ص (ṣad) |
+| 100 | ق (qaf) |
+| 200 | ر (ra) |
+| 300 | ش (shin) |
+| 400 | ت (ta) |
+| 500 | ث (tha) |
+| 600 | خ (kha) |
+| 700 | ذ (dhal) |
+| 800 | ض (ḍad) |
+| 900 | ظ (ẓa) |
+| 1000 | غ (ghayn) |
 
-The sequence follows the archaic ḥabāʼī letter order (ابجد هوز حطي كلمن سعفص قرشت ثخذ ظغ), not modern alphabet position.
+The sequence follows the archaic ḥabāʼī letter order (ابجد هوز حطي كلمن سعفص قرشت ثخذ ضظغ), not modern alphabet position.
 
 ## Edge cases the engine handles
 

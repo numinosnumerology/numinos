@@ -6,14 +6,14 @@ The 24-rune Elder Futhark alphabet, ordered f-u-th-a-r-k, carries numerological 
 
 | # | Rune | # | Rune | # | Rune |
 |---|---|---|---|---|---|
-| 1 | Fehu | 9 | Nauthiz | 17 | Ehwaz |
-| 2 | Uruz | 10 | Isa | 18 | Mannaz |
-| 3 | Thurisaz | 11 | Jera | 19 | Laguz |
-| 4 | Ansuz | 12 | Eihwaz | 20 | Ingwaz |
-| 5 | Raidho | 13 | Perthro | 21 | Dagaz |
-| 6 | Kenaz | 14 | Algiz | 22 | Othala |
-| 7 | Gebo | 15 | Sowilo | 23 | (wrap to Fehu cycle) |
-| 8 | Wunjo | 16 | Tiwaz | 24 | (wrap to Uruz cycle) |
+| 1 | Fehu | 9 | Hagalaz | 17 | Tiwaz |
+| 2 | Uruz | 10 | Nauthiz | 18 | Berkano |
+| 3 | Thurisaz | 11 | Isa | 19 | Ehwaz |
+| 4 | Ansuz | 12 | Jera | 20 | Mannaz |
+| 5 | Raidho | 13 | Eihwaz | 21 | Laguz |
+| 6 | Kenaz | 14 | Perthro | 22 | Ingwaz |
+| 7 | Gebo | 15 | Algiz | 23 | Dagaz |
+| 8 | Wunjo | 16 | Sowilo | 24 | Othala |
 
 ## Aettir (life-cycle domains)
 
@@ -25,7 +25,7 @@ The 24-rune Elder Futhark alphabet, ordered f-u-th-a-r-k, carries numerological 
 
 - **Thurisaz and other digraph names**: the rune *name* is never letter-mapped — only its position value is used.
 - **Numbers above 24** wrap through the cycle (25 → 1) with the completed turns noted in the result.
-- **Master-number interplay**: western 11/22 are mapped to their rune positions (11 = Jera, 22 = Othala) without being reduced first.
+- **Master-number interplay**: western 11/22 are mapped to their rune positions (11 = Isa, 22 = Ingwaz) without being reduced first.
 
 ## What the engine computes
 

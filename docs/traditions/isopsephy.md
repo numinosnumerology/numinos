@@ -4,21 +4,39 @@ The ancient Greek practice of summing letter values using the Milesian numeral s
 
 ## How it reads
 
-Like Hebrew gematria, isopsephy treats words with equal totals as kin: the practice is inscribed on the Delphi temple ("know thyself" partitions into meaningful sums). Words sharing a total were read as related in essence — ancient writers built whole arguments on such equations.
+Like Hebrew gematria, isopsephy treats words with equal totals as kin: a graffito at Pompeii reads "I love her whose number is 545". Words sharing a total were read as related in essence.
 
 ## Letter values (Milesian / Ionic system)
 
-| Value | Letters |
+| Value | Letter |
 |---|---|
-| 1 | Α (alpha), Β (beta), Γ (gamma), Δ (delta), Ε (epsilon) |
-| 6 | Ϝ (stigma/digamma) |
-| 7 | Ζ (zeta), Η (eta), Θ (theta) |
-| 10 | Ι (iota), Κ (kappa), Λ (lambda), Μ (mu), Ν (nu) |
-| 20 | Ξ (xi), Ο (omicron), Π (pi) |
-| 30 | Ϙ (koppa), Ρ (rho) |
-| 100 | Σ (sigma), Τ (tau), Υ (upsilon), Φ (phi) |
-| 200 | Χ (chi), Ψ (psi), Ω (omega) |
-| 300 | Ϡ (sampi) |
+| 1 | Α (alpha) |
+| 2 | Β (beta) |
+| 3 | Γ (gamma) |
+| 4 | Δ (delta) |
+| 5 | Ε (epsilon) |
+| 6 | Ϛ (stigma/digamma) |
+| 7 | Ζ (zeta) |
+| 8 | Η (eta) |
+| 9 | Θ (theta) |
+| 10 | Ι (iota) |
+| 20 | Κ (kappa) |
+| 30 | Λ (lambda) |
+| 40 | Μ (mu) |
+| 50 | Ν (nu) |
+| 60 | Ξ (xi) |
+| 70 | Ο (omicron) |
+| 80 | Π (pi) |
+| 90 | Ϙ (koppa) |
+| 100 | Ρ (rho) |
+| 200 | Σ (sigma) |
+| 300 | Τ (tau) |
+| 400 | Υ (upsilon) |
+| 500 | Φ (phi) |
+| 600 | Χ (chi) |
+| 700 | Ψ (psi) |
+| 800 | Ω (omega) |
+| 900 | Ϡ (sampi) |
 
 Note the archaic letters — stigma (6), koppa (90), sampi (900) — which modern Greek dropped but isopsephy requires. Accents, breathings, and diacritics do not affect values; final sigma (ς) counts as sigma (200).
 

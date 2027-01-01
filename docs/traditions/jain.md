@@ -17,7 +17,7 @@ Jain tradition reads numbers through the cosmology of time cycles: the Kalachakr
 ## API endpoint
 
 ```json
-{"endpoint": "full-profile", "fullName": "Mahavir", "birthDate": "-0599-03-30"}
+{"endpoint": "full-profile", "fullName": "Mahavir", "birthDate": "1990-05-15"}
 ```
 
 Jain values appear inside the `traditions.jain` block of a full profile, alongside every other tradition, with the same `{total, reduced, ...}` shape.
