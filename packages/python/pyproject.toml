@@ -1,23 +1,25 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
 name = "numinos"
 version = "1.0.0"
-description = "Official Python SDK for the NUMINOS Numerology & Astrology API - 17 endpoints, 16 numerological traditions, compact mode, HTTP 402 agent payments. 1 runtime dependency (httpx)."
+description = "Numerology and astrology API client for Python: life path, destiny, gematria, Chaldean, Vedic birth chart, panchanga and 16 traditions as JSON. Official NUMINOS SDK, sync and async."
 readme = "README.md"
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.9"
 authors = [{ name = "NUMINOS", email = "info@numinosnumerology.com" }]
 keywords = [
-  "numinos", "numerology", "astrology", "api", "sdk", "mcp",
-  "vedic", "chaldean", "kabbalah", "gematria", "agent-payments",
+  "numerology", "numerology-api", "numerology-calculator", "astrology", "astrology-api",
+  "vedic-astrology", "birth-chart", "ephemeris", "panchanga", "life-path",
+  "gematria", "chaldean", "kabbalah", "numinos", "api-client",
+  "sdk", "mcp", "ai-agents", "http-402",
 ]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Developers",
-  "License :: Other/Proprietary License",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.9",
@@ -30,6 +32,7 @@ classifiers = [
 dependencies = ["httpx>=0.24"]
 
 [project.urls]
+"Get an API key" = "https://www.numinosnumerology.com/account"
 Homepage = "https://www.numinosnumerology.com/api"
 Repository = "https://github.com/numinosnumerology/numinos"
 Issues = "https://github.com/numinosnumerology/numinos/issues"

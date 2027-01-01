@@ -28,6 +28,10 @@ Accuracy is the highest priority. If an example, response, or count doesn't matc
 - Every endpoint claim needs a real request/response pair, not an invented one.
 - Keep line width readable in raw text (roughly 80–100 characters).
 
+## License of contributions
+
+Code you contribute under `packages/` and `examples/` is released under the MIT License.
+
 ## Security
 
 Never commit API keys, tokens, or personal birth data. See [SECURITY.md](SECURITY.md) for disclosure procedures.

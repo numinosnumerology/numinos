@@ -37,11 +37,14 @@ for path in files:
             if not (path.parent / unquote(target.split("#")[0])).exists():
                 errors.append(f"{rel}: broken link {target}")
 
-license_text = (ROOT / "LICENSE").read_bytes()
+# packages/ and examples/ are MIT; the root LICENSE keeps the API proprietary.
+mit = (ROOT / "examples/LICENSE").read_bytes()
+if not mit.startswith(b"MIT License"):
+    errors.append("examples/LICENSE is not the MIT License")
 for package in ("typescript", "python"):
     copy = ROOT / "packages" / package / "LICENSE"
-    if not copy.is_file() or copy.read_bytes() != license_text:
-        errors.append(f"packages/{package}/LICENSE differs from the root LICENSE")
+    if not copy.is_file() or copy.read_bytes() != mit:
+        errors.append(f"packages/{package}/LICENSE differs from examples/LICENSE")
 
 
 def find(path: str, pattern: str) -> str:
@@ -62,6 +65,8 @@ if len(set(versions.values())) != 1:
     errors.append(f"package versions disagree: {versions}")
 
 package = json.loads((ROOT / "packages/typescript/package.json").read_text(encoding="utf-8"))
+if package.get("license") != "MIT" or find("packages/python/pyproject.toml", r'^license = "([^"]+)"') != "MIT":
+    errors.append("package metadata must declare the MIT license")
 if package.get("dependencies"):
     errors.append(f"TypeScript SDK must have zero runtime dependencies: {package['dependencies']}")
 python_deps = find("packages/python/pyproject.toml", r"^dependencies = (\[[^\]]*\])")

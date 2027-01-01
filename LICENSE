@@ -1,21 +1,32 @@
 NUMINOS Numerology & Astrology API and MCP Server
-Copyright (c) 2026-2027 NUMINOS. All rights reserved.
+Copyright (c) 2026-2027 NUMINOS.
 
-The NUMINOS calculation engine, API, and MCP server are proprietary software.
-Commercial use of the API requires an Architect plan subscription or agent key
-credits. See https://www.numinosnumerology.com/pricing.
+This repository contains material under two sets of terms.
 
-Permission is granted to read, cite, and reference the documentation in this
-repository, and to copy and adapt the code samples in the examples/ directory
-freely for use in your own projects, with attribution:
+1. SDKs and examples: MIT License
 
-    NUMINOS — https://www.numinosnumerology.com
+   Everything under packages/ and examples/ is licensed under the MIT License.
+   The full text is in packages/typescript/LICENSE, packages/python/LICENSE and
+   examples/LICENSE. You may use, modify and ship this code in your own
+   products, including commercial ones.
 
-Redistribution of substantial portions of the documentation as your own
-product documentation, or presentation of the API as your own service, is not
-permitted.
+2. Everything else: all rights reserved
 
-THE DOCUMENTATION AND CODE SAMPLES ARE PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
-HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE
-USE OF THIS MATERIAL.
+   The NUMINOS calculation engine, API and MCP server are proprietary and are
+   not part of this repository. Using them requires a NUMINOS API key and is
+   paid for under the plans at https://www.numinosnumerology.com/pricing. The
+   MIT License covers the client code only. It grants no right to use the API
+   without a key, and no right to the NUMINOS name or logo.
+
+   You may read, cite and reference the documentation in this repository, with
+   attribution:
+
+       NUMINOS — https://www.numinosnumerology.com
+
+   Redistributing substantial portions of the documentation as your own product
+   documentation, or presenting the API as your own service, is not permitted.
+
+THE MATERIAL IN THIS REPOSITORY IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THIS
+MATERIAL.

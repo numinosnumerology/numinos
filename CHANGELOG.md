@@ -4,6 +4,10 @@ All notable changes to the NUMINOS API, MCP server, and this documentation. Date
 
 ## [Unreleased]
 
+### Changed
+- The SDKs and examples are now MIT licensed. The engine, API and MCP server stay proprietary.
+- Package descriptions and keywords use the terms developers search for.
+
 ### Fixed
 - Letter and value tables for abjad, isopsephy, katapayadi and the Elder Futhark, and the Zoroastrian day names.
 - Worked examples in `docs/endpoints.md`, recomputed with the reference engine.
@@ -14,6 +18,7 @@ All notable changes to the NUMINOS API, MCP server, and this documentation. Date
 - `server.json` and `context7.json` now match their published schemas.
 
 ### Added
+- `docs/get-a-key.md`, linked from every entry point.
 - Secret scanning, Dependabot, package install tests, link and version checks in CI.
 - `RELEASING.md` and a release workflow that publishes only when the tag matches the package versions.
 

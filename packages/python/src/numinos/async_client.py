@@ -21,7 +21,7 @@ class AsyncNuminosClient:
         timeout: float = 30.0,
     ):
         if not api_key:
-            raise ValueError("AsyncNuminosClient requires an API key (nmk_ or nag_)")
+            raise ValueError("AsyncNuminosClient requires an API key. Get one at https://www.numinosnumerology.com/account")
         self._api_key = api_key
         self._base_url = base_url.rstrip("/")
         self._compact = compact

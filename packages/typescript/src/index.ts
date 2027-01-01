@@ -82,13 +82,13 @@ export class NuminosClient {
 
   constructor(config: string | NuminosConfig) {
     if (typeof config === 'string') {
-      if (!config) throw new Error('NuminosClient requires an API key (nmk_ for human plans, nag_ for agents)');
+      if (!config) throw new Error('NuminosClient requires an API key. Get one at https://www.numinosnumerology.com/account');
       this.apiKey = config;
       this.baseUrl = DEFAULT_BASE_URL;
       this.compact = false;
       this.timeoutMs = 30000;
     } else {
-      if (!config.apiKey) throw new Error('NuminosClient requires an API key (nmk_ for human plans, nag_ for agents)');
+      if (!config.apiKey) throw new Error('NuminosClient requires an API key. Get one at https://www.numinosnumerology.com/account');
       this.apiKey = config.apiKey;
       this.baseUrl = (config.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, '');
       this.compact = config.compact ?? false;
