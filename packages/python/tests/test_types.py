@@ -75,7 +75,7 @@ def mismatches(value, hint, path="result"):
         return [m for k, item in value.items() for m in mismatches(item, get_args(hint)[1], f"{path}.{k}")]
     if hasattr(hint, "__total__"):  # TypedDict
         fields = get_type_hints(hint)
-        if not isinstance(value, dict) or set(value) != set(fields):
+        if not isinstance(value, dict) or not hint.__required_keys__ <= set(value) <= set(fields):
             return [f"{path}: {value!r} does not have exactly the fields {sorted(fields)}"]
         return [m for k, item in value.items() for m in mismatches(item, fields[k], f"{path}.{k}")]
     accepted = (int, float) if hint is float else hint

@@ -42,4 +42,4 @@ Always send `birthTimezone`: without it the time is read as UTC.
 
 The first dasha period is shortened by the part of the nakshatra the Moon had already crossed at birth. `calculate_jyotisha` takes no birth time and assumes midnight UTC, which it says in `dashaNote`.
 
-> **Known issue:** in most of Asia and Australia, the weekday of the panchanga and the periods that depend on it are those of the day before. Details: [verification](../verification.md#known-wrong-results).
+> **Known issue:** for births at night, the panchanga returns the sunrise and sunset of the following day. Details: [verification](../verification.md#known-wrong-results).

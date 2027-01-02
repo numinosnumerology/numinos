@@ -1,11 +1,12 @@
 {
   "suite": "numinos-deterministic-edge-cases",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Deterministic edge-case suite for the NUMINOS API. Each vector pairs an API request with the exact expected fields. verified:true means the live API returned these values on the recorded run. verified:false means it did not (see knownIssue), and no package can be released until it does.",
   "rules": [
     "expected objects are partial: run_eval.py compares only the listed paths",
     "paths use dot notation into the parsed response",
     "expectedNear holds [value, tolerance] in degrees, for astronomy checked against an independent ephemeris",
+    "expectedPrefix compares the start of a text, for times where the seconds do not matter",
     "a failing vector is a product bug or a bad vector: find out which before changing either",
     "never include API keys in this file or in runner logs"
   ],
@@ -202,6 +203,20 @@
         "result.simple.total": 52
       },
       "verified": true
+    },
+    {
+      "id": "gematria-accent",
+      "endpoint": "gematria",
+      "params": {
+        "text": "José"
+      },
+      "expected": {
+        "result.simple.total": 49,
+        "result.digitalRoot": 4
+      },
+      "note": "Must equal Jose: 10+15+19+5 = 49.",
+      "knownIssue": "REST drops every accented letter here and returns 44. MCP is right.",
+      "verified": false
     },
     {
       "id": "lo-shu-grid-missing-numbers",
@@ -537,8 +552,21 @@
         "result.total": 35,
         "result.reduced": 8
       },
-      "knownIssue": "The letter is dropped, which gives a false master number 11.",
       "note": "Must equal Oystein.",
+      "verified": true
+    },
+    {
+      "id": "destiny-dotless-i",
+      "endpoint": "destiny",
+      "params": {
+        "fullName": "Yıldız"
+      },
+      "expected": {
+        "result.total": 40,
+        "result.reduced": 4
+      },
+      "note": "Turkish dotless i. Must equal Yildiz: 7+9+3+4+9+8 = 40.",
+      "knownIssue": "REST drops the letter ı, which gives a false master number 22. MCP is right.",
       "verified": false
     },
     {
@@ -550,8 +578,7 @@
       "expected": {},
       "expectedStatus": 400,
       "note": "The Pythagorean table has no value for these letters, so a number would be invented.",
-      "verified": false,
-      "knownIssue": "The live API returns 0 instead of an error."
+      "verified": true
     },
     {
       "id": "error-400-impossible-date",
@@ -862,8 +889,7 @@
         "result.vara.name": "Thursday"
       },
       "note": "2026-06-04 is a Thursday. The sun rises at 05:50 in Bangkok, which is 22:50 UTC on the 3rd.",
-      "knownIssue": "The live API returns Wednesday: it takes the weekday from the UTC date of the sunrise, which is the day before.",
-      "verified": false
+      "verified": true
     },
     {
       "id": "panchanga-weekday-before-sunrise",
@@ -880,6 +906,26 @@
       },
       "note": "The Vedic day starts at sunrise, so 03:00 on Thursday still belongs to Wednesday.",
       "verified": true
+    },
+    {
+      "id": "panchanga-sunrise-of-night-birth",
+      "endpoint": "panchanga",
+      "params": {
+        "birthDate": "2026-03-04",
+        "birthTime": "22:00",
+        "birthLatitude": 28.6139,
+        "birthLongitude": 77.209,
+        "birthTimezone": "Asia/Kolkata"
+      },
+      "expected": {
+        "result.vara.name": "Wednesday"
+      },
+      "expectedPrefix": {
+        "result.sunrise": "2026-03-04T01:1"
+      },
+      "note": "The day of this birth began with the sunrise of 4 March, 06:43 in Delhi.",
+      "knownIssue": "The API returns the sunrise, sunset and next sunrise of the following day.",
+      "verified": false
     },
     {
       "id": "mcp-life-path",
@@ -981,8 +1027,7 @@
         "result.kua.kua": 2
       },
       "note": "Chinese year 1989 -> 9, and 11 - 9 = 2.",
-      "knownIssue": "MCP returns 3: it uses 1988, so the year is taken back twice.",
-      "verified": false
+      "verified": true
     },
     {
       "id": "mcp-runic-single-and-double-letters",
@@ -1042,7 +1087,7 @@
   ],
   "meta_last_live_run": {
     "date": "2027-01-02",
-    "passed": 60,
-    "failed": 4
+    "passed": 64,
+    "failed": 3
   }
 }

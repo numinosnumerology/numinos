@@ -146,12 +146,16 @@ class FullProfileResult(TypedDict):
 # --- Astrology. Times are ISO 8601 in UTC, angles are degrees from 0 to 360. ---
 
 
-class PlanetPosition(TypedDict):
+class _PlanetDistance(TypedDict, total=False):
+    #: Distance from the Earth. The API leaves it out for the Sun.
+    distanceAu: float
+
+
+class PlanetPosition(_PlanetDistance):
     #: ``Sun`` to ``Pluto``.
     body: str
     longitude: float
     latitude: float
-    distanceAu: float
     retrograde: bool
     #: ``Aries`` to ``Pisces``.
     sign: str

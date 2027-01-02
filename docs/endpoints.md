@@ -180,7 +180,9 @@ Values for Latin text (A=1 to Z=26) and for Hebrew text.
 
 Hebrew letters fill the `hebrew` object: `{"total": 376, "breakdown": [{"char": "ש", "value": 300}, ...]}` for שלום. For Hebrew text use `hebrew.total`; `digitalRoot` covers only the Latin letters.
 
-Arabic and Greek text returns 0 here. Use the MCP tools `calculate_abjad` and `calculate_isopsephy` for those.
+Arabic and Greek text is refused with a 400. Use the MCP tools `calculate_abjad` and `calculate_isopsephy` for those.
+
+> **Known issue:** accented letters are dropped, so José gives 44 instead of 49. Send Jose until this is fixed. Details: [verification](verification.md#known-wrong-results).
 
 ## lo-shu-grid
 
@@ -290,7 +292,7 @@ Planetary positions for a birth moment. Requires date, time, and coordinates.
 
 **Always send `birthTimezone`.** The API reads the birth time as UTC when the zone is missing, which moves the whole chart, and refuses unknown names. Both SDKs require it.
 
-`placidus` does not exist inside the polar circles: the API answers 400 `placidus_undefined_polar`. `distanceAu` of the Sun is currently always 1.
+`placidus` does not exist inside the polar circles: the API answers 400 `placidus_undefined_polar`. The Sun has no `distanceAu`.
 
 Options: `ayanamsaName` (`lahiri` | `raman` | `krishnamurti`, default `lahiri`), `houseSystem` (`whole_sign` | `placidus`, default `whole_sign`), `nodeType` (`mean` | `true`).
 
@@ -311,11 +313,11 @@ Vedic calendar elements for a birth moment: Vara (weekday lord), Tithi, Nakshatr
 
 `result` contains `vara`, `tithi`, `nakshatra`, `yoga`, `karana`, `hora`, `kaalas`, `sunrise`, `sunset`, `nextSunrise`, `dayLengthHours` and `note`. Each element has an `index` and a `name`. `tithi.index` starts at 1; the others start at 0. `kaalas` has `rahu`, `yamaganda`, `gulika` and `abhijit`, each with `start` and `end` in UTC.
 
-`hora` is `null` at night. Sun times, `hora` and the four periods are `null` on days when the sun does not rise or set.
+Sun times, `hora` and the four periods are `null` on days when the sun does not rise or set.
 
 `vara` starts at sunrise, so a birth at 03:00 belongs to the day before.
 
-> **Known issue:** in most of Asia and Australia, `vara`, `rahu`, `yamaganda` and `gulika` are those of the day before. Births at night get the sun times of another day. Details: [verification](verification.md#known-wrong-results).
+> **Known issue:** for births at night, `sunrise`, `sunset` and `nextSunrise` are those of the following day. Details: [verification](verification.md#known-wrong-results).
 
 ## chart-d1
 

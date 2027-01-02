@@ -415,6 +415,22 @@
    }
   }
  },
+ "gematria-accent": {
+  "status": 200,
+  "response": {
+   "endpoint": "gematria",
+   "input": {
+    "text": "José"
+   },
+   "result": {
+    "hebrew": null,
+    "simple": {
+     "total": 44
+    },
+    "digitalRoot": 8
+   }
+  }
+ },
  "lo-shu-grid-missing-numbers": {
   "status": 200,
   "response": {
@@ -943,7 +959,6 @@
       "body": "Sun",
       "longitude": 257.62842940378073,
       "latitude": 0,
-      "distanceAu": 1,
       "retrograde": false,
       "sign": "Sagittarius",
       "signDegree": 17.62842940378073
@@ -1035,7 +1050,6 @@
       "body": "Sun",
       "longitude": 236.3478720321175,
       "latitude": 0,
-      "distanceAu": 1,
       "retrograde": false,
       "sign": "Scorpio",
       "signDegree": 26.347872032117493
@@ -1854,9 +1868,13 @@
     "fullName": "Øystein"
    },
    "result": {
-    "total": 29,
-    "reduced": 11,
+    "total": 35,
+    "reduced": 8,
     "breakdown": [
+     {
+      "letter": "o",
+      "value": 6
+     },
      {
       "letter": "y",
       "value": 7
@@ -1882,23 +1900,47 @@
       "value": 5
      }
     ],
+    "master": false
+   }
+  }
+ },
+ "destiny-dotless-i": {
+  "status": 200,
+  "response": {
+   "endpoint": "destiny",
+   "input": {
+    "fullName": "Yıldız"
+   },
+   "result": {
+    "total": 22,
+    "reduced": 22,
+    "breakdown": [
+     {
+      "letter": "y",
+      "value": 7
+     },
+     {
+      "letter": "l",
+      "value": 3
+     },
+     {
+      "letter": "d",
+      "value": 4
+     },
+     {
+      "letter": "z",
+      "value": 8
+     }
+    ],
     "master": true
    }
   }
  },
  "error-400-no-latin-letters": {
-  "status": 200,
+  "status": 400,
   "response": {
-   "endpoint": "destiny",
-   "input": {
-    "fullName": "Иван"
-   },
-   "result": {
-    "total": 0,
-    "reduced": 0,
-    "breakdown": [],
-    "master": false
-   }
+   "error": "invalid_request",
+   "message": "fullName must contain Latin letters. The Pythagorean table has no values for other scripts, so a number would be invented. Use the gematria, abjad, isopsephy, or katapayadi endpoints for other scripts."
   }
  },
  "error-400-impossible-date": {
@@ -1950,7 +1992,6 @@
       "body": "Sun",
       "longitude": 54.657039880583056,
       "latitude": 0,
-      "distanceAu": 1,
       "retrograde": false,
       "sign": "Taurus",
       "signDegree": 24.657039880583056
@@ -2042,7 +2083,6 @@
       "body": "Sun",
       "longitude": 30.94148888583061,
       "latitude": 0,
-      "distanceAu": 1,
       "retrograde": false,
       "sign": "Taurus",
       "signDegree": 0.9414888858306085
@@ -2228,7 +2268,6 @@
       "body": "Sun",
       "longitude": 54.657039880583056,
       "latitude": 0,
-      "distanceAu": 1,
       "retrograde": false,
       "sign": "Taurus",
       "signDegree": 24.657039880583056
@@ -2320,7 +2359,6 @@
       "body": "Sun",
       "longitude": 30.94148888583061,
       "latitude": 0,
-      "distanceAu": 1,
       "retrograde": false,
       "sign": "Taurus",
       "signDegree": 0.9414888858306085
@@ -2506,7 +2544,6 @@
       "body": "Sun",
       "longitude": 299.8154568479488,
       "latitude": 0,
-      "distanceAu": 1,
       "retrograde": false,
       "sign": "Capricorn",
       "signDegree": 29.81545684794878
@@ -2598,7 +2635,6 @@
       "body": "Sun",
       "longitude": 276.3137207071776,
       "latitude": 0,
-      "distanceAu": 1,
       "retrograde": false,
       "sign": "Capricorn",
       "signDegree": 6.313720707177595
@@ -2784,7 +2820,6 @@
       "body": "Sun",
       "longitude": 299.8154568479488,
       "latitude": 0,
-      "distanceAu": 1,
       "retrograde": false,
       "sign": "Capricorn",
       "signDegree": 29.81545684794878
@@ -2876,7 +2911,6 @@
       "body": "Sun",
       "longitude": 276.3137207071776,
       "latitude": 0,
-      "distanceAu": 1,
       "retrograde": false,
       "sign": "Capricorn",
       "signDegree": 6.313720707177595
@@ -3062,7 +3096,6 @@
       "body": "Sun",
       "longitude": 54.39590408997583,
       "latitude": 0,
-      "distanceAu": 1,
       "retrograde": false,
       "sign": "Taurus",
       "signDegree": 24.39590408997583
@@ -3154,7 +3187,6 @@
       "body": "Sun",
       "longitude": 30.680363446580884,
       "latitude": 0,
-      "distanceAu": 1,
       "retrograde": false,
       "sign": "Taurus",
       "signDegree": 0.6803634465808841
@@ -3484,23 +3516,27 @@
      "index": 38,
      "name": "Kaulava"
     },
-    "hora": null,
+    "hora": {
+     "planetaryHour": "Moon",
+     "hourIndex": 1,
+     "isDay": false
+    },
     "kaalas": {
      "rahu": {
-      "start": "2026-06-05T18:46:58.842Z",
-      "end": "2026-06-05T20:39:15.258Z"
+      "start": "2026-06-04T18:47:15.833Z",
+      "end": "2026-06-04T20:39:32.249Z"
      },
      "yamaganda": {
-      "start": "2026-06-05T09:25:36.762Z",
-      "end": "2026-06-05T11:17:53.178Z"
+      "start": "2026-06-04T09:25:53.753Z",
+      "end": "2026-06-04T11:18:10.169Z"
      },
      "gulika": {
-      "start": "2026-06-05T13:10:09.594Z",
-      "end": "2026-06-05T15:02:26.010Z"
+      "start": "2026-06-04T13:10:26.585Z",
+      "end": "2026-06-04T15:02:43.001Z"
      },
      "abhijit": {
-      "start": "2026-06-05T16:24:46.048Z",
-      "end": "2026-06-05T17:24:38.804Z"
+      "start": "2026-06-04T16:25:03.039Z",
+      "end": "2026-06-04T17:24:55.795Z"
      }
     },
     "sunrise": "2026-06-05T09:25:36.762Z",
@@ -3524,9 +3560,9 @@
    },
    "result": {
     "vara": {
-     "index": 3,
-     "name": "Wednesday",
-     "lord": "Mercury"
+     "index": 4,
+     "name": "Thursday",
+     "lord": "Jupiter"
     },
     "tithi": {
      "index": 19,
@@ -3551,22 +3587,22 @@
      "name": "Bava"
     },
     "hora": {
-     "planetaryHour": "Saturn",
+     "planetaryHour": "Sun",
      "hourIndex": 3,
      "isDay": true
     },
     "kaalas": {
      "rahu": {
-      "start": "2026-06-04T05:16:18.436Z",
-      "end": "2026-06-04T06:53:02.777Z"
+      "start": "2026-06-04T06:53:02.777Z",
+      "end": "2026-06-04T08:29:47.118Z"
      },
      "yamaganda": {
-      "start": "2026-06-04T00:26:05.413Z",
-      "end": "2026-06-04T02:02:49.754Z"
+      "start": "2026-06-03T22:49:21.073Z",
+      "end": "2026-06-04T00:26:05.413Z"
      },
      "gulika": {
-      "start": "2026-06-04T03:39:34.095Z",
-      "end": "2026-06-04T05:16:18.436Z"
+      "start": "2026-06-04T02:02:49.754Z",
+      "end": "2026-06-04T03:39:34.095Z"
      },
      "abhijit": {
       "start": "2026-06-04T04:50:30.612Z",
@@ -3620,29 +3656,103 @@
      "index": 37,
      "name": "Balava"
     },
-    "hora": null,
+    "hora": {
+     "planetaryHour": "Venus",
+     "hourIndex": 9,
+     "isDay": false
+    },
     "kaalas": {
      "rahu": {
-      "start": "2026-06-04T16:54:32.405Z",
-      "end": "2026-06-04T18:46:41.553Z"
+      "start": "2026-06-03T16:54:51.470Z",
+      "end": "2026-06-03T18:47:00.618Z"
      },
      "yamaganda": {
-      "start": "2026-06-04T11:18:04.961Z",
-      "end": "2026-06-04T13:10:14.109Z"
+      "start": "2026-06-03T11:18:24.026Z",
+      "end": "2026-06-03T13:10:33.174Z"
      },
      "gulika": {
-      "start": "2026-06-04T15:02:23.257Z",
-      "end": "2026-06-04T16:54:32.405Z"
+      "start": "2026-06-03T15:02:42.322Z",
+      "end": "2026-06-03T16:54:51.470Z"
      },
      "abhijit": {
-      "start": "2026-06-04T16:24:37.965Z",
-      "end": "2026-06-04T17:24:26.844Z"
+      "start": "2026-06-03T16:24:57.030Z",
+      "end": "2026-06-03T17:24:45.909Z"
      }
     },
     "sunrise": "2026-06-04T09:25:55.813Z",
     "sunset": "2026-06-05T00:23:08.997Z",
     "nextSunrise": "2026-06-05T09:25:36.748Z",
     "dayLengthHours": 14.953662222222222,
+    "note": "Panchanga derived from ephemeris-grade Sun/Moon positions; kaalas require lat/lon and accurate sunrise."
+   }
+  }
+ },
+ "panchanga-sunrise-of-night-birth": {
+  "status": 200,
+  "response": {
+   "endpoint": "panchanga",
+   "input": {
+    "birthDate": "2026-03-04",
+    "birthTime": "22:00",
+    "birthLatitude": 28.6139,
+    "birthLongitude": 77.209,
+    "birthTimezone": "Asia/Kolkata"
+   },
+   "result": {
+    "vara": {
+     "index": 3,
+     "name": "Wednesday",
+     "lord": "Mercury"
+    },
+    "tithi": {
+     "index": 17,
+     "name": "Dvitiya",
+     "paksha": "Krishna",
+     "fraction": 0.21551244696432073
+    },
+    "nakshatra": {
+     "index": 11,
+     "name": "Uttara Phalguni",
+     "ruler": "Sun",
+     "deity": "Aryaman",
+     "pada": 3
+    },
+    "yoga": {
+     "index": 8,
+     "name": "Shula",
+     "fraction": 0.5772064602509825
+    },
+    "karana": {
+     "index": 32,
+     "name": "Taitila"
+    },
+    "hora": {
+     "planetaryHour": "Moon",
+     "hourIndex": 4,
+     "isDay": false
+    },
+    "kaalas": {
+     "rahu": {
+      "start": "2026-03-04T07:03:56.255Z",
+      "end": "2026-03-04T08:31:34.835Z"
+     },
+     "yamaganda": {
+      "start": "2026-03-04T02:41:00.512Z",
+      "end": "2026-03-04T04:08:39.093Z"
+     },
+     "gulika": {
+      "start": "2026-03-04T05:36:17.674Z",
+      "end": "2026-03-04T07:03:56.255Z"
+     },
+     "abhijit": {
+      "start": "2026-03-04T06:40:33.966Z",
+      "end": "2026-03-04T07:27:18.543Z"
+     }
+    },
+    "sunrise": "2026-03-05T01:12:17.260Z",
+    "sunset": "2026-03-05T12:53:25.906Z",
+    "nextSunrise": "2026-03-06T01:11:12.588Z",
+    "dayLengthHours": 11.685735,
     "note": "Panchanga derived from ephemeris-grade Sun/Moon positions; kaalas require lat/lon and accurate sunrise."
    }
   }
@@ -3905,17 +4015,17 @@
     "yinYang": "Yin",
     "cycle": 6,
     "kua": {
-     "kua": 3,
-     "group": "East",
+     "kua": 2,
+     "group": "West",
      "bestDirections": {
-      "shengQi": "S",
-      "tianYi": "N",
-      "yanNian": "SE",
-      "fuWei": "E",
-      "huoHai": "SW",
-      "wuGui": "NW",
-      "liuSha": "NE",
-      "jueming": "W"
+      "shengQi": "NE",
+      "tianYi": "W",
+      "yanNian": "NW",
+      "fuWei": "SW",
+      "huoHai": "E",
+      "wuGui": "SE",
+      "liuSha": "S",
+      "jueming": "N"
      }
     },
     "loShu": {

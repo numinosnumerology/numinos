@@ -2,7 +2,7 @@
 
 What was checked against the live API (version 1.1.0) on 2027-01-02, and what is wrong at the moment.
 
-**60 of 64 benchmarks pass.** The other 4 are wrong answers from the API, explained below. No SDK version is published until all pass. REST and MCP give the same answer in all 40 comparisons of `check_parity.py`.
+**64 of 67 benchmarks pass.** The other 3 are wrong answers from the API, explained below. No SDK version is published until all pass. REST and MCP give the same answer in all 40 comparisons of `check_parity.py`.
 
 ## What is right
 
@@ -19,8 +19,10 @@ What was checked against the live API (version 1.1.0) on 2027-01-02, and what is
 | Mayan Tzolkin, Haab and Long Count | Right |
 | Runes, including "th" and "ng" | Right |
 | Dasha balance at birth | Right. Without a birth time it assumes midnight UTC and says so |
-| Kua number, births from 4 February on | Right, when `gender` is sent |
-| Impossible dates and unknown time zones | Refused |
+| Kua number, including births before 4 February | Right, when `gender` is sent |
+| Panchanga weekday, rahu, yamaganda, gulika and hora | Right in all 40 births tested, in 10 cities, day and night |
+| Impossible dates, unknown time zones, latitudes beyond 90 degrees | Refused |
+| Names without Latin letters | Refused, with advice |
 
 ## Known wrong results
 
@@ -28,18 +30,19 @@ Do not rely on these until this page says otherwise.
 
 | Where | What is wrong | Example | Right answer |
 |---|---|---|---|
-| `panchanga` | Weekday, rahu, yamaganda and gulika are one day early where the sun rises before midnight UTC: most of Asia and Australia | 2026-06-04 09:00, Bangkok: Wednesday | Thursday |
-| `panchanga` | Births at night get the sun times of another day, and `hora` is `null` | 2026-03-04 22:00, Delhi: sunrise of 5 March | 4 March |
-| MCP `calculate_chinese` | Kua number of births before 4 February | 1990-01-15, male: 3 | 2 |
-| Name endpoints | Letters such as Ø, Æ, ß, Ł and Þ are dropped | Øystein: 11 | 8 |
-| Name endpoints | A name without Latin letters gives 0 | Иван: 0 | An error |
-| `gematria` | Arabic and Greek text gives 0, and so does Hebrew over MCP | σοφια: 0 | Use `calculate_abjad` or `calculate_isopsephy` |
-| `ephemeris` | `distanceAu` of the Sun is always 1 | 1990-05-15: 1 | 1.011 |
+| REST `gematria` | Accented letters are dropped. MCP is right | José: 44 | 49 |
+| REST name endpoints and `gematria` | The Turkish letter ı is dropped. MCP is right | `destiny` of Yıldız: 22, a false master number | 4 |
+| REST and MCP name calculations | The letters Ħ and Ŋ are dropped | `destiny` of Ħal: 4 | 3 |
+| `panchanga` | `sunrise`, `sunset` and `nextSunrise` of a birth at night are those of the following day. The rest of the answer is right | 2026-03-04 22:00, Delhi: sunrise of 5 March | 4 March |
+
+Until the accents are fixed, send `gematria` the name without them: Jose instead of José.
 
 ## Input the API accepts but should refuse
 
 - A missing `birthTimezone`, which is read as UTC. Both SDKs refuse it.
-- Over MCP, a latitude beyond 90 degrees. Both SDKs and the REST API refuse it.
+- A `targetYear` that is not a year: text gives `null` results, and 99999 is calculated.
+- `vortex` with 1.5, which becomes 1, and with negative numbers.
+- `compact` with any text, such as `"yes"`, which counts as `true`.
 
 ## Not checked
 

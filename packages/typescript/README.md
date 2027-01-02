@@ -39,7 +39,7 @@ const chart = await client.chartD1({
 });
 ```
 
-A few results are currently wrong, such as the panchanga weekday in Asia and Australia. Read [known wrong results](https://github.com/numinosnumerology/numinos/blob/main/docs/verification.md) first.
+A few results are currently wrong, such as `gematria` of names with accents. Read [known wrong results](https://github.com/numinosnumerology/numinos/blob/main/docs/verification.md) first.
 
 
 ## Results are typed

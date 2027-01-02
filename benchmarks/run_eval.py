@@ -91,6 +91,10 @@ def check_vector(vec: dict, status: int, response: dict) -> list[str]:
         got = deep_get(response, path)
         if got != want:
             failures.append(f"{path}: got {got!r}, expected {want!r}")
+    for path, want in vec.get("expectedPrefix", {}).items():
+        got = deep_get(response, path)
+        if not str(got).startswith(want):
+            failures.append(f"{path}: got {got!r}, expected it to start with {want!r}")
     for path, (want, tolerance) in vec.get("expectedNear", {}).items():
         got = deep_get(response, path)
         # Shortest way round the circle: 359.99 and 0.01 degrees are neighbours.

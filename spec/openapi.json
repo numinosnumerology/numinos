@@ -495,12 +495,12 @@
       },
       "PlanetPosition": {
         "type": "object",
-        "required": ["body", "longitude", "latitude", "distanceAu", "retrograde", "sign", "signDegree"],
+        "required": ["body", "longitude", "latitude", "retrograde", "sign", "signDegree"],
         "properties": {
           "body": { "type": "string" },
           "longitude": { "type": "number" },
           "latitude": { "type": "number" },
-          "distanceAu": { "type": "number" },
+          "distanceAu": { "type": "number", "description": "Distance from the Earth. Left out for the Sun." },
           "retrograde": { "type": "boolean" },
           "sign": { "type": "string" },
           "signDegree": { "type": "number" }

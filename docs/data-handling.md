@@ -21,6 +21,8 @@ The SDKs collect no analytics, write no files, and log nothing. They remove your
 - No endpoint needs an email address, user id or anything else that identifies the person. Keep that link on your side.
 - Results repeat the input. Treat stored results as personal data too.
 
-## What is not documented yet
+## What the service does with it
 
-How long the API keeps inputs and logs, where they are stored, which subprocessors see them, and how to have them deleted. Until that is published, ask info@numinosnumerology.com before you send personal data of people in a jurisdiction that requires a data processing agreement. The [privacy policy](https://www.numinosnumerology.com/privacy) describes the website, where the free calculators run in the browser; it does not describe the API.
+The [privacy policy](https://www.numinosnumerology.com/privacy), dated 30 March 2026, says that the contents of API and MCP requests are discarded as soon as the calculation is done and are never stored, and that only usage counts are kept. That is the operator's statement; nothing in this repository can prove it.
+
+Not published yet: how long server logs are kept and what they contain, where the servers are, and the full list of companies that process the data. Ask info@numinosnumerology.com before you send personal data of people in a jurisdiction that requires a data processing agreement.

@@ -38,6 +38,4 @@ Returns the `counts` per digit and the `grid`, with `present` for each cell. Mis
 
 The Kua number depends on gender. Send `gender` (`male` or `female`) to get it; without it, the number is left out.
 
-> **Known issue:** the Kua number is wrong for births before 4 February. Details: [verification](../verification.md#known-wrong-results).
-
 MCP tools: `calculate_chinese`.

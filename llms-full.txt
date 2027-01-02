@@ -543,7 +543,9 @@ Values for Latin text (A=1 to Z=26) and for Hebrew text.
 
 Hebrew letters fill the `hebrew` object: `{"total": 376, "breakdown": [{"char": "ש", "value": 300}, ...]}` for שלום. For Hebrew text use `hebrew.total`; `digitalRoot` covers only the Latin letters.
 
-Arabic and Greek text returns 0 here. Use the MCP tools `calculate_abjad` and `calculate_isopsephy` for those.
+Arabic and Greek text is refused with a 400. Use the MCP tools `calculate_abjad` and `calculate_isopsephy` for those.
+
+> **Known issue:** accented letters are dropped, so José gives 44 instead of 49. Send Jose until this is fixed. Details: [verification](verification.md#known-wrong-results).
 
 ## lo-shu-grid
 
@@ -653,7 +655,7 @@ Planetary positions for a birth moment. Requires date, time, and coordinates.
 
 **Always send `birthTimezone`.** The API reads the birth time as UTC when the zone is missing, which moves the whole chart, and refuses unknown names. Both SDKs require it.
 
-`placidus` does not exist inside the polar circles: the API answers 400 `placidus_undefined_polar`. `distanceAu` of the Sun is currently always 1.
+`placidus` does not exist inside the polar circles: the API answers 400 `placidus_undefined_polar`. The Sun has no `distanceAu`.
 
 Options: `ayanamsaName` (`lahiri` | `raman` | `krishnamurti`, default `lahiri`), `houseSystem` (`whole_sign` | `placidus`, default `whole_sign`), `nodeType` (`mean` | `true`).
 
@@ -674,11 +676,11 @@ Vedic calendar elements for a birth moment: Vara (weekday lord), Tithi, Nakshatr
 
 `result` contains `vara`, `tithi`, `nakshatra`, `yoga`, `karana`, `hora`, `kaalas`, `sunrise`, `sunset`, `nextSunrise`, `dayLengthHours` and `note`. Each element has an `index` and a `name`. `tithi.index` starts at 1; the others start at 0. `kaalas` has `rahu`, `yamaganda`, `gulika` and `abhijit`, each with `start` and `end` in UTC.
 
-`hora` is `null` at night. Sun times, `hora` and the four periods are `null` on days when the sun does not rise or set.
+Sun times, `hora` and the four periods are `null` on days when the sun does not rise or set.
 
 `vara` starts at sunrise, so a birth at 03:00 belongs to the day before.
 
-> **Known issue:** in most of Asia and Australia, `vara`, `rahu`, `yamaganda` and `gulika` are those of the day before. Births at night get the sun times of another day. Details: [verification](verification.md#known-wrong-results).
+> **Known issue:** for births at night, `sunrise`, `sunset` and `nextSunrise` are those of the following day. Details: [verification](verification.md#known-wrong-results).
 
 ## chart-d1
 
@@ -1207,9 +1209,11 @@ The SDKs collect no analytics, write no files, and log nothing. They remove your
 - No endpoint needs an email address, user id or anything else that identifies the person. Keep that link on your side.
 - Results repeat the input. Treat stored results as personal data too.
 
-## What is not documented yet
+## What the service does with it
 
-How long the API keeps inputs and logs, where they are stored, which subprocessors see them, and how to have them deleted. Until that is published, ask info@numinosnumerology.com before you send personal data of people in a jurisdiction that requires a data processing agreement. The [privacy policy](https://www.numinosnumerology.com/privacy) describes the website, where the free calculators run in the browser; it does not describe the API.
+The [privacy policy](https://www.numinosnumerology.com/privacy), dated 30 March 2026, says that the contents of API and MCP requests are discarded as soon as the calculation is done and are never stored, and that only usage counts are kept. That is the operator's statement; nothing in this repository can prove it.
+
+Not published yet: how long server logs are kept and what they contain, where the servers are, and the full list of companies that process the data. Ask info@numinosnumerology.com before you send personal data of people in a jurisdiction that requires a data processing agreement.
 
 ## docs/citing-numinos.md
 
@@ -1465,8 +1469,6 @@ Returns the `counts` per digit and the `grid`, with `present` for each cell. Mis
 
 The Kua number depends on gender. Send `gender` (`male` or `female`) to get it; without it, the number is left out.
 
-> **Known issue:** the Kua number is wrong for births before 4 February. Details: [verification](../verification.md#known-wrong-results).
-
 MCP tools: `calculate_chinese`.
 
 ## docs/traditions/isopsephy.md
@@ -1604,7 +1606,7 @@ Always send `birthTimezone`: without it the time is read as UTC.
 
 The first dasha period is shortened by the part of the nakshatra the Moon had already crossed at birth. `calculate_jyotisha` takes no birth time and assumes midnight UTC, which it says in `dashaNote`.
 
-> **Known issue:** in most of Asia and Australia, the weekday of the panchanga and the periods that depend on it are those of the day before. Details: [verification](../verification.md#known-wrong-results).
+> **Known issue:** for births at night, the panchanga returns the sunrise and sunset of the following day. Details: [verification](../verification.md#known-wrong-results).
 
 ## docs/traditions/kabbalistic.md
 

@@ -129,7 +129,8 @@ export interface PlanetPosition {
   body: string;
   longitude: number;
   latitude: number;
-  distanceAu: number;
+  /** Distance from the Earth. The API leaves it out for the Sun. */
+  distanceAu?: number;
   retrograde: boolean;
   /** `Aries` to `Pisces`. */
   sign: string;
