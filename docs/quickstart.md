@@ -14,7 +14,7 @@ Create one at https://www.numinosnumerology.com/account. [Get an API key](get-a-
 ### curl
 
 ```bash
-curl -X POST https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api \
+curl -X POST https://www.numinosnumerology.com/api/v1 \
   -H "Content-Type: application/json" \
   -H "X-API-Key: nmk_your_key_here" \
   -d '{"endpoint":"life-path","birthDate":"1990-05-15"}'
@@ -23,7 +23,7 @@ curl -X POST https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api \
 ### TypeScript
 
 ```typescript
-const res = await fetch("https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api", {
+const res = await fetch("https://www.numinosnumerology.com/api/v1", {
   method: "POST",
   headers: { "Content-Type": "application/json", "X-API-Key": process.env.NUMINOS_API_KEY! },
   body: JSON.stringify({ endpoint: "life-path", birthDate: "1990-05-15" }),
@@ -39,7 +39,7 @@ console.log(data.result.reduced); // 3
 import os, requests
 
 resp = requests.post(
-    "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api",
+    "https://www.numinosnumerology.com/api/v1",
     headers={"X-API-Key": os.environ["NUMINOS_API_KEY"]},
     json={"endpoint": "life-path", "birthDate": "1990-05-15"},
 )
@@ -52,7 +52,7 @@ print(resp.json()["result"]["reduced"])  # 3
 One call, eleven calculations:
 
 ```bash
-curl -X POST https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api \
+curl -X POST https://www.numinosnumerology.com/api/v1 \
   -H "Content-Type: application/json" \
   -H "X-API-Key: nmk_your_key_here" \
   -d '{"endpoint":"full-profile","fullName":"Ada Lovelace","birthDate":"1815-12-10"}'

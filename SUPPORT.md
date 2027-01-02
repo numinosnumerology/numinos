@@ -23,7 +23,7 @@ Never post API keys or real birth data in an issue.
 
 ## Status
 
-The API and MCP server run on Supabase Edge Functions. Health is published in the MCP manifest (`health.checkUrl`). A GET to `https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api` returns the service documentation and confirms reachability without consuming a call.
+The API and MCP server run on Supabase Edge Functions. Health is published in the MCP manifest (`health.checkUrl`). A GET to `https://www.numinosnumerology.com/api/v1` returns the service documentation and confirms reachability without consuming a call.
 
 ## Commercial licensing
 

@@ -60,6 +60,6 @@ codemeta.json  software metadata for research catalogs; CITATION.cff for citatio
 
 ## Publishing
 
-Step-by-step guide: `RELEASING.md`. Releases are tag-driven via `.github/workflows/release.yml`: npm Trusted
+Step-by-step guide: `RELEASING.md`. Set versions only with `python3 scripts/bump-version.py X.Y.Z`. Releases are tag-driven via `.github/workflows/release.yml`: npm Trusted
 Publishing (provenance) + PyPI Trusted Publisher. No static tokens. Do not
 add `NPM_TOKEN`/`PYPI_TOKEN` secrets — they are unused by design.

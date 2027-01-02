@@ -13,7 +13,8 @@
  * exercises exactly the code paths that run live.
  */
 
-const API = "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1";
+const API = "https://www.numinosnumerology.com/api/v1";
+const PAY = "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/agent-pay";
 
 const DRY_RUN = process.argv.includes("--dry-run");
 const apiKey = DRY_RUN ? "nag_dry_run_unused" : process.env.NUMINOS_AGENT_KEY ?? "";
@@ -67,7 +68,7 @@ function createMockFetch(): { fetch: FetchLike; seenIdempotencyKeys: Set<string>
         // Charged, but the response is lost: the client must retry with the same key.
         throw new TypeError("simulated network failure after the charge");
       }
-      if (url.endsWith("/numinos-api")) {
+      if (url === API) {
         if (callsAvailable <= 0) {
           return json(402, {
             error: "insufficient_credits",
@@ -89,7 +90,7 @@ function createMockFetch(): { fetch: FetchLike; seenIdempotencyKeys: Set<string>
 // ── Production agent loop (identical in both modes) ─────────────────────────
 
 async function checkBalance(doFetch: FetchLike): Promise<number> {
-  const res = await doFetch(`${API}/agent-pay/balance`, {
+  const res = await doFetch(`${PAY}/balance`, {
     headers: { "X-API-Key": apiKey },
   });
   if (!res.ok) throw new Error(`Balance check failed: ${res.status}`);
@@ -100,7 +101,7 @@ async function checkBalance(doFetch: FetchLike): Promise<number> {
 async function recharge(doFetch: FetchLike): Promise<void> {
   // One key per purchase, reused on every retry, so a lost response cannot charge twice.
   const idempotencyKey = crypto.randomUUID();
-  const attempt = () => doFetch(`${API}/agent-pay`, {
+  const attempt = () => doFetch(PAY, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -129,7 +130,7 @@ let recharges = 0;
 let rateLimitWaits = 0;
 
 async function callWithAutoPay(doFetch: FetchLike, body: Record<string, unknown>): Promise<NuminosResult> {
-  const res = await doFetch(`${API}/numinos-api`, {
+  const res = await doFetch(API, {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-API-Key": apiKey },
     body: JSON.stringify(body),

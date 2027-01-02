@@ -1,7 +1,7 @@
 {
   "server": "numinos",
   "serverVersion": "2.0.0",
-  "protocolVersion": "2025-03-26",
+  "protocolVersion": "2025-06-18",
   "exportedAt": "2027-01-02",
   "toolCount": 46,
   "tools": [
@@ -24,6 +24,13 @@
         "required": [
           "birthDate"
         ]
+      },
+      "title": "Life Path",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -44,6 +51,13 @@
         "required": [
           "fullName"
         ]
+      },
+      "title": "Destiny",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -64,6 +78,13 @@
         "required": [
           "fullName"
         ]
+      },
+      "title": "Soul Urge",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -84,6 +105,13 @@
         "required": [
           "fullName"
         ]
+      },
+      "title": "Personality",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -105,6 +133,13 @@
         "required": [
           "birthDate"
         ]
+      },
+      "title": "Birthday Number",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -130,6 +165,13 @@
         "required": [
           "birthDate"
         ]
+      },
+      "title": "Personal Year",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -156,6 +198,13 @@
           "birthDate",
           "fullName"
         ]
+      },
+      "title": "Maturity",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -177,6 +226,13 @@
         "required": [
           "birthDate"
         ]
+      },
+      "title": "Pinnacles",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -203,6 +259,13 @@
           "birthDate",
           "fullName"
         ]
+      },
+      "title": "Bridges",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -223,6 +286,13 @@
         "required": [
           "fullName"
         ]
+      },
+      "title": "Inclusion Table",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -249,6 +319,13 @@
           "birthDate",
           "fullName"
         ]
+      },
+      "title": "Detect Karmic Debt",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -275,6 +352,13 @@
           "birthDate",
           "fullName"
         ]
+      },
+      "title": "Find Master Numbers",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -295,6 +379,13 @@
         "required": [
           "firstName"
         ]
+      },
+      "title": "Cornerstone Capstone",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -325,6 +416,13 @@
           "fullName",
           "birthDate"
         ]
+      },
+      "title": "Western",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -351,6 +449,13 @@
           "fullName",
           "birthDate"
         ]
+      },
+      "title": "Chaldean",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -371,6 +476,13 @@
         "required": [
           "text"
         ]
+      },
+      "title": "Gematria",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -391,6 +503,13 @@
         "required": [
           "fullName"
         ]
+      },
+      "title": "Kabbalistic",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -420,6 +539,13 @@
         "required": [
           "birthDate"
         ]
+      },
+      "title": "Chinese",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -441,6 +567,13 @@
         "required": [
           "birthDate"
         ]
+      },
+      "title": "Tibetan",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -462,6 +595,13 @@
         "required": [
           "birthDate"
         ]
+      },
+      "title": "Jain",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -483,6 +623,13 @@
         "required": [
           "birthDate"
         ]
+      },
+      "title": "Jyotisha",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -503,6 +650,13 @@
         "required": [
           "text"
         ]
+      },
+      "title": "Abjad",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -523,6 +677,13 @@
         "required": [
           "text"
         ]
+      },
+      "title": "Isopsephy",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -543,6 +704,13 @@
         "required": [
           "text"
         ]
+      },
+      "title": "Agrippan",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -563,6 +731,13 @@
         "required": [
           "text"
         ]
+      },
+      "title": "Katapayadi",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -589,6 +764,13 @@
           "birthDate",
           "fullName"
         ]
+      },
+      "title": "Zoroastrian",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -609,6 +791,13 @@
         "required": [
           "number"
         ]
+      },
+      "title": "Vortex",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -630,6 +819,13 @@
         "required": [
           "birthDate"
         ]
+      },
+      "title": "Mayan",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -650,6 +846,13 @@
         "required": [
           "text"
         ]
+      },
+      "title": "Runic",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -741,6 +944,13 @@
           "fullName",
           "birthDate"
         ]
+      },
+      "title": "Full Profile",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -815,6 +1025,13 @@
           "birthLatitude",
           "birthLongitude"
         ]
+      },
+      "title": "Ephemeris",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -853,6 +1070,13 @@
           "birthLatitude",
           "birthLongitude"
         ]
+      },
+      "title": "Panchanga",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -913,6 +1137,13 @@
           "birthLatitude",
           "birthLongitude"
         ]
+      },
+      "title": "Chart D1",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -942,6 +1173,13 @@
             "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         }
+      },
+      "title": "Get Cosmic Clock",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -967,6 +1205,13 @@
         "required": [
           "birthDate"
         ]
+      },
+      "title": "Get Personal Timing",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -1020,6 +1265,13 @@
           "personA",
           "personB"
         ]
+      },
+      "title": "Compatibility",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -1046,6 +1298,13 @@
           "inputs",
           "expectedOutput"
         ]
+      },
+      "title": "Verify Calculation",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -1062,6 +1321,13 @@
         "required": [
           "profileResult"
         ]
+      },
+      "title": "Cross Check Traditions",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -1083,6 +1349,13 @@
           "readingA",
           "readingB"
         ]
+      },
+      "title": "Compare Readings",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -1091,6 +1364,13 @@
       "inputSchema": {
         "type": "object",
         "properties": {}
+      },
+      "title": "Get Engine Metadata",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -1125,6 +1405,13 @@
         "required": [
           "birthDate"
         ]
+      },
+      "title": "Validate Birth Data",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -1141,6 +1428,13 @@
         "required": [
           "profileResult"
         ]
+      },
+      "title": "Find Pattern Resonances",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -1180,6 +1474,13 @@
           "birthDate",
           "fullName"
         ]
+      },
+      "title": "Get Imprint",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -1188,6 +1489,13 @@
       "inputSchema": {
         "type": "object",
         "properties": {}
+      },
+      "title": "Get Capabilities",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -1204,6 +1512,13 @@
         "required": [
           "toolName"
         ]
+      },
+      "title": "Get Tool Schema",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -1212,6 +1527,13 @@
       "inputSchema": {
         "type": "object",
         "properties": {}
+      },
+      "title": "Get Citation",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     }
   ]

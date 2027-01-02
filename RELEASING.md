@@ -1,22 +1,63 @@
 # Releasing
 
-Pushing a `vX.Y.Z` tag runs all checks, publishes both SDKs and creates the GitHub Release. No npm or PyPI token is stored in GitHub.
+Both SDKs share one version. Pushing a `vX.Y.Z` tag runs every check, publishes `numinos` to npm and PyPI, and creates the GitHub Release. The registries trust this repository's workflow directly (OIDC), so no token is stored anywhere and every file gets signed provenance.
 
-## One-time setup
+## Each release
 
-1. **GitHub**: in Settings → Environments create `npm` and `pypi`. Add yourself as required reviewer if you want to approve each publish.
-2. **npm**: a package must exist before npm lets you add a trusted publisher, so publish the first version by hand:
+1. Collect notes under "Unreleased" in `CHANGELOG.md` as changes are merged.
+2. Set the version and check everything:
 
    ```bash
-   cd packages/typescript
-   npm login
-   npm ci && npm run build && npm publish --access public
+   python3 scripts/bump-version.py 1.0.1
+   bash scripts/validate.sh
    ```
 
-   Then open the package settings on npmjs.com and add a trusted publisher: GitHub Actions, owner `numinosnumerology`, repository `numinos`, workflow `release.yml`, environment `npm`.
-3. **PyPI**: under Your account → Publishing add a *pending* publisher: project `numinos`, owner `numinosnumerology`, repository `numinos`, workflow `release.yml`, environment `pypi`. The first tag creates the project.
+3. Open a pull request and merge it when CI is green.
+4. Tag `main`:
 
-4. **DOI** (optional): sign in to [Zenodo](https://zenodo.org) with GitHub and switch on `numinosnumerology/numinos` *before* the first tag. Zenodo then archives each GitHub release and gives it a DOI. Check the licence on the Zenodo record: it must not say the whole repository is open source, because only `packages/` and `examples/` are. Then add the DOI to `CITATION.cff` and [docs/citing-numinos.md](docs/citing-numinos.md).
+   ```bash
+   git checkout main && git pull
+   git tag v1.0.1 && git push origin v1.0.1
+   ```
+
+5. Approve the `npm` and `pypi` jobs on the Actions page.
+6. Check the result from outside:
+
+   ```bash
+   npm view numinos version
+   pip index versions numinos
+   ```
+
+Which number to raise:
+
+| Change | Version |
+|---|---|
+| Fix, docs, types that only get more exact | patch |
+| New method, option or endpoint | minor |
+| Anything that breaks working code, including dropping a Node or Python version | major |
+
+The API has its own version, in `spec/openapi.json`.
+
+## First release
+
+Do these once, in this order. npm cannot trust a workflow for a package that does not exist yet, so a release candidate goes up by hand first. Version 1.0.0 itself is then built and signed by GitHub.
+
+1. **GitHub**: in [Settings → Environments](https://github.com/numinosnumerology/numinos/settings/environments) create `npm` and `pypi`. In each, add yourself as required reviewer and limit deployment to tags matching `v*`.
+2. **PyPI**: with two-factor sign-in on, open [Publishing](https://pypi.org/manage/account/publishing/) and add a pending publisher: project `numinos`, owner `numinosnumerology`, repository `numinos`, workflow `release.yml`, environment `pypi`. This does not reserve the name.
+3. **npm**: with two-factor sign-in on, and the file `numinos-1.0.0-rc.1.tgz` in the current folder:
+
+   ```bash
+   npm install -g npm@latest
+   npm login
+   npm publish ./numinos-1.0.0-rc.1.tgz --access public --tag next
+   npm trust github numinos --file release.yml --repo numinosnumerology/numinos --env npm --allow-publish
+   ```
+
+   Go on to step 4 the same day: npm removes a new trusted publisher that has not published within 2 days.
+4. Merge the release pull request, then tag `v1.0.0` as above and approve both jobs.
+5. **npm**: in the package settings, under Publishing access, choose "Require two-factor authentication and disallow tokens". From then on only the workflow, or you with two-factor sign-in, can publish.
+
+To build the release candidate again: copy `packages/typescript`, change `1.0.0` to `1.0.0-rc.1` in `package.json` and `VERSION`, then run `npm ci && npm run build && npm pack`.
 
 ## The release gate
 
@@ -24,38 +65,29 @@ No version can be published until every benchmark has passed against the live AP
 
 ```bash
 python3 benchmarks/run_eval.py --record --update-verified
-```
-
-The command marks each vector as verified or not, in both directions. If a benchmark fails, find out which side is wrong before changing the expected value. Update [docs/verification.md](docs/verification.md) after each live run.
-
-Then check that REST and MCP agree:
-
-```bash
 python3 benchmarks/check_parity.py
 ```
 
-## Each release
+The first command marks each vector as verified or not, in both directions. If a benchmark fails, find out which side is wrong before changing the expected value. The second checks that REST and MCP agree. Update [docs/verification.md](docs/verification.md) after each live run.
 
-1. Set the same version in `packages/typescript/package.json`, `VERSION` in `packages/typescript/src/index.ts`, `packages/python/pyproject.toml` and `__version__` in `packages/python/src/numinos/_core.py`. Run `npm install` in `packages/typescript` to update its lockfile.
-2. Move the "Unreleased" notes in `CHANGELOG.md` under the new version.
-3. Run `bash scripts/validate.sh`, then merge to `main` with CI green.
-4. Tag it:
+## When something goes wrong
 
-   ```bash
-   git tag v1.0.1 && git push origin v1.0.1
-   ```
-
-If one registry fails, fix the cause and re-run the failed jobs. A version that is already published is skipped.
-
-After the first release, remove the "not yet published" notes from the README files, `llms.txt` and `skills/numinos/SKILL.md`.
+- **One registry failed:** fix the cause and re-run the failed jobs. A version that is already published is skipped.
+- **The tag was wrong and nothing was published:** delete the tag, fix, and tag again.
+- **A bad version is out:** publish a fixed patch version first. Then run `npm deprecate numinos@1.0.1 "Use 1.0.2"` and yank the version on PyPI. Never delete a version: that breaks installed projects, and its number cannot be used again.
+- **The API address has to move:** keep the old address working. Installed versions keep calling it.
 
 ## MCP Registry
 
-`server.json` uses the name `com.numinosnumerology/mcp`, which requires proving that you own `numinosnumerology.com`. Create an Ed25519 key, publish its public half as a TXT record on the domain itself (`v=MCPv1; k=ed25519; p=<PUBLIC_KEY>`), then:
+`server.json` uses the name `io.github.numinosnumerology/numinos`, so a GitHub sign-in is the only proof needed. Install [mcp-publisher](https://github.com/modelcontextprotocol/registry/releases), then from the root of this repository:
 
 ```bash
-mcp-publisher login dns --domain=numinosnumerology.com --private-key-file=<PATH_TO_KEY_FILE>
+mcp-publisher login github
 mcp-publisher publish
 ```
 
-Keep the key file outside this repository. Full steps: https://modelcontextprotocol.io/registry/authentication
+Publish again only when `server.json` changes, with a higher `version` in it.
+
+## DOI
+
+Optional. Sign in to [Zenodo](https://zenodo.org) with GitHub and switch on `numinosnumerology/numinos` *before* a tag. Zenodo then archives each GitHub Release and gives it a DOI. Check the license on the Zenodo record: only `packages/` and `examples/` are open source. Then add the DOI to `CITATION.cff` and [docs/citing-numinos.md](docs/citing-numinos.md).

@@ -10,8 +10,8 @@ Deterministic numerology and astrology calculations as structured JSON. 17 REST 
 
 ## Connection
 
-- **REST** (single POST entry): `https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api`
-- **MCP** (JSON-RPC 2.0, protocol 2025-03-26): `https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp`
+- **REST** (single POST entry): `https://www.numinosnumerology.com/api/v1`
+- **MCP** (JSON-RPC 2.0, protocol 2025-06-18): `https://www.numinosnumerology.com/mcp`
 - **Auth**: `X-API-Key` header. Keys: `nmk_` (human plans) / `nag_` (agents, 5 free calls per account then $0.04/call prepaid).
 
 If the user has no key, send them to https://www.numinosnumerology.com/account. Each account includes 5 free calls shared across all its agent keys. Never buy credit without their approval.
@@ -19,7 +19,7 @@ If the user has no key, send them to https://www.numinosnumerology.com/account. 
 ## Minimal request
 
 ```json
-POST /numinos-api
+POST https://www.numinosnumerology.com/api/v1
 { "endpoint": "life-path", "birthDate": "1990-05-15" }
 ```
 
@@ -69,8 +69,6 @@ Before you present a number, take it from the answer as it is. `verify_calculati
 `tools/list` returns all 46 tools; `spec/mcp-tools.json` in this repo is the authoritative exported catalog. Client configs for Claude Desktop, Cursor, VS Code, and Windsurf: `examples/mcp-configs/`.
 
 ## SDKs
-
-Not yet published to npm or PyPI; see each package README for installing from source.
 
 - TypeScript: `npm install numinos` - zero dependencies, ESM+CJS (`packages/typescript/`)
 - Python: `pip install numinos` - 1 runtime dependency, httpx, sync + async (`packages/python/`)

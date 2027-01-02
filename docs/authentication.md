@@ -19,7 +19,7 @@ NUMINOS uses API keys passed in the `X-API-Key` header. No key yet? Start with [
 X-API-Key: nmk_your_key_here
 ```
 
-Every request to `/numinos-api`, `/numinos-mcp`, `/agent-pay`, and their subpaths requires the header. Requests without a valid key return:
+Every request to the REST API, the MCP server and `/agent-pay`, and their subpaths requires the header. Requests without a valid key return:
 
 ```json
 {

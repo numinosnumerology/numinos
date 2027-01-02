@@ -24,7 +24,9 @@ export type { NuminosApiErrorDetails } from './errors.js';
 export type * from './types.js';
 
 export const VERSION = '1.0.0';
-export const DEFAULT_BASE_URL = 'https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api';
+export const DEFAULT_BASE_URL = 'https://www.numinosnumerology.com/api/v1';
+/** Payments have their own address: the website does not forward them. */
+const PAY_URL = 'https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/agent-pay';
 
 /** Recharge pricing for agent keys (nag_). Human keys (nmk_) are plan-billed. */
 export const RECHARGE_OPTIONS: Readonly<Record<RechargeOption, { usd: number; calls: number }>> = {
@@ -249,6 +251,7 @@ export class NuminosClient<Compact extends boolean = false> {
     if (!this.#apiKey.startsWith('nag_')) {
       throw new NuminosValidationError('apiKey', 'agent payments need an agent key (nag_). Plan keys are billed with the plan.');
     }
+    if (this.#baseUrl === DEFAULT_BASE_URL) return PAY_URL + path;
     if (!this.#baseUrl.endsWith('/numinos-api')) {
       throw new NuminosValidationError('baseUrl', 'must end in /numinos-api to find the payment endpoint');
     }

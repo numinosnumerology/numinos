@@ -21,6 +21,18 @@ def test_sync_call_sends_endpoint_and_key():
 
 
 @respx.mock
+def test_default_addresses():
+    api = respx.post("https://www.numinosnumerology.com/api/v1").mock(
+        return_value=httpx.Response(200, json={"result": {}}))
+    pay = respx.get("https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/agent-pay/balance").mock(
+        return_value=httpx.Response(200, json={"total_calls_available": 5}))
+    with NuminosClient("nag_test") as client:
+        client.life_path("1990-05-15")
+        client.balance()
+    assert api.call_count == pay.call_count == 1
+
+
+@respx.mock
 def test_sync_compact_flag():
     route = respx.post(BASE).mock(return_value=httpx.Response(200, json={"result": {}}))
     client = NuminosClient("nmk_test", base_url=BASE, compact=True)

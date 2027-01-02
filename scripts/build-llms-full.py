@@ -40,8 +40,8 @@ def main() -> None:
     parts = [
         f"# NUMINOS — full documentation (llms-full.txt)\n\n"
         f"Generated from github.com/numinosnumerology/numinos. "
-        f"Live API: https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api — "
-        f"MCP: .../numinos-mcp (46 tools, JSON-RPC 2.0, protocol 2025-03-26). "
+        f"Live API: https://www.numinosnumerology.com/api/v1 — "
+        f"MCP: https://www.numinosnumerology.com/mcp (46 tools, JSON-RPC 2.0, protocol 2025-06-18). "
         f"Site: https://www.numinosnumerology.com\n"
     ]
     for rel in ORDER:

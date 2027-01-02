@@ -7,6 +7,8 @@
 **One API for 16 numerology traditions and Vedic astrology.** Send a name or birth date and get structured JSON back: life path, gematria, Chaldean, Kabbalistic, Chinese, Vedic birth charts and more. Use it over REST, from the TypeScript or Python SDK, or as an MCP server in Claude, Cursor and VS Code.
 
 [![CI](https://github.com/numinosnumerology/numinos/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/numinosnumerology/numinos/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/numinos)](https://www.npmjs.com/package/numinos)
+[![PyPI](https://img.shields.io/pypi/v/numinos)](https://pypi.org/project/numinos/)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1-blue)](https://www.numinosnumerology.com/.well-known/openapi.json)
 [![MCP](https://img.shields.io/badge/MCP-46_tools-teal)](docs/mcp.md)
 [![SDK license: MIT](https://img.shields.io/badge/SDK_license-MIT-green)](examples/LICENSE)
@@ -30,8 +32,8 @@ The method, the recorded answers and what was not tested are in [verification](d
 
 ## Build with your coding agent
 
-[![Add to Cursor](https://img.shields.io/badge/Cursor-Add_NUMINOS-black)](https://cursor.com/install-mcp?name=numinos&config=eyJ1cmwiOiJodHRwczovL2Vqb2JjcHNxdXJzbnVjbWh6enpmLnN1cGFiYXNlLmNvL2Z1bmN0aW9ucy92MS9udW1pbm9zLW1jcCIsImhlYWRlcnMiOnsiWC1BUEktS2V5IjoiJHtlbnY6TlVNSU5PU19BUElfS0VZfSJ9fQ%3D%3D)
-[![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_NUMINOS-0078d4)](https://vscode.dev/redirect/mcp/install?name=numinos&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22numinos_key%22%2C%22description%22%3A%22NUMINOS%20API%20key%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fejobcpsqursnucmhzzzf.supabase.co%2Ffunctions%2Fv1%2Fnuminos-mcp%22%2C%22headers%22%3A%7B%22X-API-Key%22%3A%22%24%7Binput%3Anuminos_key%7D%22%7D%7D)
+[![Add to Cursor](https://img.shields.io/badge/Cursor-Add_NUMINOS-black)](https://cursor.com/install-mcp?name=numinos&config=eyJ1cmwiOiJodHRwczovL3d3dy5udW1pbm9zbnVtZXJvbG9neS5jb20vbWNwIiwiaGVhZGVycyI6eyJYLUFQSS1LZXkiOiIke2VudjpOVU1JTk9TX0FQSV9LRVl9In19)
+[![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_NUMINOS-0078d4)](https://vscode.dev/redirect/mcp/install?name=numinos&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22numinos_key%22%2C%22description%22%3A%22NUMINOS%20API%20key%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fwww.numinosnumerology.com%2Fmcp%22%2C%22headers%22%3A%7B%22X-API-Key%22%3A%22%24%7Binput%3Anuminos_key%7D%22%7D%7D)
 
 Claude Code, server and skill in one step:
 
@@ -60,7 +62,7 @@ Setup for Codex, Gemini CLI, Claude Desktop and Windsurf: [docs/mcp.md](docs/mcp
 ## Quickstart
 
 ```bash
-curl -X POST https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api \
+curl -X POST https://www.numinosnumerology.com/api/v1 \
   -H "Content-Type: application/json" \
   -H "X-API-Key: nmk_your_key_here" \
   -d '{"endpoint":"life-path","birthDate":"1990-05-15"}'
@@ -85,13 +87,12 @@ Every call needs a key. [Create one in your account](https://www.numinosnumerolo
 
 | Language | Package | Runtime dependencies |
 |---|---|---|
-| TypeScript, JavaScript | [`packages/typescript`](packages/typescript) | none |
-| Python 3.9+ | [`packages/python`](packages/python) | `httpx` |
-
-The packages are not on npm or PyPI yet. Python installs straight from GitHub; the [TypeScript README](packages/typescript#install) shows how to build from source.
+| TypeScript, JavaScript | [`numinos` on npm](https://www.npmjs.com/package/numinos) ([source](packages/typescript)) | none |
+| Python 3.9+ | [`numinos` on PyPI](https://pypi.org/project/numinos/) ([source](packages/python)) | `httpx` |
 
 ```bash
-pip install "numinos @ git+https://github.com/numinosnumerology/numinos#subdirectory=packages/python"
+npm install numinos
+pip install numinos
 ```
 
 ```python
@@ -138,7 +139,7 @@ The MCP tool `calculate_full_profile` calculates all 16 in one call; the REST en
 | `panchanga` | `birthDate`, `birthTime`, `birthLatitude`, `birthLongitude`, `birthTimezone` |
 | `chart-d1` | `birthDate`, `birthTime`, `birthLatitude`, `birthLongitude`, `birthTimezone` |
 
-All requests are `POST` to `https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api` with `{"endpoint": "<name>", ...params}`. Add `"compact": true` for [shorter field names](docs/compact-mode.md).
+All requests are `POST` to `https://www.numinosnumerology.com/api/v1` with `{"endpoint": "<name>", ...params}`. Add `"compact": true` for [shorter field names](docs/compact-mode.md).
 
 ## HTTP 402 agentic payments
 
@@ -159,7 +160,7 @@ Connect Cursor (`.cursor/mcp.json`); Claude Desktop, VS Code and Windsurf use sl
 {
   "mcpServers": {
     "numinos": {
-      "url": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp",
+      "url": "https://www.numinosnumerology.com/mcp",
       "headers": { "X-API-Key": "nag_your_key_here" }
     }
   }

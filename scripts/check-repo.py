@@ -61,16 +61,32 @@ versions = {
         "packages/python/src/numinos/_core.py", r'^__version__ = "([^"]+)"'
     ),
     "packages/typescript/src/index.ts": find("packages/typescript/src/index.ts", r"^export const VERSION = '([^']+)'"),
+    "packages/typescript/package-lock.json": find("packages/typescript/package-lock.json", r'"version": "([^"]+)"'),
 }
 release = sys.argv[1] if len(sys.argv) > 1 else None
 if release and release != "--release":
     versions["tag"] = release.removeprefix("v")
+    if f"## [SDK {versions['tag']}]" not in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"):
+        errors.append(f"CHANGELOG.md has no entry for SDK {versions['tag']}: run scripts/bump-version.py")
 if len(set(versions.values())) != 1:
     errors.append(f"package versions disagree: {versions}")
 
 plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
 if plugin["version"] != versions["packages/typescript/package.json"]:
     errors.append(f"plugin.json version {plugin['version']} is not the package version")
+
+# An address in a published package cannot be changed, so both SDKs and the benchmarks use the same one.
+addresses = {
+    find("packages/typescript/src/index.ts", r"^export const DEFAULT_BASE_URL = '([^']+)'"),
+    find("packages/python/src/numinos/_core.py", r'^DEFAULT_BASE_URL = "([^"]+)"'),
+    find("benchmarks/run_eval.py", r'^API_URL = "([^"]+)"'),
+}
+payments = {
+    find("packages/typescript/src/index.ts", r"^const PAY_URL = '([^']+)'"),
+    find("packages/python/src/numinos/_core.py", r'^PAY_URL = "([^"]+)"'),
+}
+if len(addresses) != 1 or len(payments) != 1:
+    errors.append(f"API or payment addresses disagree: {sorted(addresses)} {sorted(payments)}")
 
 # Every way to connect must reach the same server, and no install link may carry a key.
 mcp_url = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))["remotes"][0]["url"]
@@ -86,7 +102,7 @@ for name in ("README.md", "docs/build-with-agents.md"):
         if config["url"] != mcp_url or not config["headers"]["X-API-Key"].startswith("${"):
             errors.append(f"{name}: wrong install link {link[:40]}...")
 for name in ("docs/mcp.md", "examples/mcp-configs/README.md"):
-    for url in re.findall(r"https://[^\s\"',]+/numinos-mcp\b", (ROOT / name).read_text(encoding="utf-8")):
+    for url in re.findall(r"https://[^\s\"'`,]+/(?:numinos-)?mcp(?=[\s\"'`,]|$)", (ROOT / name).read_text(encoding="utf-8")):
         if url != mcp_url:
             errors.append(f"{name}: {url} is not the server in server.json")
 

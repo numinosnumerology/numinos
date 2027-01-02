@@ -31,6 +31,17 @@ describe('NuminosClient', () => {
     expect(JSON.parse(init.body)).toEqual({ endpoint: 'life-path', birthDate: '1990-05-15' });
   });
 
+  it('calls the public address by default, and the payment address for balance', async () => {
+    const client = new NuminosClient('nag_test');
+    let fetchMock = mockFetch(200, { result: {} });
+    await client.lifePath('1990-05-15');
+    expect(fetchMock.mock.calls[0][0]).toBe('https://www.numinosnumerology.com/api/v1');
+    fetchMock = mockFetch(200, { total_calls_available: 5 });
+    await client.balance();
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      'https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/agent-pay/balance');
+  });
+
   it('adds compact:true when configured', async () => {
     const fetchMock = mockFetch(200, { result: {} });
     const client = new NuminosClient({ apiKey: 'nmk_test', baseUrl: BASE, compact: true });
