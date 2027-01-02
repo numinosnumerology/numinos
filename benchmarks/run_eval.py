@@ -38,7 +38,7 @@ HERE = Path(__file__).resolve().parent
 VECTORS_PATH = HERE / "golden-vectors.json"
 FIXTURES_PATH = HERE / "fixtures.json"
 API_URL = "https://www.numinosnumerology.com/api/v1"
-MCP_URL = API_URL.replace("numinos-api", "numinos-mcp")
+MCP_URL = "https://www.numinosnumerology.com/mcp"
 
 
 def deep_get(obj: dict, dotted: str):

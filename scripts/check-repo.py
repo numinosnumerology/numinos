@@ -92,6 +92,8 @@ if len(addresses) != 1 or len(payments) != 1:
 mcp_url = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))["remotes"][0]["url"]
 if plugin["mcpServers"]["numinos"]["url"] != mcp_url:
     errors.append("plugin.json points to another MCP server than server.json")
+if find("benchmarks/run_eval.py", r'^MCP_URL = "([^"]+)"') != mcp_url:
+    errors.append("run_eval.py tests another MCP server than server.json")
 for name in ("README.md", "docs/build-with-agents.md"):
     links = re.findall(r"\]\((https://(?:cursor\.com|vscode\.dev)/[^)]+)\)", (ROOT / name).read_text(encoding="utf-8"))
     if len(links) != 2:
