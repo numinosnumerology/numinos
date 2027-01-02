@@ -37,15 +37,37 @@ async with AsyncNuminosClient(api_key) as client:
 
 Every one of the 17 REST endpoints has a typed method: `life_path`, `destiny`, `soul_urge`, `personality`, `birthday`, `personal_year`, `karmic_debt`, `master_numbers`, `pinnacles`, `chaldean`, `gematria`, `lo_shu_grid`, `vortex`, `full_profile`, `ephemeris`, `panchanga`, `chart_d1`.
 
+Astrology methods need the birth place's time zone:
+
+```python
+chart = client.chart_d1(
+    "1990-05-15",
+    birth_time="14:30",
+    birth_latitude=40.7128,
+    birth_longitude=-74.006,
+    birth_timezone="America/New_York",
+)
+```
+
+What was tested against the live API: [verification](https://github.com/numinosnumerology/numinos/blob/main/docs/verification.md).
+
+## Typed, and the connection is reused
+
+The package ships `py.typed`: editors complete result fields, and mypy or pyright catch a wrong name. One client keeps its connections open and can be shared between threads. Close it with `with NuminosClient(key) as client:` or `client.close()` (`aclose()` for async; create one async client per event loop).
+
 ## Compact mode
 
-Cut response tokens by 40-52% when feeding results to an LLM:
+Shorter field names, for feeding results to an LLM ([how much it saves](https://github.com/numinosnumerology/numinos/blob/main/docs/compact-mode.md)). The result types then no longer apply, because `reduced` becomes `r`:
 
 ```python
 client = NuminosClient(api_key, compact=True)
 ```
 
-## Error handling
+## Bad input costs nothing
+
+Impossible dates (`1990-02-31`), wrong formats and misspelled options are refused before a call is spent, with a `NuminosValidationError` (a `ValueError`) or a `TypeError`. Names are sent exactly as you give them: the SDK never changes accents or spelling.
+
+## Errors and retries
 
 ```python
 from numinos import NuminosApiError
@@ -53,10 +75,23 @@ from numinos import NuminosApiError
 try:
     client.life_path("1990-05-15")
 except NuminosApiError as e:
-    print(e.status, e.code)                 # e.g. 401 invalid_api_key
-    if e.is_payment_required: ...           # agent key out of credits
-    if e.retry_after_seconds: ...           # HTTP 429: wait before retrying
+    print(e.status, e.code, e.request_id)  # e.g. 401 invalid_api_key
+    if e.help_url:
+        print("Fix it here:", e.help_url)  # create a key, buy a plan or add credit
 ```
+
+The client retries only what cannot have been charged: failed connections, 429 and 503, up to twice and never waiting more than 30 seconds. After a timeout, dropped connection or 500, `e.outcome_unknown` is true: the call may have been billed, so the SDK leaves the decision to you (`retry_unknown_outcome=True` turns retries on). `timeout` (30 seconds) and `max_retries` (2) are set on the client.
+
+## Agent credit
+
+With an agent key (`nag_`) you can read the balance and buy credit. The SDK never buys on its own:
+
+```python
+client.balance()["calls_remaining"]  # free
+client.recharge("small")             # charges $5 to the saved card
+```
+
+If a recharge fails with `e.outcome_unknown`, repeat it with `idempotency_key=e.idempotency_key` so you cannot pay twice. Details: [agent payments](https://github.com/numinosnumerology/numinos/blob/main/docs/agent-payments.md).
 
 ## Authentication
 

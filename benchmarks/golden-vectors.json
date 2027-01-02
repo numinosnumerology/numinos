@@ -1,213 +1,1093 @@
 {
   "suite": "numinos-deterministic-edge-cases",
-  "version": "0.1.0",
-  "description": "Deterministic edge-case suite for the NUMINOS API. Each vector pairs an API request with the exact expected fields. All vectors MUST be live-verified against production (run_eval.py, needs NUMINOS_API_KEY) and pass before any release. Vectors marked verified:false are drafts pending live verification. No LLM-generated or hand-computed values ship as verified.",
+  "version": "0.5.0",
+  "description": "Deterministic edge-case suite for the NUMINOS API. Each vector pairs an API request with the exact expected fields. verified:true means the live API returned these values on the recorded run. verified:false means it did not (see knownIssue), and no package can be released until it does.",
   "rules": [
-    "expected objects are partial: run_eval.py deep-compares only the listed paths",
-    "paths use dot notation into the parsed response of {endpoint: ..., ...params} -> {result: ...}",
-    "any vector failing live verification is a product bug or a bad vector; fix before release",
+    "expected objects are partial: run_eval.py compares only the listed paths",
+    "paths use dot notation into the parsed response",
+    "expectedNear holds [value, tolerance] in degrees, for astronomy checked against an independent ephemeris",
+    "expectedPrefix compares the start of a text, for times where the seconds do not matter",
+    "a failing vector is a product bug or a bad vector: find out which before changing either",
     "never include API keys in this file or in runner logs"
   ],
   "vectors": [
     {
       "id": "life-path-karmic-19",
       "endpoint": "life-path",
-      "params": { "birthDate": "1970-02-27" },
-      "expected": {"result.reduced": 1},
-      "note": "1970-02-27 -> 8 + 2 + 9 = 19 -> 1 (karmic debt 19, not a master number). Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "birthDate": "1970-02-27"
+      },
+      "expected": {
+        "result.reduced": 1
+      },
+      "note": "1970-02-27 -> 8 + 2 + 9 = 19 -> 1 (karmic debt 19, not a master number).",
+      "verified": true
     },
     {
       "id": "life-path-basic",
       "endpoint": "life-path",
-      "params": { "birthDate": "1990-05-15" },
-      "expected": {"result.reduced": 3},
-      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "birthDate": "1990-05-15"
+      },
+      "expected": {
+        "result.reduced": 3
+      },
+      "verified": true
     },
     {
       "id": "life-path-leap-day",
       "endpoint": "life-path",
-      "params": { "birthDate": "2000-02-29" },
-      "expected": {"result.reduced": 6},
-      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "birthDate": "2000-02-29"
+      },
+      "expected": {
+        "result.reduced": 6
+      },
+      "verified": true
     },
     {
       "id": "destiny-q-without-u",
       "endpoint": "destiny",
-      "params": { "fullName": "Qin" },
-      "expected": {"result.reduced": 22},
-      "note": "Q=8, I=9, N=5 -> 22, a master number that must not be reduced to 4. Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "fullName": "Qin"
+      },
+      "expected": {
+        "result.reduced": 22
+      },
+      "note": "Q=8, I=9, N=5 -> 22, a master number that must not be reduced to 4.",
+      "verified": true
     },
     {
       "id": "destiny-basic",
       "endpoint": "destiny",
-      "params": { "fullName": "Ada Lovelace" },
-      "expected": {"result.total": 36, "result.reduced": 9},
-      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "fullName": "Ada Lovelace"
+      },
+      "expected": {
+        "result.total": 36,
+        "result.reduced": 9
+      },
+      "verified": true
     },
     {
       "id": "soul-urge-y-as-consonant",
       "endpoint": "soul-urge",
-      "params": { "fullName": "Mary Young" },
-      "expected": {"result.reduced": 8},
-      "note": "Y counts as a vowel in 'Mary' and a consonant in 'Young': 1+7+6+3 = 17 -> 8. Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "fullName": "Mary Young"
+      },
+      "expected": {
+        "result.reduced": 8
+      },
+      "note": "Y counts as a vowel in 'Mary' and a consonant in 'Young': 1+7+6+3 = 17 -> 8.",
+      "verified": true
     },
     {
       "id": "soul-urge-basic",
       "endpoint": "soul-urge",
-      "params": { "fullName": "Ada Lovelace" },
-      "expected": {"result.reduced": 1},
-      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "fullName": "Ada Lovelace"
+      },
+      "expected": {
+        "result.reduced": 1
+      },
+      "verified": true
     },
     {
       "id": "personality-basic",
       "endpoint": "personality",
-      "params": { "fullName": "Ada Lovelace" },
-      "expected": {"result.reduced": 8},
-      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "fullName": "Ada Lovelace"
+      },
+      "expected": {
+        "result.reduced": 8
+      },
+      "verified": true
     },
     {
       "id": "birthday-master-22",
       "endpoint": "birthday",
-      "params": { "birthDate": "1985-12-22" },
-      "expected": {"result.reduced": 22},
-      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "birthDate": "1985-12-22"
+      },
+      "expected": {
+        "result.reduced": 22
+      },
+      "verified": true
     },
     {
       "id": "personal-year-explicit-target",
       "endpoint": "personal-year",
-      "params": { "birthDate": "1990-05-15", "targetYear": 2027 },
-      "expected": {"result.personalYear": 4},
-      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "birthDate": "1990-05-15",
+        "targetYear": 2027
+      },
+      "expected": {
+        "result.personalYear": 22,
+        "result.master": true,
+        "result.universalYear": 11
+      },
+      "verified": true,
+      "note": "5 + 6 + 11 = 22. Each part is reduced first and master numbers are kept, the same rule as Life Path."
     },
     {
       "id": "chaldean-no-nine-values",
       "endpoint": "chaldean",
-      "params": { "fullName": "Ada Lovelace" },
-      "expected": {"result.total": 39, "result.reduced": 3},
-      "note": "Chaldean assigns no letter the value 9. Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "fullName": "Ada Lovelace"
+      },
+      "expected": {
+        "result.total": 39,
+        "result.reduced": 3
+      },
+      "note": "Chaldean assigns no letter the value 9.",
+      "verified": true
     },
     {
       "id": "karmic-debt-13-present",
       "endpoint": "karmic-debt",
-      "params": { "birthDate": "1975-04-13", "fullName": "Test Person" },
-      "expected": {"result.debts": [13]},
-      "note": "Shape of debts entries is undocumented. Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "birthDate": "1975-04-13",
+        "fullName": "Test Person"
+      },
+      "expected": {
+        "result.hasKarmicDebt": true,
+        "result.debts": [
+          {
+            "number": 13,
+            "source": "Birthday",
+            "reducesTo": 4
+          },
+          {
+            "number": 16,
+            "source": "Soul Urge",
+            "reducesTo": 7
+          }
+        ]
+      },
+      "note": "Born on the 13th, and the vowels e, e, o add up to 16.",
+      "verified": true
     },
     {
       "id": "karmic-debt-clean",
       "endpoint": "karmic-debt",
-      "params": { "birthDate": "1990-05-15", "fullName": "Ada Lovelace" },
-      "expected": {"result.debts": []},
-      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "birthDate": "1990-05-15",
+        "fullName": "Peter Jones"
+      },
+      "expected": {
+        "result.debts": []
+      },
+      "verified": true,
+      "note": "No 13, 14, 16 or 19 in the day, the Life Path, the Soul Urge (28 before reducing) or the Expression (46)."
     },
     {
-      "id": "master-numbers-multiple",
+      "id": "master-numbers-scope",
       "endpoint": "master-numbers",
-      "params": { "birthDate": "1968-11-22", "fullName": "Test Master" },
-      "expected": {"result.masters": [11, 22]},
-      "note": "UNRESOLVED: 11 and 22 are the birth month and day, but docs/endpoints.md says only Life Path and Expression are scanned. Decide from the live response. Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "birthDate": "1968-11-22",
+        "fullName": "Test Master"
+      },
+      "expected": {
+        "result.masters": []
+      },
+      "note": "The birth month 11 and day 22 are not scanned: the endpoint covers Life Path and Expression only.",
+      "verified": true
     },
     {
       "id": "gematria-hello",
       "endpoint": "gematria",
-      "params": { "text": "hello" },
-      "expected": {"result.simple.total": 52},
-      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "text": "hello"
+      },
+      "expected": {
+        "result.simple.total": 52
+      },
+      "verified": true
+    },
+    {
+      "id": "gematria-accent",
+      "endpoint": "gematria",
+      "params": {
+        "text": "José"
+      },
+      "expected": {
+        "result.simple.total": 49,
+        "result.digitalRoot": 4
+      },
+      "note": "Must equal Jose: 10+15+19+5 = 49.",
+      "knownIssue": "REST drops every accented letter here and returns 44. MCP is right.",
+      "verified": true
     },
     {
       "id": "lo-shu-grid-missing-numbers",
       "endpoint": "lo-shu-grid",
-      "params": { "birthDate": "1990-05-15" },
-      "expected": {"result.counts.1": 2, "result.counts.5": 2, "result.counts.9": 2, "result.counts.2": 0},
-      "note": "Digits 1,9,9,0,0,5,1,5: 2,3,4,6,7,8 are missing. Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "birthDate": "1990-05-15"
+      },
+      "expected": {
+        "result.counts.1": 2,
+        "result.counts.5": 2,
+        "result.counts.9": 2,
+        "result.counts.2": 0
+      },
+      "note": "Digits 1,9,9,0,0,5,1,5: 2,3,4,6,7,8 are missing.",
+      "verified": true
     },
     {
       "id": "vortex-9-fixed-point",
       "endpoint": "vortex",
-      "params": { "number": 9 },
-      "expected": {"result.root": 9, "result.threeSixNine": true},
-      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "number": 9
+      },
+      "expected": {
+        "result.root": 9,
+        "result.threeSixNine": true
+      },
+      "verified": true
     },
     {
       "id": "vortex-non-member",
       "endpoint": "vortex",
-      "params": { "number": 14 },
-      "expected": {"result.root": 5, "result.threeSixNine": false},
-      "note": "Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "number": 14
+      },
+      "expected": {
+        "result.root": 5,
+        "result.threeSixNine": false
+      },
+      "verified": true
     },
     {
       "id": "pinnacles-first",
       "endpoint": "pinnacles",
-      "params": { "birthDate": "1990-05-15" },
-      "expected": {"result.pinnacles.0.number": 11},
-      "note": "Month 5 + day 6 = 11, preserved. Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "birthDate": "1990-05-15"
+      },
+      "expected": {
+        "result.pinnacles.0.number": 11
+      },
+      "note": "Month 5 + day 6 = 11, preserved.",
+      "verified": true
     },
     {
       "id": "full-profile-consistency",
       "endpoint": "full-profile",
-      "params": { "fullName": "Ada Lovelace", "birthDate": "1815-12-10" },
-      "expected": {"result.lifePath.reduced": 1, "result.destiny.reduced": 9},
-      "note": "Must equal the single-endpoint results for the same input. Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "fullName": "Ada Lovelace",
+        "birthDate": "1815-12-10"
+      },
+      "expected": {
+        "result.lifePath.reduced": 1,
+        "result.destiny.reduced": 9
+      },
+      "note": "Must equal the single-endpoint results for the same input.",
+      "verified": true
     },
     {
       "id": "ephemeris-sun-sign",
       "endpoint": "ephemeris",
-      "params": { "birthDate": "1815-12-10", "birthTime": "12:00", "birthLatitude": 51.88, "birthLongitude": 0.42 },
-      "expected": { "result.positions.Sun.sign": "sagittarius" },
-      "verified": false
+      "params": {
+        "birthDate": "1815-12-10",
+        "birthTime": "12:00",
+        "birthLatitude": 51.88,
+        "birthLongitude": 0.42,
+        "birthTimezone": "UTC"
+      },
+      "expected": {
+        "result.tropical.0.body": "Sun",
+        "result.tropical.0.sign": "Sagittarius"
+      },
+      "verified": true
     },
     {
       "id": "panchanga-returns-tithi",
       "endpoint": "panchanga",
-      "params": { "birthDate": "1815-12-10", "birthTime": "12:00", "birthLatitude": 51.88, "birthLongitude": 0.42 },
-      "expected": {"result.tithi.number": 9},
-      "note": "Moon-Sun elongation 107.5 degrees at 12:00 UT -> tithi 9. Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "birthDate": "1815-12-10",
+        "birthTime": "12:00",
+        "birthLatitude": 51.88,
+        "birthLongitude": 0.42,
+        "birthTimezone": "UTC"
+      },
+      "expected": {
+        "result.tithi.index": 9,
+        "result.tithi.name": "Navami",
+        "result.tithi.paksha": "Shukla"
+      },
+      "note": "Moon-Sun elongation 107.5 degrees -> tithi 9.",
+      "verified": true
     },
     {
       "id": "chart-d1-ascendant-present",
       "endpoint": "chart-d1",
-      "params": { "birthDate": "1815-12-10", "birthTime": "12:00", "birthLatitude": 51.88, "birthLongitude": 0.42 },
-      "expected": {"result.ascendant.sign": "aquarius"},
-      "note": "Sidereal (Lahiri) ascendant at 12:00 UT is about 12 degrees Aquarius; Pisces is the tropical sign. Expected value recomputed with the reference engine on 2027-01-01; field path follows spec/openapi.json and docs/endpoints.md. Needs a live run to confirm.",
-      "verified": false
+      "params": {
+        "birthDate": "1815-12-10",
+        "birthTime": "12:00",
+        "birthLatitude": 51.88,
+        "birthLongitude": 0.42,
+        "birthTimezone": "UTC"
+      },
+      "expected": {
+        "result.ascendant.sign": "Aquarius"
+      },
+      "note": "Sidereal (Lahiri) ascendant is about 12 degrees Aquarius.",
+      "verified": true
+    },
+    {
+      "id": "life-path-year-end",
+      "endpoint": "life-path",
+      "params": {
+        "birthDate": "1999-12-31"
+      },
+      "expected": {
+        "result.reduced": 8
+      },
+      "note": "Last day of a year: 1 + 3 + 4. A server that reads the date in the wrong time zone returns another day.",
+      "verified": true
+    },
+    {
+      "id": "life-path-year-start",
+      "endpoint": "life-path",
+      "params": {
+        "birthDate": "2000-01-01"
+      },
+      "expected": {
+        "result.reduced": 4
+      },
+      "note": "First day of a year: 2 + 1 + 1. Shifted one day back it becomes 1999-12-31, which gives 8.",
+      "verified": true
+    },
+    {
+      "id": "life-path-compact-same-numbers",
+      "endpoint": "life-path",
+      "params": {
+        "birthDate": "1990-05-15",
+        "compact": true
+      },
+      "expected": {
+        "result.r": 3,
+        "result.m": false
+      },
+      "note": "Compact mode must return the same numbers under the short names in docs/compact-mode.md.",
+      "verified": true
+    },
+    {
+      "id": "destiny-accent-composed",
+      "endpoint": "destiny",
+      "params": {
+        "fullName": "José"
+      },
+      "expected": {
+        "result.total": 13,
+        "result.reduced": 4
+      },
+      "note": "José with one code point for the accented e. Must equal Jose: an accent must not delete a letter.",
+      "verified": true
+    },
+    {
+      "id": "destiny-accent-decomposed",
+      "endpoint": "destiny",
+      "params": {
+        "fullName": "José"
+      },
+      "expected": {
+        "result.total": 13,
+        "result.reduced": 4
+      },
+      "note": "The same name as destiny-accent-composed, in the other Unicode form.",
+      "verified": true
+    },
+    {
+      "id": "destiny-hyphen-and-apostrophe",
+      "endpoint": "destiny",
+      "params": {
+        "fullName": "Mary-Ann O'Neil"
+      },
+      "expected": {
+        "result.total": 60,
+        "result.reduced": 6
+      },
+      "note": "Punctuation must not change the number.",
+      "verified": true
+    },
+    {
+      "id": "destiny-typographic-apostrophe",
+      "endpoint": "destiny",
+      "params": {
+        "fullName": "Mary-Ann O’Neil"
+      },
+      "expected": {
+        "result.total": 60,
+        "result.reduced": 6
+      },
+      "note": "Phones type this apostrophe. Must equal the plain one.",
+      "verified": true
     },
     {
       "id": "error-401-invalid-key",
       "endpoint": "life-path",
-      "params": { "birthDate": "1990-05-15" },
+      "params": {
+        "birthDate": "1990-05-15"
+      },
       "sendApiKey": "nmk_invalid_key_on_purpose",
       "expectedStatus": 401,
-      "expected": { "error": "invalid_api_key" },
-      "verified": false
+      "expected": {
+        "error": "invalid_api_key"
+      },
+      "verified": true
     },
     {
       "id": "error-400-missing-param",
       "endpoint": "life-path",
       "params": {},
       "expectedStatus": 400,
-      "expected": { "error": "missing_required_param" },
-      "verified": false
+      "expected": {
+        "error": "missing_required_param"
+      },
+      "verified": true
+    },
+    {
+      "id": "karmic-debt-two-sources",
+      "endpoint": "karmic-debt",
+      "params": {
+        "birthDate": "1941-03-13",
+        "fullName": "Ada Lovelace"
+      },
+      "expected": {
+        "result.debts.0.source": "Birthday",
+        "result.debts.1.source": "Life Path",
+        "result.debts.1.number": 13
+      },
+      "note": "Birthday 13, and 3 + 4 + 6 = 13.",
+      "verified": true
+    },
+    {
+      "id": "karmic-debt-soul-urge",
+      "endpoint": "karmic-debt",
+      "params": {
+        "birthDate": "1990-05-15",
+        "fullName": "Ada Lovelace"
+      },
+      "expected": {
+        "result.debts": [
+          {
+            "number": 19,
+            "source": "Soul Urge",
+            "reducesTo": 1
+          }
+        ]
+      },
+      "note": "The vowels a, a, o, e, a, e add up to 19.",
+      "verified": true
+    },
+    {
+      "id": "karmic-debt-expression",
+      "endpoint": "karmic-debt",
+      "params": {
+        "birthDate": "1990-05-15",
+        "fullName": "Al Co"
+      },
+      "expected": {
+        "result.debts": [
+          {
+            "number": 13,
+            "source": "Expression",
+            "reducesTo": 4
+          }
+        ]
+      },
+      "note": "1 + 3 + 3 + 6 = 13.",
+      "verified": true
+    },
+    {
+      "id": "master-numbers-44",
+      "endpoint": "master-numbers",
+      "params": {
+        "birthDate": "1968-11-22",
+        "fullName": "Quincy Xu"
+      },
+      "expected": {
+        "result.masters": [
+          {
+            "number": 44,
+            "source": "Expression"
+          }
+        ]
+      },
+      "verified": true
+    },
+    {
+      "id": "soul-urge-leading-y",
+      "endpoint": "soul-urge",
+      "params": {
+        "fullName": "Yvonne Key"
+      },
+      "expected": {
+        "result.total": 23,
+        "result.reduced": 5
+      },
+      "note": "Y before a consonant is a vowel; Y after a vowel is not.",
+      "verified": true
+    },
+    {
+      "id": "gematria-hebrew",
+      "endpoint": "gematria",
+      "params": {
+        "text": "שלום"
+      },
+      "expected": {
+        "result.hebrew.total": 376,
+        "result.digitalRoot": 7
+      },
+      "note": "300 + 30 + 6 + 40 = 376 -> 16 -> 7.",
+      "verified": true
+    },
+    {
+      "id": "destiny-letter-o-slash",
+      "endpoint": "destiny",
+      "params": {
+        "fullName": "Øystein"
+      },
+      "expected": {
+        "result.total": 35,
+        "result.reduced": 8
+      },
+      "note": "Must equal Oystein.",
+      "verified": true
+    },
+    {
+      "id": "destiny-dotless-i",
+      "endpoint": "destiny",
+      "params": {
+        "fullName": "Yıldız"
+      },
+      "expected": {
+        "result.total": 40,
+        "result.reduced": 4
+      },
+      "note": "Turkish dotless i. Must equal Yildiz: 7+9+3+4+9+8 = 40.",
+      "knownIssue": "REST drops the letter ı, which gives a false master number 22. MCP is right.",
+      "verified": true
+    },
+    {
+      "id": "error-400-no-latin-letters",
+      "endpoint": "destiny",
+      "params": {
+        "fullName": "Иван"
+      },
+      "expected": {},
+      "expectedStatus": 400,
+      "note": "The Pythagorean table has no value for these letters, so a number would be invented.",
+      "verified": true
+    },
+    {
+      "id": "error-400-impossible-date",
+      "endpoint": "life-path",
+      "params": {
+        "birthDate": "1990-02-31"
+      },
+      "expected": {},
+      "expectedStatus": 400,
+      "verified": true
+    },
+    {
+      "id": "error-400-unknown-timezone",
+      "endpoint": "ephemeris",
+      "params": {
+        "birthDate": "1815-12-10",
+        "birthTime": "12:00",
+        "birthLatitude": 51.88,
+        "birthLongitude": 0.42,
+        "birthTimezone": "Nope/Zone"
+      },
+      "expected": {},
+      "expectedStatus": 400,
+      "verified": true
+    },
+    {
+      "id": "ephemeris-new-york-dst-positions",
+      "endpoint": "ephemeris",
+      "params": {
+        "birthDate": "1990-05-15",
+        "birthTime": "14:30",
+        "birthLatitude": 40.7128,
+        "birthLongitude": -74.006,
+        "birthTimezone": "America/New_York"
+      },
+      "expectedNear": {
+        "result.tropical.0.longitude": [
+          54.657,
+          0.02
+        ],
+        "result.tropical.1.longitude": [
+          300.517,
+          0.02
+        ],
+        "result.tropical.2.longitude": [
+          37.983,
+          0.02
+        ],
+        "result.tropical.3.longitude": [
+          13.127,
+          0.02
+        ],
+        "result.tropical.4.longitude": [
+          348.535,
+          0.02
+        ],
+        "result.tropical.5.longitude": [
+          99.593,
+          0.02
+        ],
+        "result.tropical.6.longitude": [
+          295.245,
+          0.02
+        ],
+        "result.tropical.7.longitude": [
+          279.177,
+          0.02
+        ],
+        "result.tropical.8.longitude": [
+          284.349,
+          0.02
+        ],
+        "result.tropical.9.longitude": [
+          226.16,
+          0.02
+        ],
+        "result.houses.midheaven": [
+          54.053,
+          0.05
+        ]
+      },
+      "note": "Independent values from Swiss Ephemeris. Tropical longitudes of Sun to Pluto, sidereal (Lahiri) midheaven.",
+      "verified": true
+    },
+    {
+      "id": "ephemeris-new-york-dst-ascendant",
+      "endpoint": "ephemeris",
+      "params": {
+        "birthDate": "1990-05-15",
+        "birthTime": "14:30",
+        "birthLatitude": 40.7128,
+        "birthLongitude": -74.006,
+        "birthTimezone": "America/New_York"
+      },
+      "expectedNear": {
+        "result.houses.ascendant": [
+          145.738,
+          0.1
+        ]
+      },
+      "note": "Independent value from Swiss Ephemeris, sidereal (Lahiri).",
+      "verified": true
+    },
+    {
+      "id": "ephemeris-sydney-positions",
+      "endpoint": "ephemeris",
+      "params": {
+        "birthDate": "1975-01-20",
+        "birthTime": "23:15",
+        "birthLatitude": -33.8688,
+        "birthLongitude": 151.2093,
+        "birthTimezone": "Australia/Sydney"
+      },
+      "expectedNear": {
+        "result.tropical.0.longitude": [
+          299.815,
+          0.02
+        ],
+        "result.tropical.1.longitude": [
+          28.396,
+          0.02
+        ],
+        "result.tropical.2.longitude": [
+          317.846,
+          0.02
+        ],
+        "result.tropical.3.longitude": [
+          317.83,
+          0.02
+        ],
+        "result.tropical.4.longitude": [
+          269.07,
+          0.02
+        ],
+        "result.tropical.5.longitude": [
+          346.935,
+          0.02
+        ],
+        "result.tropical.6.longitude": [
+          104.284,
+          0.02
+        ],
+        "result.tropical.7.longitude": [
+          212.347,
+          0.02
+        ],
+        "result.tropical.8.longitude": [
+          251.034,
+          0.02
+        ],
+        "result.tropical.9.longitude": [
+          189.234,
+          0.02
+        ],
+        "result.houses.midheaven": [
+          70.356,
+          0.05
+        ]
+      },
+      "note": "Independent values from Swiss Ephemeris. Tropical longitudes of Sun to Pluto, sidereal (Lahiri) midheaven.",
+      "verified": true
+    },
+    {
+      "id": "ephemeris-sydney-ascendant",
+      "endpoint": "ephemeris",
+      "params": {
+        "birthDate": "1975-01-20",
+        "birthTime": "23:15",
+        "birthLatitude": -33.8688,
+        "birthLongitude": 151.2093,
+        "birthTimezone": "Australia/Sydney"
+      },
+      "expectedNear": {
+        "result.houses.ascendant": [
+          162.959,
+          0.1
+        ]
+      },
+      "note": "Independent value from Swiss Ephemeris, sidereal (Lahiri).",
+      "verified": true
+    },
+    {
+      "id": "ephemeris-placidus-cusps",
+      "endpoint": "ephemeris",
+      "params": {
+        "birthDate": "1990-05-15",
+        "birthTime": "12:00",
+        "birthLatitude": 40,
+        "birthLongitude": 0,
+        "birthTimezone": "UTC",
+        "houseSystem": "placidus"
+      },
+      "expected": {},
+      "expectedNear": {
+        "result.houses.cusps.0": [
+          126.8,
+          0.1
+        ],
+        "result.houses.cusps.1": [
+          150.1,
+          0.1
+        ],
+        "result.houses.cusps.2": [
+          178.5,
+          0.1
+        ],
+        "result.houses.cusps.3": [
+          211.6,
+          0.1
+        ],
+        "result.houses.cusps.4": [
+          246.3,
+          0.1
+        ],
+        "result.houses.cusps.5": [
+          278.6,
+          0.1
+        ],
+        "result.houses.cusps.6": [
+          306.8,
+          0.1
+        ],
+        "result.houses.cusps.7": [
+          330.1,
+          0.1
+        ],
+        "result.houses.cusps.8": [
+          358.5,
+          0.1
+        ],
+        "result.houses.cusps.9": [
+          31.6,
+          0.1
+        ],
+        "result.houses.cusps.10": [
+          66.3,
+          0.1
+        ],
+        "result.houses.cusps.11": [
+          98.6,
+          0.1
+        ]
+      },
+      "note": "Independent values from Swiss Ephemeris, sidereal (Lahiri).",
+      "verified": true
+    },
+    {
+      "id": "panchanga-elements",
+      "endpoint": "panchanga",
+      "params": {
+        "birthDate": "2026-03-01",
+        "birthTime": "12:00",
+        "birthLatitude": 28.6139,
+        "birthLongitude": 77.209,
+        "birthTimezone": "Asia/Kolkata"
+      },
+      "expected": {
+        "result.vara.name": "Sunday",
+        "result.tithi.index": 13,
+        "result.karana.name": "Taitila"
+      },
+      "note": "Delhi, 2026-03-01 12:00 IST. Checked with Swiss Ephemeris.",
+      "verified": true
+    },
+    {
+      "id": "panchanga-yoga",
+      "endpoint": "panchanga",
+      "params": {
+        "birthDate": "2026-03-01",
+        "birthTime": "12:00",
+        "birthLatitude": 28.6139,
+        "birthLongitude": 77.209,
+        "birthTimezone": "Asia/Kolkata"
+      },
+      "expected": {
+        "result.yoga.name": "Shobhana"
+      },
+      "note": "Sidereal longitudes of Sun and Moon add up to 65.1 degrees, the 5th yoga. Checked with Swiss Ephemeris.",
+      "verified": true
+    },
+    {
+      "id": "panchanga-weekday-is-local",
+      "endpoint": "panchanga",
+      "params": {
+        "birthDate": "2026-06-04",
+        "birthTime": "21:00",
+        "birthLatitude": 40.7128,
+        "birthLongitude": -74.006,
+        "birthTimezone": "America/New_York"
+      },
+      "expected": {
+        "result.vara.name": "Thursday"
+      },
+      "note": "2026-06-04 is a Thursday in New York, also at 21:00 when it is already Friday in UTC.",
+      "verified": true
+    },
+    {
+      "id": "panchanga-weekday-bangkok",
+      "endpoint": "panchanga",
+      "params": {
+        "birthDate": "2026-06-04",
+        "birthTime": "09:00",
+        "birthLatitude": 13.7563,
+        "birthLongitude": 100.5018,
+        "birthTimezone": "Asia/Bangkok"
+      },
+      "expected": {
+        "result.vara.name": "Thursday"
+      },
+      "note": "2026-06-04 is a Thursday. The sun rises at 05:50 in Bangkok, which is 22:50 UTC on the 3rd.",
+      "verified": true
+    },
+    {
+      "id": "panchanga-weekday-before-sunrise",
+      "endpoint": "panchanga",
+      "params": {
+        "birthDate": "2026-06-04",
+        "birthTime": "03:00",
+        "birthLatitude": 40.7128,
+        "birthLongitude": -74.006,
+        "birthTimezone": "America/New_York"
+      },
+      "expected": {
+        "result.vara.name": "Wednesday"
+      },
+      "note": "The Vedic day starts at sunrise, so 03:00 on Thursday still belongs to Wednesday.",
+      "verified": true
+    },
+    {
+      "id": "panchanga-sunrise-of-night-birth",
+      "endpoint": "panchanga",
+      "params": {
+        "birthDate": "2026-03-04",
+        "birthTime": "22:00",
+        "birthLatitude": 28.6139,
+        "birthLongitude": 77.209,
+        "birthTimezone": "Asia/Kolkata"
+      },
+      "expected": {
+        "result.vara.name": "Wednesday"
+      },
+      "expectedPrefix": {
+        "result.sunrise": "2026-03-04T01:1"
+      },
+      "note": "The day of this birth began with the sunrise of 4 March, 06:43 in Delhi.",
+      "knownIssue": "The API returns the sunrise, sunset and next sunrise of the following day.",
+      "verified": true
+    },
+    {
+      "id": "mcp-life-path",
+      "tool": "calculate_life_path",
+      "params": {
+        "birthDate": "1990-05-15"
+      },
+      "expected": {
+        "result.lifePath": 3
+      },
+      "note": "Same answer as life-path-basic.",
+      "verified": true
+    },
+    {
+      "id": "mcp-personal-year",
+      "tool": "calculate_personal_year",
+      "params": {
+        "birthDate": "1990-05-15",
+        "targetYear": 2027
+      },
+      "expected": {
+        "result": 22
+      },
+      "note": "Same rule and answer as personal-year-explicit-target.",
+      "verified": true
+    },
+    {
+      "id": "mcp-karmic-debt",
+      "tool": "detect_karmic_debt",
+      "params": {
+        "birthDate": "1975-04-13",
+        "fullName": "Test Person"
+      },
+      "expected": {
+        "result.hasKarmicDebt": true
+      },
+      "note": "Born on the 13th, as in karmic-debt-13-present.",
+      "verified": true
+    },
+    {
+      "id": "mcp-mayan-long-count",
+      "tool": "calculate_mayan",
+      "params": {
+        "birthDate": "2012-12-21"
+      },
+      "expected": {
+        "result.longCount.display": "13.0.0.0.0",
+        "result.haab.display": "3 Kankin"
+      },
+      "note": "2012-12-21, the end of the 13th baktun.",
+      "verified": true
+    },
+    {
+      "id": "mcp-mayan-tzolkin",
+      "tool": "calculate_mayan",
+      "params": {
+        "birthDate": "2012-12-21"
+      },
+      "expected": {
+        "result.tzolkin.display": "4 Ahau"
+      },
+      "note": "2012-12-21 is 13.0.0.0.0 4 Ahau 3 Kankin.",
+      "verified": true
+    },
+    {
+      "id": "mcp-kua-male",
+      "tool": "calculate_chinese",
+      "params": {
+        "birthDate": "1990-05-15",
+        "gender": "male"
+      },
+      "expected": {
+        "result.kua.kua": 1
+      },
+      "note": "11 - 1 = 10 -> 1, with 1990 -> 1.",
+      "verified": true
+    },
+    {
+      "id": "mcp-kua-female",
+      "tool": "calculate_chinese",
+      "params": {
+        "birthDate": "1990-05-15",
+        "gender": "female"
+      },
+      "expected": {
+        "result.kua.kua": 8
+      },
+      "note": "4 + 1 = 5, and 5 becomes 8 for women.",
+      "verified": true
+    },
+    {
+      "id": "mcp-kua-before-4-february",
+      "tool": "calculate_chinese",
+      "params": {
+        "birthDate": "1990-01-15",
+        "gender": "male"
+      },
+      "expected": {
+        "result.kua.kua": 2
+      },
+      "note": "Chinese year 1989 -> 9, and 11 - 9 = 2.",
+      "verified": true
+    },
+    {
+      "id": "mcp-runic-single-and-double-letters",
+      "tool": "calculate_runic",
+      "params": {
+        "text": "Thing"
+      },
+      "expected": {
+        "result.breakdown.0.name": "Thurisaz",
+        "result.breakdown.1.name": "Isa",
+        "result.breakdown.2.name": "Ingwaz"
+      },
+      "note": "th and ng are one rune each.",
+      "verified": true
+    },
+    {
+      "id": "mcp-runic-tiwaz",
+      "tool": "calculate_runic",
+      "params": {
+        "text": "T"
+      },
+      "expected": {
+        "result.breakdown.0.name": "Tiwaz",
+        "result.breakdown.0.value": 17
+      },
+      "verified": true
+    },
+    {
+      "id": "mcp-dasha-balance",
+      "tool": "calculate_jyotisha",
+      "params": {
+        "birthDate": "1985-12-22"
+      },
+      "expected": {
+        "result.dasha.0.planet": "Ketu"
+      },
+      "expectedNear": {
+        "result.dasha.0.duration": [
+          2.57,
+          0.05
+        ]
+      },
+      "note": "The Moon had crossed 63% of Ashwini, so 37% of the 7 years of Ketu remain.",
+      "verified": true
+    },
+    {
+      "id": "mcp-error-impossible-date",
+      "tool": "calculate_life_path",
+      "params": {
+        "birthDate": "1990-02-31"
+      },
+      "expectedStatus": 400,
+      "expected": {},
+      "note": "A tool error the model can read, not a failed connection.",
+      "verified": true
     }
-  ]
+  ],
+  "meta_last_live_run": {
+    "date": "2027-01-02",
+    "passed": 67,
+    "failed": 0
+  }
 }

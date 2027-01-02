@@ -25,12 +25,12 @@ Reading rule (and the tradition's signature quirk): digits are read in **reverse
 - **Conjunct consonants** (samyoga): each component letter maps separately.
 - **Cross-tradition anchor**: the resulting number is checked against the 72-raga cycle (modulo 72) and cross-referenced with the Jyotisha Nakshatra position — the two systems share South Indian astronomical roots.
 
-## API endpoint
+## API
+
+MCP tool `calculate_katapayadi`:
 
 ```json
-{"endpoint": "full-profile", "fullName": "Kalyani", "birthDate": "1990-05-15"}
+{"name": "calculate_katapayadi", "arguments": {"text": "Kalyani"}}
 ```
 
-Katapayadi results appear in the `traditions.katapayadi` block with the reverse-order digits, total, and raga-cycle position.
-
-MCP tools: `calculate_katapayadi`.
+Returns the value of each consonant and the combined number. REST has no endpoint for this tradition.

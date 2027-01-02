@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 ORDER = [
     "README.md",
+    "docs/build-with-agents.md",
     "docs/get-a-key.md",
     "docs/quickstart.md",
     "docs/authentication.md",
@@ -19,7 +20,11 @@ ORDER = [
     "docs/agent-payments.md",
     "docs/mcp.md",
     "docs/compact-mode.md",
+    "docs/data-handling.md",
     "docs/citing-numinos.md",
+    "docs/verification.md",
+    "examples/mock-server/README.md",
+    "examples/recipes/README.md",
 ]
 
 TRADITIONS = sorted((ROOT / "docs" / "traditions").glob("*.md"))

@@ -14,12 +14,12 @@ Jain tradition reads numbers through the cosmology of time cycles: the Kalachakr
 - Correspondence to the cosmic cycle phase and Tirthankara numbering.
 - Interplay with the Timing tradition's dasha-like periods.
 
-## API endpoint
+## API
+
+MCP tool `calculate_jain`:
 
 ```json
-{"endpoint": "full-profile", "fullName": "Mahavir", "birthDate": "1990-05-15"}
+{"name": "calculate_jain", "arguments": {"birthDate": "1990-05-15"}}
 ```
 
-Jain values appear inside the `traditions.jain` block of a full profile, alongside every other tradition, with the same `{total, reduced, ...}` shape.
-
-MCP tools: `calculate_jain`.
+Returns the Jain values for the birth date. REST has no endpoint for this tradition.

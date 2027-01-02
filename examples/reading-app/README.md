@@ -1,6 +1,6 @@
 # Reading App Example
 
-A minimal personal-readings backend in TypeScript: one POST to `full-profile` returns structured results from all 16 traditions (200+ deterministic values — JSON, not generated text).
+A minimal personal-readings backend in TypeScript: one POST to `full-profile` returns eleven calculations as structured JSON.
 
 ## Run it
 

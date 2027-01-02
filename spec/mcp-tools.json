@@ -2,7 +2,7 @@
   "server": "numinos",
   "serverVersion": "2.0.0",
   "protocolVersion": "2025-03-26",
-  "exportedAt": "2027-01-01",
+  "exportedAt": "2027-01-02",
   "toolCount": 46,
   "tools": [
     {
@@ -18,7 +18,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -38,7 +38,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -58,7 +58,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -78,7 +78,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -99,7 +99,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -124,7 +124,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -149,7 +149,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -171,7 +171,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -196,7 +196,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -217,7 +217,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -242,7 +242,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -268,7 +268,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -289,7 +289,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -318,7 +318,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -344,7 +344,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -365,7 +365,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -385,7 +385,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -395,7 +395,7 @@
     },
     {
       "name": "calculate_chinese",
-      "description": "Calculate Chinese numerology: animal sign, element, yin/yang, Kua number, Lo Shu grid, and element relations.",
+      "description": "Calculate Chinese numerology: animal sign, element, yin/yang, Kua number (requires gender; omitted when gender not provided), Lo Shu grid, and element relations.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -404,9 +404,17 @@
             "description": "Birth date in YYYY-MM-DD format",
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
           },
+          "gender": {
+            "type": "string",
+            "enum": [
+              "male",
+              "female"
+            ],
+            "description": "Biological gender at birth — required for a correct Kua number"
+          },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -427,7 +435,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -448,7 +456,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -469,7 +477,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -489,7 +497,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -509,7 +517,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -529,7 +537,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -549,7 +557,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -574,7 +582,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -595,7 +603,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -616,7 +624,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -636,7 +644,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -726,7 +734,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -798,7 +806,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns a response with shorter field names, same numbers"
           }
         },
         "required": [
@@ -836,7 +844,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns a response with shorter field names, same numbers"
           }
         },
         "required": [
@@ -896,7 +904,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns a response with shorter field names, same numbers"
           }
         },
         "required": [
@@ -931,7 +939,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         }
       }
@@ -953,7 +961,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
           }
         },
         "required": [
@@ -1005,7 +1013,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns a response with shorter field names, same numbers"
           }
         },
         "required": [
@@ -1165,7 +1173,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (40-52% token reduction)"
+            "description": "If true, returns a response with shorter field names, same numbers"
           }
         },
         "required": [

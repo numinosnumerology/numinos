@@ -33,13 +33,20 @@
   ],
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
-  "types": "./dist/esm/index.d.ts",
+  "types": "./dist/cjs/index.d.ts",
+  "sideEffects": false,
   "exports": {
     ".": {
-      "types": "./dist/esm/index.d.ts",
-      "import": "./dist/esm/index.js",
-      "require": "./dist/cjs/index.js"
-    }
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
@@ -51,7 +58,8 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node ./scripts/add-cjs-package-type.cjs",
-    "test": "vitest run"
+    "test": "tsc -p tests/types && vitest run",
+    "prepublishOnly": "npm run build && npm test && python3 ../../scripts/check-repo.py --release"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

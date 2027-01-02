@@ -18,8 +18,12 @@ Tzolkin + Haab re-synchronize every 18,980 days (52 years) — the Mesoamerican 
 
 The linear day count from the creation date (August 11, 3114 BCE in the GMT correlation): baktun (144,000 days), katun (7,200), tun (360), uinal (20), kin (1). A date like 13.0.12.9.14 unambiguously locates any day in deep time.
 
-## API endpoint
+## API
 
-The `full-profile` endpoint includes the complete Mayan block (Tzolkin display + meaning, Haab display, Long Count display) for the birth date. The calendar page computes it for every day of the month.
+MCP tool `calculate_mayan`:
 
-MCP tools: `calculate_mayan`.
+```json
+{"name": "calculate_mayan", "arguments": {"birthDate": "1990-05-15"}}
+```
+
+Returns the Tzolkin, Haab and Long Count. REST has no endpoint for this tradition.

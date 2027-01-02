@@ -1,6 +1,6 @@
-# Compact Mode — 40-52% Token Reduction
+# Compact mode
 
-Compact mode is NUMINOS's token-optimization for LLM workloads. It shortens field names and strips redundant data, cutting the token cost of any response by 40–52% without losing information density.
+Compact mode shortens the field names in a response, for feeding results to an LLM. The numbers are the same.
 
 ## Usage
 
@@ -37,8 +37,7 @@ Nested objects are mapped recursively; unknown keys pass through unchanged, so n
 
 ## When to use it
 
-- **AI agent pipelines** — every response feeds back into an LLM context window; halving tokens doubles effective context.
-- **High-volume batch jobs** — bandwidth and parsing overhead both shrink.
+- **MCP tool calls** — results go straight into a model's context, and compact answers are 29–50% smaller.
 - **Not for humans** — dashboards and debuggers should use full mode for readability.
 
 ## Example
@@ -55,4 +54,29 @@ Compact mode:
 {"endpoint": "life-path", "input": {"birthDate": "1990-05-15"}, "result": {"r": 3, "m": false, "bk": {"year": 1, "month": 5, "day": 6}}}
 ```
 
-Same data, fewer tokens. The full key map is implemented identically in the API and documented in the OpenAPI spec at https://www.numinosnumerology.com/.well-known/openapi.json.
+## How much it saves
+
+Over REST, little. Measured live on 2027-01-01 (minified JSON, `o200k_base` tokenizer):
+
+| REST endpoint | Full | Compact | Saved |
+|---|---:|---:|---:|
+| `full-profile` | 791 | 752 | 5% |
+| `life-path` | 46 | 44 | 4% |
+| All others | — | — | 0–8% |
+
+Common words such as `reduced` are already one token, so a shorter name rarely helps.
+
+Over MCP, more, but for another reason. Full MCP answers are indented for reading and compact ones are not, so nearly all of the saving is white space (measured on 2027-01-02):
+
+| MCP tool | Full | Compact | Saved |
+|---|---:|---:|---:|
+| `calculate_full_profile` | 13,716 | 7,815 | 43% |
+| `calculate_ephemeris` | 2,309 | 1,631 | 29% |
+| `calculate_western` | 723 | 360 | 50% |
+| `calculate_life_path` | 73 | 44 | 40% |
+
+Use compact mode for MCP calls. For REST, parse the answer and keep only the fields you need: that saves more.
+
+To repeat the REST measurement with your own key, run `python3 benchmarks/measure_compact.py`.
+
+The full key map is implemented identically in the API and documented in the OpenAPI spec at https://www.numinosnumerology.com/.well-known/openapi.json.

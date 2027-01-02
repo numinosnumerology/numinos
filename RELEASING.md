@@ -16,9 +16,27 @@ Pushing a `vX.Y.Z` tag runs all checks, publishes both SDKs and creates the GitH
    Then open the package settings on npmjs.com and add a trusted publisher: GitHub Actions, owner `numinosnumerology`, repository `numinos`, workflow `release.yml`, environment `npm`.
 3. **PyPI**: under Your account → Publishing add a *pending* publisher: project `numinos`, owner `numinosnumerology`, repository `numinos`, workflow `release.yml`, environment `pypi`. The first tag creates the project.
 
+4. **DOI** (optional): sign in to [Zenodo](https://zenodo.org) with GitHub and switch on `numinosnumerology/numinos` *before* the first tag. Zenodo then archives each GitHub release and gives it a DOI. Check the licence on the Zenodo record: it must not say the whole repository is open source, because only `packages/` and `examples/` are. Then add the DOI to `CITATION.cff` and [docs/citing-numinos.md](docs/citing-numinos.md).
+
+## The release gate
+
+No version can be published until every benchmark has passed against the live API. The release workflow and `npm publish` both run `scripts/check-repo.py --release`, which refuses while any vector in `benchmarks/golden-vectors.json` is unverified or has no recorded answer. To pass it, with a key in `NUMINOS_API_KEY`:
+
+```bash
+python3 benchmarks/run_eval.py --record --update-verified
+```
+
+The command marks each vector as verified or not, in both directions. If a benchmark fails, find out which side is wrong before changing the expected value. Update [docs/verification.md](docs/verification.md) after each live run.
+
+Then check that REST and MCP agree:
+
+```bash
+python3 benchmarks/check_parity.py
+```
+
 ## Each release
 
-1. Set the same version in `packages/typescript/package.json`, `packages/python/pyproject.toml` and `packages/python/src/numinos/__init__.py`. Run `npm install` in `packages/typescript` to update its lockfile.
+1. Set the same version in `packages/typescript/package.json`, `VERSION` in `packages/typescript/src/index.ts`, `packages/python/pyproject.toml` and `__version__` in `packages/python/src/numinos/_core.py`. Run `npm install` in `packages/typescript` to update its lockfile.
 2. Move the "Unreleased" notes in `CHANGELOG.md` under the new version.
 3. Run `bash scripts/validate.sh`, then merge to `main` with CI green.
 4. Tag it:

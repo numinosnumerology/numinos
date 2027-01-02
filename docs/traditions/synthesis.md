@@ -4,7 +4,7 @@ What distinguishes NUMINOS from single-system calculators is the synthesis layer
 
 ## Numinos Imprint
 
-The Imprint is the cross-tradition signature computed from the full profile: where traditions agree (coherence), where they tension (dynamic), and the dominant archetype that emerges from the aggregate. Returned by the `full-profile` endpoint and the MCP tools `get_imprint` and `cross_check_traditions`.
+The Imprint is the cross-tradition signature computed from the full profile: where traditions agree (coherence), where they tension (dynamic), and the dominant archetype that emerges from the aggregate. Returned by the MCP tool `get_imprint`. REST does not return it.
 
 ## Coherence Score
 

@@ -12,6 +12,6 @@ Fravardin, Ardibehesht, Khordad, Tir, Amardad, Shahrevar, Meher, Avan, Adar, Dae
 
 ## What NUMINOS computes
 
-For any Gregorian date: the Roj, the Mah, the patron spirit, and the festival flag — contributing to daily resonance scores in the calendar and full-profile results.
+For any Gregorian date: the Roj, the Mah, the patron spirit, and the festival flag — contributing to daily resonance scores in the calendar and in the MCP tool `calculate_full_profile`.
 
 MCP tools: `calculate_zoroastrian`.

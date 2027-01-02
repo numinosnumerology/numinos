@@ -1,6 +1,6 @@
 # NUMINOS — Numerology & Astrology API for humans and agents
 
-Deterministic, structured numerology and astrology calculations. 17 REST endpoints, 46 MCP tools, 16 traditions (200+ values per full profile). JSON in, JSON out — never generated text. Compact mode cuts LLM tokens 40–52%. HTTP 402 agent-pay protocol lets autonomous agents self-recharge.
+Deterministic, structured numerology and astrology calculations. 17 REST endpoints, 46 MCP tools, 16 traditions. JSON in, JSON out, never generated text. Compact mode shortens field names for LLMs. HTTP 402 agent-pay protocol lets autonomous agents self-recharge.
 
 - REST: POST https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api with {"endpoint": ...} + X-API-Key header
 - MCP: https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp (JSON-RPC 2.0, protocol 2025-03-26)
@@ -10,6 +10,7 @@ Deterministic, structured numerology and astrology calculations. 17 REST endpoin
 
 ## Docs
 
+- [Build with a coding agent](docs/build-with-agents.md): start here to build an app; mock server, recipes, rules
 - [Get an API key](docs/get-a-key.md): key types, prices, where to buy
 - [Quickstart](docs/quickstart.md): first call in under a minute
 - [Endpoints](docs/endpoints.md): all 17 endpoints with params
@@ -17,8 +18,10 @@ Deterministic, structured numerology and astrology calculations. 17 REST endpoin
 - [Errors and limits](docs/errors-and-limits.md): error shapes, retry semantics, rate limits
 - [Agent payments](docs/agent-payments.md): the HTTP 402 self-recharge protocol
 - [MCP server](docs/mcp.md): 46 tools, 38 resources, 5 prompts, client configs
-- [Compact mode](docs/compact-mode.md): 40–52% token reduction for LLM pipelines
+- [Data handling](docs/data-handling.md): what is sent, what is kept, and how to send less
+- [Compact mode](docs/compact-mode.md): shorter field names for LLM pipelines, and how to measure the saving
 - [Citing NUMINOS](docs/citing-numinos.md): citation formats
+- [Verification](docs/verification.md): what was checked against the live API, and how to repeat it
 - [Traditions](docs/traditions/): engineering reference for all 16 traditions
 - [llms-full.txt](llms-full.txt): everything above in one file
 
@@ -26,6 +29,8 @@ Deterministic, structured numerology and astrology calculations. 17 REST endpoin
 
 - [packages/typescript](packages/typescript/): npm `numinos`, zero dependencies
 - [packages/python](packages/python/): PyPI `numinos`, 1 dependency (httpx), sync + async
+- [examples/recipes](examples/recipes/): complete files for TypeScript, Next.js, Vercel AI SDK, FastAPI, OpenAI Agents SDK, LangChain
+- [examples/mock-server](examples/mock-server/): local API and MCP server that replays recorded answers, no key
 - [examples](examples/): runnable reading app, 402 autonomous agent (dry-run mode), compatibility, MCP configs
 - [spec](spec/): openapi.json + mcp-tools.json (authoritative, exported from the live server)
 - [benchmarks](benchmarks/): deterministic edge-case suite, live or mocked

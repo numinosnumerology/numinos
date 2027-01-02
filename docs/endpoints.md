@@ -8,9 +8,9 @@ X-API-Key: nmk_your_key_here
 Content-Type: application/json
 ```
 
-Select the calculation with the `endpoint` field in the JSON body. Results are deterministic: the same input always produces the same output. Add `"compact": true` to any request for 40–52% fewer tokens.
+Select the calculation with the `endpoint` field in the JSON body. Results are deterministic: the same input always produces the same output. Add `"compact": true` to any request for [shorter field names](compact-mode.md).
 
-> The numbers in these examples were recalculated on 2027-01-01 from the published letter tables and the NUMINOS reference engine. They have not yet been replayed against the live API with a key; `benchmarks/run_eval.py` does that.
+> Checked against the live API on 2027-01-02. All 17 endpoints answer with the shapes shown here, which are also in the [OpenAPI file](../spec/openapi.json). See [verification](verification.md) for what was tested.
 
 ---
 
@@ -94,13 +94,15 @@ Personal Year cycle for any target year (defaults to the current year).
   "endpoint": "personal-year",
   "input": {"birthDate": "1990-05-15", "targetYear": 2027},
   "result": {
-    "personalYear": 4,
-    "master": false,
-    "universalYear": 2,
-    "breakdown": {"birthMonth": 5, "birthDay": 6, "currentYear": 2}
+    "personalYear": 22,
+    "master": true,
+    "universalYear": 11,
+    "breakdown": {"birthMonth": 5, "birthDay": 6, "currentYear": 11}
   }
 }
 ```
+
+Month, day and year are reduced separately and master numbers are kept: 5 + 6 + 11 = 22.
 
 ## chaldean
 
@@ -114,7 +116,7 @@ Response shape: same `{total, reduced, master, breakdown}` structure as `destiny
 
 ## karmic-debt
 
-Detects karmic debt numbers (13, 14, 16, 19) in the Life Path and Birthday positions.
+Detects karmic debt numbers (13, 14, 16, 19) in the Life Path, Birthday, Soul Urge and Expression (Destiny).
 
 ```json
 {"endpoint": "karmic-debt", "birthDate": "1990-05-15", "fullName": "Ada Lovelace"}
@@ -125,12 +127,14 @@ Detects karmic debt numbers (13, 14, 16, 19) in the Life Path and Birthday posit
   "endpoint": "karmic-debt",
   "input": {"birthDate": "1990-05-15", "fullName": "Ada Lovelace"},
   "result": {
-    "hasKarmicDebt": false,
-    "debts": [],
+    "hasKarmicDebt": true,
+    "debts": [{"number": 19, "source": "Soul Urge", "reducesTo": 1}],
     "lifePath": 3
   }
 }
 ```
+
+`source` is `Life Path`, `Birthday`, `Soul Urge` or `Expression`. The Personality number is not checked. Here the vowels a, a, o, e, a, e add up to 19.
 
 ## master-numbers
 
@@ -152,9 +156,11 @@ Scans Life Path and Expression positions for master numbers (11, 22, 33, 44).
 }
 ```
 
+Each master number has the form `{"number": 11, "source": "..."}`, where `source` names the Life Path or the Expression.
+
 ## gematria
 
-Hebrew, English, and Simple cipher values for any text.
+Values for Latin text (A=1 to Z=26) and for Hebrew text.
 
 ```json
 {"endpoint": "gematria", "text": "Hello World"}
@@ -172,7 +178,9 @@ Hebrew, English, and Simple cipher values for any text.
 }
 ```
 
-Hebrew characters in the input produce a populated `hebrew` object with a per-character breakdown.
+Hebrew letters fill the `hebrew` object: `{"total": 376, "breakdown": [{"char": "ש", "value": 300}, ...]}` for שלום. For Hebrew text use `hebrew.total`; `digitalRoot` covers only the Latin letters.
+
+Arabic and Greek text is refused with a 400. Use the MCP tools `calculate_abjad` and `calculate_isopsephy` for those.
 
 ## lo-shu-grid
 
@@ -245,15 +253,17 @@ The four Pinnacle and four Challenge cycles with age timing.
 
 ## full-profile
 
-All 16 traditions in one call — the complete 200+ calculation profile.
+Eleven calculations in one call.
 
 ```json
 {"endpoint": "full-profile", "fullName": "Ada Lovelace", "birthDate": "1815-12-10"}
 ```
 
-Returns an object keyed by calculation: `lifePath`, `destiny`, `soulUrge`, `personality`, `birthday`, `personalYear`, `chaldean`, `karmicDebt`, `masterNumbers`, `inclusionTable`, `pinnacles`, `challenges`, `loShuGrid`, `chaldeanProfile`, `mayan`, `tibetan`, `zoroastrian`, `vortex`, `nakshatra`, and more — plus cross-tradition synthesis (`imprint`, coherence measures). Individual fields match the single-endpoint schemas above.
+`result` has one block per calculation, each with the same fields as the single endpoint: `lifePath`, `destiny`, `soulUrge`, `personality`, `chaldean`, `birthday`, `personalYear`, `karmicDebt`, `masterNumbers`, `loShuGrid`, `pinnacles`.
 
 Optional: `targetYear` for the Personal Year block.
+
+For all 16 traditions in one answer, call the MCP tool `calculate_full_profile`. It returns a `traditions` object with one block per tradition, plus `timing`.
 
 ## ephemeris
 
@@ -265,13 +275,24 @@ Planetary positions for a birth moment. Requires date, time, and coordinates.
   "birthDate": "1990-05-15",
   "birthTime": "14:30",
   "birthLatitude": 40.7128,
-  "birthLongitude": -74.006
+  "birthLongitude": -74.006,
+  "birthTimezone": "America/New_York"
 }
 ```
 
-Returns tropical and sidereal positions for Sun through Pluto plus nodes, with sign, degree, retrograde flag, Nakshatra placement, moon phase, and house cusps.
+`result` contains `timestampUtc`, `location`, `ayanamsa`, `preferences`, `tropical`, `sidereal`, `nodes`, `nakshatra`, `phase`, `tithi`, `houses`, `sunTimes`, `precision` and `engineVersion`. `tropical` and `sidereal` list Sun to Pluto in this form:
 
-Options: `birthTimezone` (IANA name, improves accuracy), `ayanamsaName` (`lahiri` | `raman` | `krishnamurti`, default `lahiri`), `houseSystem` (`whole_sign` | `placidus`, default `whole_sign`), `nodeType` (`mean` | `true`).
+```json
+{"body": "Mercury", "longitude": 37.982, "latitude": -2.571, "distanceAu": 0.604, "retrograde": true, "sign": "Taurus", "signDegree": 7.982}
+```
+
+(Shortened to three decimals.) `nodes` has `mean` and `true`, each with `rahu` and `ketu`. `houses.cusps` holds 12 sidereal longitudes.
+
+`birthTimezone` is required: an IANA name such as `Asia/Kolkata`, or `UTC`. A missing or unknown zone is refused.
+
+`placidus` does not exist inside the polar circles: the API answers 400 `placidus_undefined_polar`. The Sun has no `distanceAu`.
+
+Options: `ayanamsaName` (`lahiri` | `raman` | `krishnamurti`, default `lahiri`), `houseSystem` (`whole_sign` | `placidus`, default `whole_sign`), `nodeType` (`mean` | `true`).
 
 ## panchanga
 
@@ -283,13 +304,20 @@ Vedic calendar elements for a birth moment: Vara (weekday lord), Tithi, Nakshatr
   "birthDate": "1990-05-15",
   "birthTime": "14:30",
   "birthLatitude": 40.7128,
-  "birthLongitude": -74.006
+  "birthLongitude": -74.006,
+  "birthTimezone": "America/New_York"
 }
 ```
 
+`result` contains `vara`, `tithi`, `nakshatra`, `yoga`, `karana`, `hora`, `kaalas`, `sunrise`, `sunset`, `nextSunrise`, `dayLengthHours` and `note`. Each element has an `index` and a `name`. `tithi.index` starts at 1; the others start at 0. `kaalas` has `rahu`, `yamaganda`, `gulika` and `abhijit`, each with `start` and `end` in UTC.
+
+Sun times, `hora` and the four periods are `null` on days when the sun does not rise or set.
+
+`vara` starts at sunrise, so a birth at 03:00 belongs to the day before.
+
 ## chart-d1
 
-Vedic D1 (Rasi) birth chart: ascendant, all nine grahas with sign/house/Nakshatra/pada, and element-modality balance.
+Vedic D1 (Rasi) birth chart: the ascendant, each body with its sign, house, nakshatra and pada, and the dominant element and modality.
 
 ```json
 {
@@ -297,9 +325,18 @@ Vedic D1 (Rasi) birth chart: ascendant, all nine grahas with sign/house/Nakshatr
   "birthDate": "1990-05-15",
   "birthTime": "14:30",
   "birthLatitude": 40.7128,
-  "birthLongitude": -74.006
+  "birthLongitude": -74.006,
+  "birthTimezone": "America/New_York"
 }
 ```
+
+`result` contains `available`, `ascendant`, `midheaven`, `houseSystem`, `placements`, `houseOccupancy`, `dominantElement`, `dominantModality` and `note`. A placement looks like this:
+
+```json
+{"body": "Sun", "longitude": 236.348, "sign": "Scorpio", "signDegree": 26.348, "house": 4, "retrograde": false, "nakshatra": 17, "pada": 3}
+```
+
+`nakshatra` starts at 0. `houseOccupancy` lists the bodies under the keys `"1"` to `"12"`.
 
 ---
 
@@ -307,10 +344,11 @@ Vedic D1 (Rasi) birth chart: ascendant, all nine grahas with sign/house/Nakshatr
 
 | Field | Constraint |
 |---|---|
-| `birthDate` | `YYYY-MM-DD` format, enforced by regex |
+| `birthDate` | `YYYY-MM-DD`. Both SDKs also refuse days that do not exist; the API itself does not yet |
 | `birthTime` | `HH:MM` or `HH:MM:SS`, 24-hour |
 | `birthLatitude` | -90 to 90 |
 | `birthLongitude` | -180 to 180 |
+| `birthTimezone` | IANA name such as `Europe/Paris` |
 | `fullName` | max 500 characters |
 | `text` | max 2000 characters |
 | `number` | finite, magnitude up to 1e15 |

@@ -14,14 +14,12 @@ Heinrich Cornelius Agrippa (1486–1535) fused numerology with planetary magic s
 - The governing Kamea and planetary seal for core numbers.
 - Correspondences between personal numbers and the planetary intelligence/intellect pairs of the tradition.
 
-## API endpoint
+## API
+
+MCP tool `calculate_agrippan`:
 
 ```json
-{"endpoint": "full-profile", "fullName": "Heinrich Agrippa", "birthDate": "1486-09-14"}
+{"name": "calculate_agrippan", "arguments": {"text": "Heinrich Agrippa"}}
 ```
 
-Agrippan results appear in the `traditions.agrippan` block with the governing planet, Kamea order, and seal constant.
-
-MCP tools: `calculate_agrippan`.
-
-> Note: examples in this page illustrate the documented output shape and have not been independently verified against live API output yet.
+Returns the `total` (380 here), `reduced`, a `breakdown` per letter and the `planetary` correspondence. REST has no endpoint for this tradition.

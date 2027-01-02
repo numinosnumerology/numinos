@@ -1,0 +1,41 @@
+{
+  "name": "numinos",
+  "displayName": "NUMINOS",
+  "version": "1.0.0",
+  "description": "Numerology and Vedic astrology calculations: the NUMINOS MCP server (46 tools) and a skill that teaches the API.",
+  "author": {
+    "name": "NUMINOS",
+    "email": "info@numinosnumerology.com",
+    "url": "https://www.numinosnumerology.com"
+  },
+  "homepage": "https://www.numinosnumerology.com/api",
+  "repository": "https://github.com/numinosnumerology/numinos",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "numerology",
+    "astrology",
+    "vedic-astrology",
+    "gematria",
+    "panchanga",
+    "mcp"
+  ],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "NUMINOS API key",
+      "description": "Agent key (nag_) or plan key (nmk_). Create one at https://www.numinosnumerology.com/account",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "numinos": {
+      "type": "http",
+      "url": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp",
+      "headers": {
+        "X-API-Key": "${user_config.api_key}"
+      }
+    }
+  },
+  "privacyPolicyUrl": "https://www.numinosnumerology.com/privacy"
+}

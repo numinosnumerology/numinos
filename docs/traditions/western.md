@@ -25,7 +25,7 @@ The dominant modern numerological system, assigning values 1–9 to letters base
 - **Birthday** — the day of birth reduced (11 and 22 preserved).
 - **Personal Year** — birth month + birth day + current year, reduced. Runs year-to-year, not birthday-to-birthday.
 - **Pinnacles & Challenges** — four life phases derived from month/day/year, with age windows pegged to the Life Path.
-- **Karmic Debt** — 13, 14, 16, 19 appearing as intermediates signal lessons carried forward.
+- **Karmic Debt** — 13, 14, 16, 19 before the last reduction of the Life Path, Birthday, Soul Urge or Expression signal lessons carried forward.
 - **Master Numbers** — 11 (intuition), 22 (master builder), 33 (master teacher), 44 (foundation) halt reduction.
 
 ## API endpoints

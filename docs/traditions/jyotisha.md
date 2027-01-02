@@ -29,11 +29,15 @@ Five limbs of the Vedic day: **Vara** (weekday lord), **Tithi** (lunar day, 30 p
 ## API endpoints
 
 ```json
-{"endpoint": "ephemeris", "birthDate": "1990-05-15", "birthTime": "14:30", "birthLatitude": 40.7128, "birthLongitude": -74.006}
-{"endpoint": "panchanga", "birthDate": "1990-05-15", "birthTime": "14:30", "birthLatitude": 40.7128, "birthLongitude": -74.006}
-{"endpoint": "chart-d1", "birthDate": "1990-05-15", "birthTime": "14:30", "birthLatitude": 40.7128, "birthLongitude": -74.006}
+{"endpoint": "ephemeris", "birthDate": "1990-05-15", "birthTime": "14:30", "birthLatitude": 40.7128, "birthLongitude": -74.006, "birthTimezone": "America/New_York"}
+{"endpoint": "panchanga", "birthDate": "1990-05-15", "birthTime": "14:30", "birthLatitude": 40.7128, "birthLongitude": -74.006, "birthTimezone": "America/New_York"}
+{"endpoint": "chart-d1", "birthDate": "1990-05-15", "birthTime": "14:30", "birthLatitude": 40.7128, "birthLongitude": -74.006, "birthTimezone": "America/New_York"}
 ```
 
 Options: `ayanamsaName` (`lahiri` | `raman` | `krishnamurti`), `houseSystem` (`whole_sign` | `placidus`), `nodeType` (`mean` | `true`).
 
 MCP tools: `calculate_jyotisha`, `calculate_ephemeris`, `calculate_panchanga`, `calculate_chart_d1`.
+
+`birthTimezone` is required for every tool and endpoint that takes a birth time.
+
+The first dasha period is shortened by the part of the nakshatra the Moon had already crossed at birth. `calculate_jyotisha` takes no birth time and assumes midnight UTC, which it says in `dashaNote`.

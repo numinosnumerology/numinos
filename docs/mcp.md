@@ -58,6 +58,48 @@ NUMINOS runs a Model Context Protocol server so AI agents can discover and invok
 }
 ```
 
+### Claude Code
+
+With `NUMINOS_API_KEY` set in your shell. The single quotes matter: they keep the key itself out of the saved configuration.
+
+```bash
+claude mcp add --transport http numinos https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp \
+  --header 'X-API-Key: ${NUMINOS_API_KEY}'
+```
+
+Or install the plugin, which adds the server and the [NUMINOS skill](../skills/numinos/SKILL.md) and asks for the key:
+
+```text
+/plugin install numinos --marketplace numinosnumerology/numinos
+```
+
+### Codex
+
+`~/.codex/config.toml`, reads the key from `NUMINOS_API_KEY`:
+
+```toml
+[mcp_servers.numinos]
+url = "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp"
+env_http_headers = { "X-API-Key" = "NUMINOS_API_KEY" }
+```
+
+### Gemini CLI
+
+`~/.gemini/settings.json`, reads the key from `NUMINOS_API_KEY`:
+
+```json
+{
+  "mcpServers": {
+    "numinos": {
+      "httpUrl": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp",
+      "headers": {
+        "X-API-Key": "$NUMINOS_API_KEY"
+      }
+    }
+  }
+}
+```
+
 ### Any other MCP client
 
 The server speaks standard JSON-RPC 2.0 over HTTP. Send a body of:
@@ -128,12 +170,10 @@ Get a guided prompt (5 available: `full-profile-analysis`, `compatibility-report
 
 ## Self-verification
 
-Two tools distinguish NUMINOS from every other numerology API:
+Two tools check results:
 
-- **`verify_calculation`** — re-runs a calculation against the engine and confirms the result. Agents can audit their own outputs before presenting them to users.
-- **`compare_readings`** — compares two readings across traditions for cross-validation, surfacing inconsistencies.
-
-This makes NUMINOS suitable for high-trust pipelines where a wrong number is a bug, not an opinion.
+- **`verify_calculation`** runs a calculation again and says whether your copy is the same. Send the complete, unchanged output of the tool: a single number from it is answered with `match: false`.
+- **`compare_readings`** compares two readings and lists where they differ.
 
 ## Agent payment
 

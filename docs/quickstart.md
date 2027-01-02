@@ -49,7 +49,7 @@ print(resp.json()["result"]["reduced"])  # 3
 
 ## 3. Compute a full profile
 
-One call, all 16 traditions:
+One call, eleven calculations:
 
 ```bash
 curl -X POST https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api \
@@ -58,11 +58,11 @@ curl -X POST https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api \
   -d '{"endpoint":"full-profile","fullName":"Ada Lovelace","birthDate":"1815-12-10"}'
 ```
 
-The `full-profile` endpoint returns 200+ deterministic calculations: Life Path, Destiny, Soul Urge, Personality, Birthday, Personal Year, Pinnacles, Karmic Debt, Master Numbers, Lo Shu Grid, Chaldean, Mayan Tzolkin/Haab/Long Count, Tibetan Mewa, Zoroastrian Roj/Mah, Vortex circuit, Nakshatra, and more.
+The answer has eleven blocks: Life Path, Destiny, Soul Urge, Personality, Chaldean, Birthday, Personal Year, Karmic Debt, Master Numbers, Lo Shu Grid and Pinnacles. For all 16 traditions in one answer, call the MCP tool [`calculate_full_profile`](mcp.md).
 
 ## 4. Compact mode (for LLMs)
 
-Add `"compact": true` to any request to cut token consumption by 40–52%:
+Add `"compact": true` to any request for shorter field names, useful when an LLM reads the result:
 
 ```json
 {"endpoint": "full-profile", "fullName": "Ada Lovelace", "birthDate": "1815-12-10", "compact": true}

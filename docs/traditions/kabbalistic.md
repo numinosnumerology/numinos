@@ -34,8 +34,6 @@ The seven days of the week map to seven of the ten Sefirot: Sunday=Chesed, Monda
 {"endpoint": "gematria", "text": "שלום"}
 ```
 
-Hebrew characters produce a per-character breakdown under `hebrew` with all four Mispar ciphers; Latin text yields `simple.total` and `digitalRoot`.
+Returns `hebrew.total` (376) and the value of each letter. The other ciphers come from the MCP tool `calculate_kabbalistic`.
 
 MCP tools: `calculate_gematria`, `calculate_kabbalistic`.
-
-> Note: examples in this page illustrate the documented output shape and have not been independently verified against live API output yet.

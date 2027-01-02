@@ -1,6 +1,6 @@
 # AGENTS.md — numinosnumerology/numinos
 
-Guidance for coding agents working in this repository.
+**Building an app with NUMINOS? Read [docs/build-with-agents.md](docs/build-with-agents.md) instead.** This file is for changing this repository.
 
 ## What this repo is
 
@@ -19,7 +19,10 @@ All code here talks to the live API or to mocked HTTP fixtures.
 5. Never commit, log, or echo API keys. Tests and examples use mocks or
    `--dry-run` modes. Live benchmarks read `NUMINOS_API_KEY` from env only.
 6. No fabricated performance claims. Benchmarks report measured pass/fail only.
-7. Versioned docs: update `CHANGELOG.md` in the same PR as behavior changes.
+7. Both SDKs send the same requests. `packages/contract-cases.json` is tested by both and checked against the OpenAPI file: change it first.
+8. `spec/openapi.json` must accept every recorded live answer and every SDK request (`packages/python/tests/test_openapi.py`).
+9. The mock server replays recorded answers. It must never calculate one.
+10. Versioned docs: update `CHANGELOG.md` in the same PR as behavior changes.
 
 ## Commands
 
@@ -35,6 +38,7 @@ python3 benchmarks/run_eval.py                      # live pass (needs NUMINOS_A
 cd examples/autonomous-agent && npm install && npm run dry-run
 cd examples/reading-app && npm install && npm run dry-run
 python3 examples/compatibility/app.py --dry-run
+python3 examples/mock-server/server.py               # local API and MCP, no key
 ```
 
 ## Layout
@@ -42,12 +46,16 @@ python3 examples/compatibility/app.py --dry-run
 ```
 spec/          openapi.json, mcp-tools.json (authoritative, exported from live server)
 packages/      typescript (npm: numinos), python (PyPI: numinos)
-examples/      reading-app, autonomous-agent (402 loop, dry-run), compatibility, mcp-configs
+examples/      reading-app, autonomous-agent (402 loop, dry-run), compatibility, mcp-configs,
+               recipes (one complete file per framework), mock-server (replays recorded answers)
 benchmarks/    golden-vectors.json + run_eval.py (live or mocked HTTP only)
 skills/numinos/SKILL.md   agent-skill definition
+.claude-plugin/  Claude Code plugin and marketplace (MCP server + the skill)
 docs/          endpoint, auth, errors, agent-pay, MCP, compact-mode, traditions/
 server.json    MCP Registry entry (remotes: streamable-http)
 context7.json  Context7 indexing config
+glama.json     Glama directory entry
+codemeta.json  software metadata for research catalogs; CITATION.cff for citations
 ```
 
 ## Publishing

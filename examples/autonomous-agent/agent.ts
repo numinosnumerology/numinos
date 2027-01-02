@@ -125,7 +125,8 @@ async function recharge(doFetch: FetchLike): Promise<void> {
   console.error(`[agent] recharged: +${data.calls_added} calls (balance ${data.new_balance_cents}c)`);
 }
 
-let rechargeAttempts = 0;
+let recharges = 0;
+let rateLimitWaits = 0;
 
 async function callWithAutoPay(doFetch: FetchLike, body: Record<string, unknown>): Promise<NuminosResult> {
   const res = await doFetch(`${API}/numinos-api`, {
@@ -135,8 +136,9 @@ async function callWithAutoPay(doFetch: FetchLike, body: Record<string, unknown>
   });
 
   if (res.status === 402) {
-    if (rechargeAttempts >= 2) throw new Error("Recharge loop: giving up after 2 attempts.");
-    rechargeAttempts++;
+    // One purchase per run. A second 402 right after paying is a fault, not a reason to pay again.
+    if (recharges >= 1) throw new Error("Still no credit after a recharge: stopping before spending more.");
+    recharges++;
 
     const e402 = (await res.json()) as AgentPayBody;
     if (!e402.auto_pay_eligible) throw new Error("Auto-pay not eligible for this key.");
@@ -149,6 +151,8 @@ async function callWithAutoPay(doFetch: FetchLike, body: Record<string, unknown>
   if (!res.ok) {
     if (res.status === 429) {
       const retryAfter = Number(res.headers.get("Retry-After") ?? "60");
+      if (!(retryAfter <= 60) || rateLimitWaits >= 2) throw new Error(`Rate limited: try again in ${retryAfter} s.`);
+      rateLimitWaits++;
       console.error(`[agent] rate limited; sleeping ${retryAfter}s`);
       await new Promise((r) => setTimeout(r, retryAfter * 1000));
       return callWithAutoPay(doFetch, body);
