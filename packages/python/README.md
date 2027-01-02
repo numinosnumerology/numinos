@@ -6,9 +6,6 @@ Official Python SDK for the [NUMINOS Numerology & Astrology API](https://www.num
 
 ## Install
 
-> **Not on PyPI yet.** Until the first release, install from GitHub:
-> `pip install "numinos @ git+https://github.com/numinosnumerology/numinos#subdirectory=packages/python"`
-
 ```bash
 pip install numinos
 ```

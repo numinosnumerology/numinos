@@ -38,7 +38,7 @@ type Request = components["schemas"]["CalculationRequest"];
 type Result = components["schemas"]["CalculationResult"];
 type Answer<E, R = Result> = R extends { endpoint: infer All; result: infer Values } ? (E extends All ? Values : never) : never;
 
-const URL = process.env.NUMINOS_API_URL ?? "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api";
+const URL = process.env.NUMINOS_API_URL ?? "https://www.numinosnumerology.com/api/v1";
 
 export async function numinos<R extends Request>(request: R): Promise<Answer<R["endpoint"]>> {
   const response = await fetch(URL, {
@@ -92,7 +92,7 @@ export const lifePath = tool({
 
 ## FastAPI endpoint
 
-With `pip install fastapi uvicorn "numinos @ git+https://github.com/numinosnumerology/numinos#subdirectory=packages/python"`.
+With `pip install fastapi uvicorn numinos`.
 
 ```python
 # main.py
@@ -133,7 +133,7 @@ import os
 from agents import Agent, Runner
 from agents.mcp import MCPServerStreamableHttp
 
-URL = os.environ.get("NUMINOS_MCP_URL", "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp")
+URL = os.environ.get("NUMINOS_MCP_URL", "https://www.numinosnumerology.com/mcp")
 
 def numinos() -> MCPServerStreamableHttp:
     return MCPServerStreamableHttp(
@@ -163,7 +163,7 @@ import os
 
 from langchain_mcp_adapters.client import MultiServerMCPClient
 
-URL = os.environ.get("NUMINOS_MCP_URL", "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp")
+URL = os.environ.get("NUMINOS_MCP_URL", "https://www.numinosnumerology.com/mcp")
 
 async def numinos_tools():
     client = MultiServerMCPClient({

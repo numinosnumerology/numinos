@@ -6,8 +6,6 @@ Official TypeScript SDK for the [NUMINOS Numerology & Astrology API](https://www
 
 ## Install
 
-> **Not on npm yet.** Until the first release, build it from source: clone the repo, run `npm ci && npm run build` in `packages/typescript`, then `npm install /path/to/numinos/packages/typescript` in your app.
-
 ```bash
 npm install numinos
 ```

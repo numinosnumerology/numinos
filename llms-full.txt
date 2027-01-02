@@ -1,6 +1,6 @@
 # NUMINOS — full documentation (llms-full.txt)
 
-Generated from github.com/numinosnumerology/numinos. Live API: https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api — MCP: .../numinos-mcp (46 tools, JSON-RPC 2.0, protocol 2025-03-26). Site: https://www.numinosnumerology.com
+Generated from github.com/numinosnumerology/numinos. Live API: https://www.numinosnumerology.com/api/v1 — MCP: https://www.numinosnumerology.com/mcp (46 tools, JSON-RPC 2.0, protocol 2025-06-18). Site: https://www.numinosnumerology.com
 
 ## README.md
 
@@ -13,6 +13,8 @@ Generated from github.com/numinosnumerology/numinos. Live API: https://ejobcpsqu
 **One API for 16 numerology traditions and Vedic astrology.** Send a name or birth date and get structured JSON back: life path, gematria, Chaldean, Kabbalistic, Chinese, Vedic birth charts and more. Use it over REST, from the TypeScript or Python SDK, or as an MCP server in Claude, Cursor and VS Code.
 
 [![CI](https://github.com/numinosnumerology/numinos/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/numinosnumerology/numinos/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/numinos)](https://www.npmjs.com/package/numinos)
+[![PyPI](https://img.shields.io/pypi/v/numinos)](https://pypi.org/project/numinos/)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1-blue)](https://www.numinosnumerology.com/.well-known/openapi.json)
 [![MCP](https://img.shields.io/badge/MCP-46_tools-teal)](docs/mcp.md)
 [![SDK license: MIT](https://img.shields.io/badge/SDK_license-MIT-green)](examples/LICENSE)
@@ -36,8 +38,8 @@ The method, the recorded answers and what was not tested are in [verification](d
 
 ## Build with your coding agent
 
-[![Add to Cursor](https://img.shields.io/badge/Cursor-Add_NUMINOS-black)](https://cursor.com/install-mcp?name=numinos&config=eyJ1cmwiOiJodHRwczovL2Vqb2JjcHNxdXJzbnVjbWh6enpmLnN1cGFiYXNlLmNvL2Z1bmN0aW9ucy92MS9udW1pbm9zLW1jcCIsImhlYWRlcnMiOnsiWC1BUEktS2V5IjoiJHtlbnY6TlVNSU5PU19BUElfS0VZfSJ9fQ%3D%3D)
-[![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_NUMINOS-0078d4)](https://vscode.dev/redirect/mcp/install?name=numinos&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22numinos_key%22%2C%22description%22%3A%22NUMINOS%20API%20key%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fejobcpsqursnucmhzzzf.supabase.co%2Ffunctions%2Fv1%2Fnuminos-mcp%22%2C%22headers%22%3A%7B%22X-API-Key%22%3A%22%24%7Binput%3Anuminos_key%7D%22%7D%7D)
+[![Add to Cursor](https://img.shields.io/badge/Cursor-Add_NUMINOS-black)](https://cursor.com/install-mcp?name=numinos&config=eyJ1cmwiOiJodHRwczovL3d3dy5udW1pbm9zbnVtZXJvbG9neS5jb20vbWNwIiwiaGVhZGVycyI6eyJYLUFQSS1LZXkiOiIke2VudjpOVU1JTk9TX0FQSV9LRVl9In19)
+[![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_NUMINOS-0078d4)](https://vscode.dev/redirect/mcp/install?name=numinos&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22numinos_key%22%2C%22description%22%3A%22NUMINOS%20API%20key%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fwww.numinosnumerology.com%2Fmcp%22%2C%22headers%22%3A%7B%22X-API-Key%22%3A%22%24%7Binput%3Anuminos_key%7D%22%7D%7D)
 
 Claude Code, server and skill in one step:
 
@@ -66,7 +68,7 @@ Setup for Codex, Gemini CLI, Claude Desktop and Windsurf: [docs/mcp.md](docs/mcp
 ## Quickstart
 
 ```bash
-curl -X POST https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api \
+curl -X POST https://www.numinosnumerology.com/api/v1 \
   -H "Content-Type: application/json" \
   -H "X-API-Key: nmk_your_key_here" \
   -d '{"endpoint":"life-path","birthDate":"1990-05-15"}'
@@ -91,13 +93,12 @@ Every call needs a key. [Create one in your account](https://www.numinosnumerolo
 
 | Language | Package | Runtime dependencies |
 |---|---|---|
-| TypeScript, JavaScript | [`packages/typescript`](packages/typescript) | none |
-| Python 3.9+ | [`packages/python`](packages/python) | `httpx` |
-
-The packages are not on npm or PyPI yet. Python installs straight from GitHub; the [TypeScript README](packages/typescript#install) shows how to build from source.
+| TypeScript, JavaScript | [`numinos` on npm](https://www.npmjs.com/package/numinos) ([source](packages/typescript)) | none |
+| Python 3.9+ | [`numinos` on PyPI](https://pypi.org/project/numinos/) ([source](packages/python)) | `httpx` |
 
 ```bash
-pip install "numinos @ git+https://github.com/numinosnumerology/numinos#subdirectory=packages/python"
+npm install numinos
+pip install numinos
 ```
 
 ```python
@@ -144,7 +145,7 @@ The MCP tool `calculate_full_profile` calculates all 16 in one call; the REST en
 | `panchanga` | `birthDate`, `birthTime`, `birthLatitude`, `birthLongitude`, `birthTimezone` |
 | `chart-d1` | `birthDate`, `birthTime`, `birthLatitude`, `birthLongitude`, `birthTimezone` |
 
-All requests are `POST` to `https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api` with `{"endpoint": "<name>", ...params}`. Add `"compact": true` for [shorter field names](docs/compact-mode.md).
+All requests are `POST` to `https://www.numinosnumerology.com/api/v1` with `{"endpoint": "<name>", ...params}`. Add `"compact": true` for [shorter field names](docs/compact-mode.md).
 
 ## HTTP 402 agentic payments
 
@@ -165,7 +166,7 @@ Connect Cursor (`.cursor/mcp.json`); Claude Desktop, VS Code and Windsurf use sl
 {
   "mcpServers": {
     "numinos": {
-      "url": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp",
+      "url": "https://www.numinosnumerology.com/mcp",
       "headers": { "X-API-Key": "nag_your_key_here" }
     }
   }
@@ -260,12 +261,12 @@ curl -X POST http://127.0.0.1:4010/numinos-api \
   -d '{"endpoint":"life-path","birthDate":"1990-05-15"}'
 ```
 
-**3. Go live.** Create a key at https://www.numinosnumerology.com/account (5 free calls per account, then [prepaid](get-a-key.md)), put it in `NUMINOS_API_KEY`, and change the URL to `https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api`.
+**3. Go live.** Create a key at https://www.numinosnumerology.com/account (5 free calls per account, then [prepaid](get-a-key.md)), put it in `NUMINOS_API_KEY`, and change the URL to `https://www.numinosnumerology.com/api/v1`.
 
 ## Connect your agent
 
-[![Add to Cursor](https://img.shields.io/badge/Cursor-Add_NUMINOS-black)](https://cursor.com/install-mcp?name=numinos&config=eyJ1cmwiOiJodHRwczovL2Vqb2JjcHNxdXJzbnVjbWh6enpmLnN1cGFiYXNlLmNvL2Z1bmN0aW9ucy92MS9udW1pbm9zLW1jcCIsImhlYWRlcnMiOnsiWC1BUEktS2V5IjoiJHtlbnY6TlVNSU5PU19BUElfS0VZfSJ9fQ%3D%3D)
-[![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_NUMINOS-0078d4)](https://vscode.dev/redirect/mcp/install?name=numinos&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22numinos_key%22%2C%22description%22%3A%22NUMINOS%20API%20key%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fejobcpsqursnucmhzzzf.supabase.co%2Ffunctions%2Fv1%2Fnuminos-mcp%22%2C%22headers%22%3A%7B%22X-API-Key%22%3A%22%24%7Binput%3Anuminos_key%7D%22%7D%7D)
+[![Add to Cursor](https://img.shields.io/badge/Cursor-Add_NUMINOS-black)](https://cursor.com/install-mcp?name=numinos&config=eyJ1cmwiOiJodHRwczovL3d3dy5udW1pbm9zbnVtZXJvbG9neS5jb20vbWNwIiwiaGVhZGVycyI6eyJYLUFQSS1LZXkiOiIke2VudjpOVU1JTk9TX0FQSV9LRVl9In19)
+[![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_NUMINOS-0078d4)](https://vscode.dev/redirect/mcp/install?name=numinos&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22numinos_key%22%2C%22description%22%3A%22NUMINOS%20API%20key%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fwww.numinosnumerology.com%2Fmcp%22%2C%22headers%22%3A%7B%22X-API-Key%22%3A%22%24%7Binput%3Anuminos_key%7D%22%7D%7D)
 
 | Client | How |
 |---|---|
@@ -332,7 +333,7 @@ Store it in an environment variable and send it in the `X-API-Key` header:
 
 ```bash
 export NUMINOS_API_KEY="your key"
-curl -X POST https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api \
+curl -X POST https://www.numinosnumerology.com/api/v1 \
   -H "Content-Type: application/json" \
   -H "X-API-Key: $NUMINOS_API_KEY" \
   -d '{"endpoint":"life-path","birthDate":"1990-05-15"}'
@@ -371,7 +372,7 @@ Create one at https://www.numinosnumerology.com/account. [Get an API key](get-a-
 ### curl
 
 ```bash
-curl -X POST https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api \
+curl -X POST https://www.numinosnumerology.com/api/v1 \
   -H "Content-Type: application/json" \
   -H "X-API-Key: nmk_your_key_here" \
   -d '{"endpoint":"life-path","birthDate":"1990-05-15"}'
@@ -380,7 +381,7 @@ curl -X POST https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api \
 ### TypeScript
 
 ```typescript
-const res = await fetch("https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api", {
+const res = await fetch("https://www.numinosnumerology.com/api/v1", {
   method: "POST",
   headers: { "Content-Type": "application/json", "X-API-Key": process.env.NUMINOS_API_KEY! },
   body: JSON.stringify({ endpoint: "life-path", birthDate: "1990-05-15" }),
@@ -396,7 +397,7 @@ console.log(data.result.reduced); // 3
 import os, requests
 
 resp = requests.post(
-    "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api",
+    "https://www.numinosnumerology.com/api/v1",
     headers={"X-API-Key": os.environ["NUMINOS_API_KEY"]},
     json={"endpoint": "life-path", "birthDate": "1990-05-15"},
 )
@@ -409,7 +410,7 @@ print(resp.json()["result"]["reduced"])  # 3
 One call, eleven calculations:
 
 ```bash
-curl -X POST https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api \
+curl -X POST https://www.numinosnumerology.com/api/v1 \
   -H "Content-Type: application/json" \
   -H "X-API-Key: nmk_your_key_here" \
   -d '{"endpoint":"full-profile","fullName":"Ada Lovelace","birthDate":"1815-12-10"}'
@@ -455,7 +456,7 @@ NUMINOS uses API keys passed in the `X-API-Key` header. No key yet? Start with [
 X-API-Key: nmk_your_key_here
 ```
 
-Every request to `/numinos-api`, `/numinos-mcp`, `/agent-pay`, and their subpaths requires the header. Requests without a valid key return:
+Every request to the REST API, the MCP server and `/agent-pay`, and their subpaths requires the header. Requests without a valid key return:
 
 ```json
 {
@@ -495,7 +496,7 @@ Returns `balance_cents`, `calls_remaining`, `free_calls_remaining`, `spending_li
 All 17 endpoints share one entry point:
 
 ```
-POST https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api
+POST https://www.numinosnumerology.com/api/v1
 X-API-Key: nmk_your_key_here
 Content-Type: application/json
 ```
@@ -1083,8 +1084,8 @@ Agent keys carry `spending_limit_cents` (default $20.00 per period). When `perio
 
 NUMINOS runs a Model Context Protocol server so AI agents can discover and invoke numerology tools dynamically.
 
-- **URL:** https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp
-- **Protocol:** JSON-RPC 2.0, MCP protocol version `2025-03-26`
+- **URL:** https://www.numinosnumerology.com/mcp
+- **Protocol:** JSON-RPC 2.0, MCP protocol version `2025-06-18`
 - **Capabilities:** 46 tools, 38 resources, 5 prompts
 - **Discovery manifest:** https://www.numinosnumerology.com/.well-known/mcp.json
 - **Server card:** https://www.numinosnumerology.com/.well-known/mcp/server-card.json
@@ -1101,7 +1102,7 @@ NUMINOS runs a Model Context Protocol server so AI agents can discover and invok
   "mcpServers": {
     "numinos": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp", "--header", "X-API-Key:${NUMINOS_KEY}"],
+      "args": ["-y", "mcp-remote", "https://www.numinosnumerology.com/mcp", "--header", "X-API-Key:${NUMINOS_KEY}"],
       "env": { "NUMINOS_KEY": "nag_your_key_here" }
     }
   }
@@ -1116,7 +1117,7 @@ NUMINOS runs a Model Context Protocol server so AI agents can discover and invok
 {
   "mcpServers": {
     "numinos": {
-      "url": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp",
+      "url": "https://www.numinosnumerology.com/mcp",
       "headers": { "X-API-Key": "nag_your_key_here" }
     }
   }
@@ -1132,7 +1133,7 @@ NUMINOS runs a Model Context Protocol server so AI agents can discover and invok
   "servers": {
     "numinos": {
       "type": "http",
-      "url": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp",
+      "url": "https://www.numinosnumerology.com/mcp",
       "headers": { "X-API-Key": "nag_your_key_here" }
     }
   }
@@ -1144,7 +1145,7 @@ NUMINOS runs a Model Context Protocol server so AI agents can discover and invok
 With `NUMINOS_API_KEY` set in your shell. The single quotes matter: they keep the key itself out of the saved configuration.
 
 ```bash
-claude mcp add --transport http numinos https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp \
+claude mcp add --transport http numinos https://www.numinosnumerology.com/mcp \
   --header 'X-API-Key: ${NUMINOS_API_KEY}'
 ```
 
@@ -1160,7 +1161,7 @@ Or install the plugin, which adds the server and the [NUMINOS skill](../skills/n
 
 ```toml
 [mcp_servers.numinos]
-url = "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp"
+url = "https://www.numinosnumerology.com/mcp"
 env_http_headers = { "X-API-Key" = "NUMINOS_API_KEY" }
 ```
 
@@ -1172,7 +1173,7 @@ env_http_headers = { "X-API-Key" = "NUMINOS_API_KEY" }
 {
   "mcpServers": {
     "numinos": {
-      "httpUrl": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp",
+      "httpUrl": "https://www.numinosnumerology.com/mcp",
       "headers": {
         "X-API-Key": "$NUMINOS_API_KEY"
       }
@@ -1189,7 +1190,7 @@ The server speaks standard JSON-RPC 2.0 over HTTP. Send a body of:
 {"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}
 ```
 
-with the `X-API-Key` header. `initialize` returns `protocolVersion 2025-03-26` and a `sessionId`.
+with the `X-API-Key` header. `initialize` returns `protocolVersion 2025-06-18` and a `sessionId`.
 
 ## Tool catalog (46 tools)
 
@@ -1537,9 +1538,9 @@ python3 examples/mock-server/server.py --port 5000 --strict
 
 | Live | Mock |
 |---|---|
-| `…/functions/v1/numinos-api` | `http://127.0.0.1:4010/numinos-api` |
-| `…/functions/v1/numinos-mcp` | `http://127.0.0.1:4010/numinos-mcp` |
-| `…/functions/v1/agent-pay` | `http://127.0.0.1:4010/agent-pay` |
+| `https://www.numinosnumerology.com/api/v1` | `http://127.0.0.1:4010/numinos-api` |
+| `https://www.numinosnumerology.com/mcp` | `http://127.0.0.1:4010/numinos-mcp` |
+| `https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/agent-pay` | `http://127.0.0.1:4010/agent-pay` |
 
 ## It does not calculate
 
@@ -1615,7 +1616,7 @@ type Request = components["schemas"]["CalculationRequest"];
 type Result = components["schemas"]["CalculationResult"];
 type Answer<E, R = Result> = R extends { endpoint: infer All; result: infer Values } ? (E extends All ? Values : never) : never;
 
-const URL = process.env.NUMINOS_API_URL ?? "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api";
+const URL = process.env.NUMINOS_API_URL ?? "https://www.numinosnumerology.com/api/v1";
 
 export async function numinos<R extends Request>(request: R): Promise<Answer<R["endpoint"]>> {
   const response = await fetch(URL, {
@@ -1669,7 +1670,7 @@ export const lifePath = tool({
 
 ## FastAPI endpoint
 
-With `pip install fastapi uvicorn "numinos @ git+https://github.com/numinosnumerology/numinos#subdirectory=packages/python"`.
+With `pip install fastapi uvicorn numinos`.
 
 ```python
 # main.py
@@ -1710,7 +1711,7 @@ import os
 from agents import Agent, Runner
 from agents.mcp import MCPServerStreamableHttp
 
-URL = os.environ.get("NUMINOS_MCP_URL", "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp")
+URL = os.environ.get("NUMINOS_MCP_URL", "https://www.numinosnumerology.com/mcp")
 
 def numinos() -> MCPServerStreamableHttp:
     return MCPServerStreamableHttp(
@@ -1740,7 +1741,7 @@ import os
 
 from langchain_mcp_adapters.client import MultiServerMCPClient
 
-URL = os.environ.get("NUMINOS_MCP_URL", "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp")
+URL = os.environ.get("NUMINOS_MCP_URL", "https://www.numinosnumerology.com/mcp")
 
 async def numinos_tools():
     client = MultiServerMCPClient({

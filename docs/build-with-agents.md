@@ -35,12 +35,12 @@ curl -X POST http://127.0.0.1:4010/numinos-api \
   -d '{"endpoint":"life-path","birthDate":"1990-05-15"}'
 ```
 
-**3. Go live.** Create a key at https://www.numinosnumerology.com/account (5 free calls per account, then [prepaid](get-a-key.md)), put it in `NUMINOS_API_KEY`, and change the URL to `https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api`.
+**3. Go live.** Create a key at https://www.numinosnumerology.com/account (5 free calls per account, then [prepaid](get-a-key.md)), put it in `NUMINOS_API_KEY`, and change the URL to `https://www.numinosnumerology.com/api/v1`.
 
 ## Connect your agent
 
-[![Add to Cursor](https://img.shields.io/badge/Cursor-Add_NUMINOS-black)](https://cursor.com/install-mcp?name=numinos&config=eyJ1cmwiOiJodHRwczovL2Vqb2JjcHNxdXJzbnVjbWh6enpmLnN1cGFiYXNlLmNvL2Z1bmN0aW9ucy92MS9udW1pbm9zLW1jcCIsImhlYWRlcnMiOnsiWC1BUEktS2V5IjoiJHtlbnY6TlVNSU5PU19BUElfS0VZfSJ9fQ%3D%3D)
-[![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_NUMINOS-0078d4)](https://vscode.dev/redirect/mcp/install?name=numinos&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22numinos_key%22%2C%22description%22%3A%22NUMINOS%20API%20key%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fejobcpsqursnucmhzzzf.supabase.co%2Ffunctions%2Fv1%2Fnuminos-mcp%22%2C%22headers%22%3A%7B%22X-API-Key%22%3A%22%24%7Binput%3Anuminos_key%7D%22%7D%7D)
+[![Add to Cursor](https://img.shields.io/badge/Cursor-Add_NUMINOS-black)](https://cursor.com/install-mcp?name=numinos&config=eyJ1cmwiOiJodHRwczovL3d3dy5udW1pbm9zbnVtZXJvbG9neS5jb20vbWNwIiwiaGVhZGVycyI6eyJYLUFQSS1LZXkiOiIke2VudjpOVU1JTk9TX0FQSV9LRVl9In19)
+[![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_NUMINOS-0078d4)](https://vscode.dev/redirect/mcp/install?name=numinos&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22numinos_key%22%2C%22description%22%3A%22NUMINOS%20API%20key%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fwww.numinosnumerology.com%2Fmcp%22%2C%22headers%22%3A%7B%22X-API-Key%22%3A%22%24%7Binput%3Anuminos_key%7D%22%7D%7D)
 
 | Client | How |
 |---|---|

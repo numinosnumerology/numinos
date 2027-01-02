@@ -2,8 +2,8 @@
 
 NUMINOS runs a Model Context Protocol server so AI agents can discover and invoke numerology tools dynamically.
 
-- **URL:** https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp
-- **Protocol:** JSON-RPC 2.0, MCP protocol version `2025-03-26`
+- **URL:** https://www.numinosnumerology.com/mcp
+- **Protocol:** JSON-RPC 2.0, MCP protocol version `2025-06-18`
 - **Capabilities:** 46 tools, 38 resources, 5 prompts
 - **Discovery manifest:** https://www.numinosnumerology.com/.well-known/mcp.json
 - **Server card:** https://www.numinosnumerology.com/.well-known/mcp/server-card.json
@@ -20,7 +20,7 @@ NUMINOS runs a Model Context Protocol server so AI agents can discover and invok
   "mcpServers": {
     "numinos": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp", "--header", "X-API-Key:${NUMINOS_KEY}"],
+      "args": ["-y", "mcp-remote", "https://www.numinosnumerology.com/mcp", "--header", "X-API-Key:${NUMINOS_KEY}"],
       "env": { "NUMINOS_KEY": "nag_your_key_here" }
     }
   }
@@ -35,7 +35,7 @@ NUMINOS runs a Model Context Protocol server so AI agents can discover and invok
 {
   "mcpServers": {
     "numinos": {
-      "url": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp",
+      "url": "https://www.numinosnumerology.com/mcp",
       "headers": { "X-API-Key": "nag_your_key_here" }
     }
   }
@@ -51,7 +51,7 @@ NUMINOS runs a Model Context Protocol server so AI agents can discover and invok
   "servers": {
     "numinos": {
       "type": "http",
-      "url": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp",
+      "url": "https://www.numinosnumerology.com/mcp",
       "headers": { "X-API-Key": "nag_your_key_here" }
     }
   }
@@ -63,7 +63,7 @@ NUMINOS runs a Model Context Protocol server so AI agents can discover and invok
 With `NUMINOS_API_KEY` set in your shell. The single quotes matter: they keep the key itself out of the saved configuration.
 
 ```bash
-claude mcp add --transport http numinos https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp \
+claude mcp add --transport http numinos https://www.numinosnumerology.com/mcp \
   --header 'X-API-Key: ${NUMINOS_API_KEY}'
 ```
 
@@ -79,7 +79,7 @@ Or install the plugin, which adds the server and the [NUMINOS skill](../skills/n
 
 ```toml
 [mcp_servers.numinos]
-url = "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp"
+url = "https://www.numinosnumerology.com/mcp"
 env_http_headers = { "X-API-Key" = "NUMINOS_API_KEY" }
 ```
 
@@ -91,7 +91,7 @@ env_http_headers = { "X-API-Key" = "NUMINOS_API_KEY" }
 {
   "mcpServers": {
     "numinos": {
-      "httpUrl": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp",
+      "httpUrl": "https://www.numinosnumerology.com/mcp",
       "headers": {
         "X-API-Key": "$NUMINOS_API_KEY"
       }
@@ -108,7 +108,7 @@ The server speaks standard JSON-RPC 2.0 over HTTP. Send a body of:
 {"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}
 ```
 
-with the `X-API-Key` header. `initialize` returns `protocolVersion 2025-03-26` and a `sessionId`.
+with the `X-API-Key` header. `initialize` returns `protocolVersion 2025-06-18` and a `sessionId`.
 
 ## Tool catalog (46 tools)
 

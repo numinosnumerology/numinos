@@ -52,7 +52,7 @@ async function getReading(req: ReadingRequest): Promise<ReadingResponse> {
   if (DRY_RUN) return mockReading();
 
   const res = await fetch(
-    "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api",
+    "https://www.numinosnumerology.com/api/v1",
     {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-API-Key": requireKey() },

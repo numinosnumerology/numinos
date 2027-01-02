@@ -83,8 +83,8 @@ if [ -f server.json ]; then
 import json, sys
 s = json.load(open('server.json'))
 remote = s.get('remotes', [{}])[0].get('url', '')
-if 'numinos-mcp' not in remote:
-    print('DRIFT in server.json: remotes url missing numinos-mcp endpoint')
+if not remote.endswith('numinosnumerology.com/mcp'):
+    print('DRIFT in server.json: the remote is not the public MCP address')
     sys.exit(1)
 EOF
   [ $? -ne 0 ] && fail=1

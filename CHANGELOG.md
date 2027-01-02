@@ -1,10 +1,15 @@
 # Changelog
 
-All notable changes to the NUMINOS API, MCP server, and this documentation. Dates are ISO format. The API follows semantic versioning via the OpenAPI spec version.
+All notable changes to the NUMINOS SDKs, API, MCP server and documentation. SDK and API have separate version numbers: entries named "SDK" are releases on npm and PyPI and include the API changes since the release before; entries named "API" follow the version in the OpenAPI file.
 
 ## [Unreleased]
 
+## [SDK 1.0.0] — 2027-01-02
+
 ### SDKs
+- First release on npm and PyPI: `npm install numinos`, `pip install numinos`.
+- The SDKs, MCP setups and examples use `https://www.numinosnumerology.com/api/v1` and `https://www.numinosnumerology.com/mcp`. The Supabase addresses keep working. Agent payments still use the Supabase address.
+- `scripts/bump-version.py` sets the version everywhere and dates this file.
 - Results are typed for all 17 endpoints, in TypeScript and Python (`py.typed`), and the types are tested against recorded live answers.
 - `birthTimezone` is required for `ephemeris`, `panchanga` and `chart-d1`, and unknown zones are refused. The API refuses a missing zone too, since 2027-01-02.
 - Unknown options, impossible dates and empty names are refused before a request is sent.
@@ -21,6 +26,8 @@ All notable changes to the NUMINOS API, MCP server, and this documentation. Date
 - Compact mode: the "40–52% fewer tokens" claim is replaced by measurements. REST saves 0–8%. MCP saves 29–50%, nearly all of it white space. See `docs/compact-mode.md`.
 - The recharge examples buy at most one recharge per run.
 - The 5 free calls are counted per account and shared across its agent keys.
+- MCP tools have titles and are marked read-only, and the server speaks protocol 2025-06-18.
+- The MCP Registry name is `io.github.numinosnumerology/numinos`, which needs only a GitHub sign-in to publish.
 - MCP server: notifications get an empty 202, and the event-stream GET gets a 405. Standard MCP clients can now connect. Checked live on 2027-01-01.
 - MCP and REST calls without a valid key return links to create a key and see prices.
 - README and citation guide rewritten: statements a reader can check instead of superlatives, APA and BibTeX formats, and how to cite a single result.
@@ -65,7 +72,7 @@ All notable changes to the NUMINOS API, MCP server, and this documentation. Date
 ### Removed
 - The workflow that committed `llms-full.txt` directly to `main`. CI now fails if the file is stale.
 
-## [1.1.0] — 2026-12
+## [API 1.1.0] — 2026-12
 
 ### Added
 - HTTP 402 agentic payment protocol: autonomous recharge via `agent-pay`, balance endpoint, payment status reconciliation, auto-recharge with saved Stripe payment methods, 3D Secure support.
@@ -80,7 +87,7 @@ All notable changes to the NUMINOS API, MCP server, and this documentation. Date
 - MCP surface: 46 tools, 38 resources, 5 prompts (protocol 2025-03-26), live-verified 2027-01-01.
 - All 16 traditions computed in the MCP tool `calculate_full_profile`.
 
-## [1.0.0] — 2026
+## [API 1.0.0] — 2026
 
 ### Added
 - 17 REST endpoints covering Western, Chaldean, Kabbalistic, Chinese, Tibetan, Jain, Jyotisha, Abjad, Isopsephy, Agrippan, Katapayadi, Zoroastrian, Vortex, and Mayan traditions plus Timing.

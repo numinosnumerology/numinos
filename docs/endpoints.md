@@ -3,7 +3,7 @@
 All 17 endpoints share one entry point:
 
 ```
-POST https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api
+POST https://www.numinosnumerology.com/api/v1
 X-API-Key: nmk_your_key_here
 Content-Type: application/json
 ```

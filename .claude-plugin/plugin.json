@@ -31,7 +31,7 @@
   "mcpServers": {
     "numinos": {
       "type": "http",
-      "url": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp",
+      "url": "https://www.numinosnumerology.com/mcp",
       "headers": {
         "X-API-Key": "${user_config.api_key}"
       }

@@ -9,9 +9,9 @@ python3 examples/mock-server/server.py --port 5000 --strict
 
 | Live | Mock |
 |---|---|
-| `…/functions/v1/numinos-api` | `http://127.0.0.1:4010/numinos-api` |
-| `…/functions/v1/numinos-mcp` | `http://127.0.0.1:4010/numinos-mcp` |
-| `…/functions/v1/agent-pay` | `http://127.0.0.1:4010/agent-pay` |
+| `https://www.numinosnumerology.com/api/v1` | `http://127.0.0.1:4010/numinos-api` |
+| `https://www.numinosnumerology.com/mcp` | `http://127.0.0.1:4010/numinos-mcp` |
+| `https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/agent-pay` | `http://127.0.0.1:4010/agent-pay` |
 
 ## It does not calculate
 

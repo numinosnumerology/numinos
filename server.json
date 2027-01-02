@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "com.numinosnumerology/mcp",
+  "name": "io.github.numinosnumerology/numinos",
   "title": "NUMINOS Numerology & Astrology",
   "description": "46 numerology and astrology tools across 16 traditions, returned as deterministic JSON.",
   "version": "2.0.0",
@@ -21,7 +21,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-mcp",
+      "url": "https://www.numinosnumerology.com/mcp",
       "headers": [
         {
           "name": "X-API-Key",

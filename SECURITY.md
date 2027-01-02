@@ -8,7 +8,7 @@ Do not open public issues for security problems.
 
 ## Scope
 
-- **In scope:** the public API (`/numinos-api`), MCP server (`/numinos-mcp`), payment endpoints (`/agent-pay`, `/agent-pay/balance`, `/agent-pay/status`), and the discovery files served from numinosnumerology.com.
+- **In scope:** the public API (`/api/v1`), MCP server (`/mcp`), payment endpoints (`/agent-pay`, `/agent-pay/balance`, `/agent-pay/status`), and the discovery files served from numinosnumerology.com.
 - **Out of scope:** the Supabase project infrastructure itself, the consumer web app outside the API surface, and social engineering.
 
 ## Safe harbor

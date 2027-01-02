@@ -20,7 +20,7 @@ Store it in an environment variable and send it in the `X-API-Key` header:
 
 ```bash
 export NUMINOS_API_KEY="your key"
-curl -X POST https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api \
+curl -X POST https://www.numinosnumerology.com/api/v1 \
   -H "Content-Type: application/json" \
   -H "X-API-Key: $NUMINOS_API_KEY" \
   -d '{"endpoint":"life-path","birthDate":"1990-05-15"}'

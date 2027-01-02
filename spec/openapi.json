@@ -1123,7 +1123,7 @@
     "discovery": "https://www.numinosnumerology.com/.well-known/mcp.json",
     "serverCard": "https://www.numinosnumerology.com/.well-known/mcp/server-card.json",
     "transport": "jsonrpc-2.0",
-    "protocol_version": "2025-03-26",
+    "protocol_version": "2025-06-18",
     "tool_count": 46,
     "resource_count": 38,
     "prompt_count": 5

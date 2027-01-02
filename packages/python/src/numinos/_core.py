@@ -16,7 +16,9 @@ import httpx
 from .errors import ACCOUNT_URL, RECHARGE_OPTIONS, NuminosApiError, NuminosValidationError
 
 __version__ = "1.0.0"
-DEFAULT_BASE_URL = "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api"
+DEFAULT_BASE_URL = "https://www.numinosnumerology.com/api/v1"
+#: Payments have their own address: the website does not forward them.
+PAY_URL = "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/agent-pay"
 
 #: Longest wait the SDK does on its own. Longer waits are reported, never slept through.
 MAX_WAIT_SECONDS = 30
@@ -111,6 +113,8 @@ class Core:
         if not self._api_key.startswith("nag_"):
             raise NuminosValidationError(
                 "api_key", "agent payments need an agent key (nag_). Plan keys are billed with the plan.")
+        if self._base_url == DEFAULT_BASE_URL:
+            return PAY_URL + path
         if not self._base_url.endswith("/numinos-api"):
             raise NuminosValidationError("base_url", "must end in /numinos-api to find the payment endpoint")
         return self._base_url[:-len("numinos-api")] + "agent-pay" + path
