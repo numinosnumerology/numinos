@@ -72,7 +72,7 @@ export interface PersonalYearResult {
   breakdown: { birthMonth: number; birthDay: number; currentYear: number };
 }
 
-/** Scans the Life Path and the Birthday. `source` is where the debt was found. */
+/** `source` is where the debt was found: Life Path, Birthday, Soul Urge or Expression. */
 export interface KarmicDebtResult {
   hasKarmicDebt: boolean;
   debts: { number: number; source: string; reducesTo: number }[];

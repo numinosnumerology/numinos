@@ -373,7 +373,7 @@ Content-Type: application/json
 
 Select the calculation with the `endpoint` field in the JSON body. Results are deterministic: the same input always produces the same output. Add `"compact": true` to any request for [shorter field names](compact-mode.md).
 
-> Checked against the live API on 2027-01-01. All 17 endpoints answer with the shapes shown here, which are also in the [OpenAPI file](../spec/openapi.json). Some astrology values are currently wrong: see [known wrong results](verification.md#known-wrong-results) before you use an ascendant, houses, a yoga or a weekday.
+> Checked against the live API on 2027-01-02. All 17 endpoints answer with the shapes shown here, which are also in the [OpenAPI file](../spec/openapi.json). A few values are currently wrong: see [known wrong results](verification.md#known-wrong-results) before you use a panchanga weekday in Asia or Australia, or a name with letters such as Ø.
 
 ---
 
@@ -479,7 +479,7 @@ Response shape: same `{total, reduced, master, breakdown}` structure as `destiny
 
 ## karmic-debt
 
-Detects karmic debt numbers (13, 14, 16, 19) in the Life Path and Birthday positions.
+Detects karmic debt numbers (13, 14, 16, 19) in the Life Path, Birthday, Soul Urge and Expression (Destiny).
 
 ```json
 {"endpoint": "karmic-debt", "birthDate": "1990-05-15", "fullName": "Ada Lovelace"}
@@ -490,14 +490,14 @@ Detects karmic debt numbers (13, 14, 16, 19) in the Life Path and Birthday posit
   "endpoint": "karmic-debt",
   "input": {"birthDate": "1990-05-15", "fullName": "Ada Lovelace"},
   "result": {
-    "hasKarmicDebt": false,
-    "debts": [],
+    "hasKarmicDebt": true,
+    "debts": [{"number": 19, "source": "Soul Urge", "reducesTo": 1}],
     "lifePath": 3
   }
 }
 ```
 
-Each debt has the form `{"number": 13, "source": "Birthday", "reducesTo": 4}`. `source` is `Life Path` or `Birthday`.
+`source` is `Life Path`, `Birthday`, `Soul Urge` or `Expression`. The Personality number is not checked. Here the vowels a, a, o, e, a, e add up to 19.
 
 ## master-numbers
 
@@ -651,9 +651,9 @@ Planetary positions for a birth moment. Requires date, time, and coordinates.
 
 (Shortened to three decimals.) `nodes` has `mean` and `true`, each with `rahu` and `ketu`. `houses.cusps` holds 12 sidereal longitudes.
 
-**Always send `birthTimezone`.** The API reads the birth time as UTC when the zone is missing or not recognised, which moves the whole chart. Both SDKs require it and refuse unknown names.
+**Always send `birthTimezone`.** The API reads the birth time as UTC when the zone is missing, which moves the whole chart, and refuses unknown names. Both SDKs require it.
 
-> **Known issue:** `houses.ascendant` is 180 degrees off, and so is every house. `placidus` returns equal houses. Planet positions are right. Details: [verification](verification.md#known-wrong-results).
+`placidus` does not exist inside the polar circles: the API answers 400 `placidus_undefined_polar`. `distanceAu` of the Sun is currently always 1.
 
 Options: `ayanamsaName` (`lahiri` | `raman` | `krishnamurti`, default `lahiri`), `houseSystem` (`whole_sign` | `placidus`, default `whole_sign`), `nodeType` (`mean` | `true`).
 
@@ -676,7 +676,9 @@ Vedic calendar elements for a birth moment: Vara (weekday lord), Tithi, Nakshatr
 
 `hora` is `null` at night. Sun times, `hora` and the four periods are `null` on days when the sun does not rise or set.
 
-> **Known issues:** `yoga` and `yamaganda` are wrong on every date, and `vara` is taken from the UTC day. Details: [verification](verification.md#known-wrong-results).
+`vara` starts at sunrise, so a birth at 03:00 belongs to the day before.
+
+> **Known issue:** in most of Asia and Australia, `vara`, `rahu`, `yamaganda` and `gulika` are those of the day before. Births at night get the sun times of another day. Details: [verification](verification.md#known-wrong-results).
 
 ## chart-d1
 
@@ -700,8 +702,6 @@ Vedic D1 (Rasi) birth chart: the ascendant, each body with its sign, house, naks
 ```
 
 `nakshatra` starts at 0. `houseOccupancy` lists the bodies under the keys `"1"` to `"12"`.
-
-> **Known issue:** the ascendant and every `house` are wrong by 180 degrees. Signs, degrees and nakshatras of the planets are right. Details: [verification](verification.md#known-wrong-results).
 
 ---
 
@@ -1167,11 +1167,11 @@ Over REST, little. Measured live on 2027-01-01 (minified JSON, `o200k_base` toke
 
 Common words such as `reduced` are already one token, so a shorter name rarely helps.
 
-Over MCP, more, but for another reason. Full MCP answers are indented for reading and compact ones are not, so nearly all of the saving is white space:
+Over MCP, more, but for another reason. Full MCP answers are indented for reading and compact ones are not, so nearly all of the saving is white space (measured on 2027-01-02):
 
 | MCP tool | Full | Compact | Saved |
 |---|---:|---:|---:|
-| `calculate_full_profile` | 13,502 | 7,634 | 43% |
+| `calculate_full_profile` | 13,716 | 7,815 | 43% |
 | `calculate_ephemeris` | 2,309 | 1,631 | 29% |
 | `calculate_western` | 723 | 360 | 50% |
 | `calculate_life_path` | 73 | 44 | 40% |
@@ -1463,7 +1463,9 @@ Wood, Fire, Earth, Metal, Water — balanced across the pillars to reveal domina
 
 Returns the `counts` per digit and the `grid`, with `present` for each cell. Missing numbers, elements, the animal year and the Kua number come from the MCP tool `calculate_chinese`, which starts the Chinese year on 4 February.
 
-> **Known issue:** the Kua number is wrong, and the tool does not ask for the gender it depends on. Details: [verification](../verification.md#known-wrong-results).
+The Kua number depends on gender. Send `gender` (`male` or `female`) to get it; without it, the number is left out.
+
+> **Known issue:** the Kua number is wrong for births before 4 February. Details: [verification](../verification.md#known-wrong-results).
 
 MCP tools: `calculate_chinese`.
 
@@ -1600,7 +1602,9 @@ MCP tools: `calculate_jyotisha`, `calculate_ephemeris`, `calculate_panchanga`, `
 
 Always send `birthTimezone`: without it the time is read as UTC.
 
-> **Known issues:** the ascendant and houses are 180 degrees off, the yoga, yamaganda and weekday of the panchanga are wrong, and dasha periods ignore the balance at birth. Planet positions, tithi and nakshatra are right. Details: [verification](../verification.md#known-wrong-results).
+The first dasha period is shortened by the part of the nakshatra the Moon had already crossed at birth. `calculate_jyotisha` takes no birth time and assumes midnight UTC, which it says in `dashaNote`.
+
+> **Known issue:** in most of Asia and Australia, the weekday of the panchanga and the periods that depend on it are those of the day before. Details: [verification](../verification.md#known-wrong-results).
 
 ## docs/traditions/kabbalistic.md
 
@@ -1715,8 +1719,6 @@ MCP tool `calculate_mayan`:
 
 Returns the Tzolkin, Haab and Long Count. REST has no endpoint for this tradition.
 
-> **Known issue:** the Tzolkin day is wrong for every date. For 2012-12-21 the tool returns 13 Imix; the right answer is 4 Ahau. The Haab and Long Count are right. Details: [verification](../verification.md#known-wrong-results).
-
 ## docs/traditions/runic.md
 
 # Runic Numerology (Elder Futhark)
@@ -1763,8 +1765,6 @@ MCP tool `calculate_runic`:
 ```
 
 Returns one rune per letter with its position, and the total. REST has no endpoint for this tradition.
-
-> **Known issue:** T, D, E and O map to the wrong runes, and "th" and "ng" are not read as one rune. Details: [verification](../verification.md#known-wrong-results).
 
 ## docs/traditions/synthesis.md
 
@@ -1859,8 +1859,6 @@ A cross-tradition layer on top of the 16 traditions: cycles within cycles that t
 
 MCP tools: `get_personal_timing`, `calculate_personal_year`, `calculate_pinnacles`.
 
-> **Known issues:** the MCP tools reduce the birth day differently from REST, so some Personal Years differ (4 instead of 22 for the example above). The dasha periods ignore how much of the first period had passed at birth. Details: [verification](../verification.md#known-wrong-results).
-
 ## docs/traditions/vortex.md
 
 # Vortex Mathematics
@@ -1938,7 +1936,7 @@ The dominant modern numerological system, assigning values 1–9 to letters base
 - **Birthday** — the day of birth reduced (11 and 22 preserved).
 - **Personal Year** — birth month + birth day + current year, reduced. Runs year-to-year, not birthday-to-birthday.
 - **Pinnacles & Challenges** — four life phases derived from month/day/year, with age windows pegged to the Life Path.
-- **Karmic Debt** — 13, 14, 16, 19 appearing as intermediates signal lessons carried forward.
+- **Karmic Debt** — 13, 14, 16, 19 before the last reduction of the Life Path, Birthday, Soul Urge or Expression signal lessons carried forward.
 - **Master Numbers** — 11 (intuition), 22 (master builder), 33 (master teacher), 44 (foundation) halt reduction.
 
 ## API endpoints

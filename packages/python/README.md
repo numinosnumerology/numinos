@@ -49,7 +49,7 @@ chart = client.chart_d1(
 )
 ```
 
-Some astrology results are currently wrong, including the ascendant and houses. Read [known wrong results](https://github.com/numinosnumerology/numinos/blob/main/docs/verification.md) first.
+A few results are currently wrong, such as the panchanga weekday in Asia and Australia. Read [known wrong results](https://github.com/numinosnumerology/numinos/blob/main/docs/verification.md) first.
 
 
 ## Typed, and the connection is reused

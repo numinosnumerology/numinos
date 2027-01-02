@@ -27,5 +27,3 @@ MCP tool `calculate_mayan`:
 ```
 
 Returns the Tzolkin, Haab and Long Count. REST has no endpoint for this tradition.
-
-> **Known issue:** the Tzolkin day is wrong for every date. For 2012-12-21 the tool returns 13 Imix; the right answer is 4 Ahau. The Haab and Long Count are right. Details: [verification](../verification.md#known-wrong-results).

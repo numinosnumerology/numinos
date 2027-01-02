@@ -10,7 +10,7 @@ Content-Type: application/json
 
 Select the calculation with the `endpoint` field in the JSON body. Results are deterministic: the same input always produces the same output. Add `"compact": true` to any request for [shorter field names](compact-mode.md).
 
-> Checked against the live API on 2027-01-01. All 17 endpoints answer with the shapes shown here, which are also in the [OpenAPI file](../spec/openapi.json). Some astrology values are currently wrong: see [known wrong results](verification.md#known-wrong-results) before you use an ascendant, houses, a yoga or a weekday.
+> Checked against the live API on 2027-01-02. All 17 endpoints answer with the shapes shown here, which are also in the [OpenAPI file](../spec/openapi.json). A few values are currently wrong: see [known wrong results](verification.md#known-wrong-results) before you use a panchanga weekday in Asia or Australia, or a name with letters such as Ø.
 
 ---
 
@@ -116,7 +116,7 @@ Response shape: same `{total, reduced, master, breakdown}` structure as `destiny
 
 ## karmic-debt
 
-Detects karmic debt numbers (13, 14, 16, 19) in the Life Path and Birthday positions.
+Detects karmic debt numbers (13, 14, 16, 19) in the Life Path, Birthday, Soul Urge and Expression (Destiny).
 
 ```json
 {"endpoint": "karmic-debt", "birthDate": "1990-05-15", "fullName": "Ada Lovelace"}
@@ -127,14 +127,14 @@ Detects karmic debt numbers (13, 14, 16, 19) in the Life Path and Birthday posit
   "endpoint": "karmic-debt",
   "input": {"birthDate": "1990-05-15", "fullName": "Ada Lovelace"},
   "result": {
-    "hasKarmicDebt": false,
-    "debts": [],
+    "hasKarmicDebt": true,
+    "debts": [{"number": 19, "source": "Soul Urge", "reducesTo": 1}],
     "lifePath": 3
   }
 }
 ```
 
-Each debt has the form `{"number": 13, "source": "Birthday", "reducesTo": 4}`. `source` is `Life Path` or `Birthday`.
+`source` is `Life Path`, `Birthday`, `Soul Urge` or `Expression`. The Personality number is not checked. Here the vowels a, a, o, e, a, e add up to 19.
 
 ## master-numbers
 
@@ -288,9 +288,9 @@ Planetary positions for a birth moment. Requires date, time, and coordinates.
 
 (Shortened to three decimals.) `nodes` has `mean` and `true`, each with `rahu` and `ketu`. `houses.cusps` holds 12 sidereal longitudes.
 
-**Always send `birthTimezone`.** The API reads the birth time as UTC when the zone is missing or not recognised, which moves the whole chart. Both SDKs require it and refuse unknown names.
+**Always send `birthTimezone`.** The API reads the birth time as UTC when the zone is missing, which moves the whole chart, and refuses unknown names. Both SDKs require it.
 
-> **Known issue:** `houses.ascendant` is 180 degrees off, and so is every house. `placidus` returns equal houses. Planet positions are right. Details: [verification](verification.md#known-wrong-results).
+`placidus` does not exist inside the polar circles: the API answers 400 `placidus_undefined_polar`. `distanceAu` of the Sun is currently always 1.
 
 Options: `ayanamsaName` (`lahiri` | `raman` | `krishnamurti`, default `lahiri`), `houseSystem` (`whole_sign` | `placidus`, default `whole_sign`), `nodeType` (`mean` | `true`).
 
@@ -313,7 +313,9 @@ Vedic calendar elements for a birth moment: Vara (weekday lord), Tithi, Nakshatr
 
 `hora` is `null` at night. Sun times, `hora` and the four periods are `null` on days when the sun does not rise or set.
 
-> **Known issues:** `yoga` and `yamaganda` are wrong on every date, and `vara` is taken from the UTC day. Details: [verification](verification.md#known-wrong-results).
+`vara` starts at sunrise, so a birth at 03:00 belongs to the day before.
+
+> **Known issue:** in most of Asia and Australia, `vara`, `rahu`, `yamaganda` and `gulika` are those of the day before. Births at night get the sun times of another day. Details: [verification](verification.md#known-wrong-results).
 
 ## chart-d1
 
@@ -337,8 +339,6 @@ Vedic D1 (Rasi) birth chart: the ascendant, each body with its sign, house, naks
 ```
 
 `nakshatra` starts at 0. `houseOccupancy` lists the bodies under the keys `"1"` to `"12"`.
-
-> **Known issue:** the ascendant and every `house` are wrong by 180 degrees. Signs, degrees and nakshatras of the planets are right. Details: [verification](verification.md#known-wrong-results).
 
 ---
 

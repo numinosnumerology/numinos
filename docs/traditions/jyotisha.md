@@ -40,4 +40,6 @@ MCP tools: `calculate_jyotisha`, `calculate_ephemeris`, `calculate_panchanga`, `
 
 Always send `birthTimezone`: without it the time is read as UTC.
 
-> **Known issues:** the ascendant and houses are 180 degrees off, the yoga, yamaganda and weekday of the panchanga are wrong, and dasha periods ignore the balance at birth. Planet positions, tithi and nakshatra are right. Details: [verification](../verification.md#known-wrong-results).
+The first dasha period is shortened by the part of the nakshatra the Moon had already crossed at birth. `calculate_jyotisha` takes no birth time and assumes midnight UTC, which it says in `dashaNote`.
+
+> **Known issue:** in most of Asia and Australia, the weekday of the panchanga and the periods that depend on it are those of the day before. Details: [verification](../verification.md#known-wrong-results).

@@ -66,11 +66,11 @@ Over REST, little. Measured live on 2027-01-01 (minified JSON, `o200k_base` toke
 
 Common words such as `reduced` are already one token, so a shorter name rarely helps.
 
-Over MCP, more, but for another reason. Full MCP answers are indented for reading and compact ones are not, so nearly all of the saving is white space:
+Over MCP, more, but for another reason. Full MCP answers are indented for reading and compact ones are not, so nearly all of the saving is white space (measured on 2027-01-02):
 
 | MCP tool | Full | Compact | Saved |
 |---|---:|---:|---:|
-| `calculate_full_profile` | 13,502 | 7,634 | 43% |
+| `calculate_full_profile` | 13,716 | 7,815 | 43% |
 | `calculate_ephemeris` | 2,309 | 1,631 | 29% |
 | `calculate_western` | 723 | 360 | 50% |
 | `calculate_life_path` | 73 | 44 | 40% |

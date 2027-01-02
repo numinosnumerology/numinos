@@ -53,7 +53,7 @@ class PersonalYearResult(TypedDict):
 
 class KarmicDebt(TypedDict):
     number: int
-    #: Where the debt was found: the Life Path or the Birthday.
+    #: Where the debt was found: Life Path, Birthday, Soul Urge or Expression.
     source: str
     reducesTo: int
 

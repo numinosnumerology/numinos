@@ -42,5 +42,3 @@ MCP tool `calculate_runic`:
 ```
 
 Returns one rune per letter with its position, and the total. REST has no endpoint for this tradition.
-
-> **Known issue:** T, D, E and O map to the wrong runes, and "th" and "ng" are not read as one rune. Details: [verification](../verification.md#known-wrong-results).

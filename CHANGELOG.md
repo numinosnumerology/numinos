@@ -6,7 +6,7 @@ All notable changes to the NUMINOS API, MCP server, and this documentation. Date
 
 ### SDKs
 - Results are typed for all 17 endpoints, in TypeScript and Python (`py.typed`), and the types are tested against recorded live answers.
-- `birthTimezone` is required for `ephemeris`, `panchanga` and `chart-d1`, and unknown zones are refused. The API would silently read the time as UTC.
+- `birthTimezone` is required for `ephemeris`, `panchanga` and `chart-d1`, and unknown zones are refused. The API reads a time without a zone as UTC.
 - Unknown options, impossible dates and empty names are refused before a request is sent.
 - Retries reuse one `Idempotency-Key`. A recharge whose answer was lost is never repeated on its own: the error carries the key to use.
 - Timeouts cover the whole answer, including the body. Redirects are refused, and keys are removed from error messages.
@@ -15,6 +15,8 @@ All notable changes to the NUMINOS API, MCP server, and this documentation. Date
 - A release is refused until every benchmark has passed against the live API.
 
 ### Changed
+- `karmic-debt` also finds debts in the Soul Urge and the Expression number, over REST and MCP. Some people without a debt before now have one: Ada Lovelace, born 1990-05-15, has 19 in the Soul Urge.
+- MCP `calculate_chinese` takes `gender` for the Kua number and leaves the number out without it.
 - Compact mode: the "40–52% fewer tokens" claim is replaced by measurements. REST saves 0–8%. MCP saves 29–50%, nearly all of it white space. See `docs/compact-mode.md`.
 - The recharge examples buy at most one recharge per run.
 - The 5 free calls are counted per account and shared across its agent keys.
@@ -27,6 +29,8 @@ All notable changes to the NUMINOS API, MCP server, and this documentation. Date
 - Package descriptions and keywords use the terms developers search for.
 
 ### Fixed
+- API and MCP, checked live on 2027-01-02: the ascendant and houses, Placidus cusps, yoga, yamaganda, the Mayan Tzolkin, runes, the dasha balance, the MCP Personal Year, and Hebrew `digitalRoot`.
+- API and MCP refuse impossible dates, unknown time zones and options, local times skipped by daylight saving, and names that mix Latin and Cyrillic letters. MCP tool errors are answers with `isError`, not HTTP errors.
 - Letter and value tables for abjad, isopsephy, katapayadi and the Elder Futhark, and the Zoroastrian day names.
 - Worked examples in `docs/endpoints.md`, checked against the live API. Personal Year keeps master numbers (22 in the example).
 - Golden vectors with wrong expected values.
@@ -38,7 +42,7 @@ All notable changes to the NUMINOS API, MCP server, and this documentation. Date
 - `server.json` and `context7.json` now match their published schemas.
 
 ### Added
-- First recorded live run, on 2027-01-01: 40 of 53 benchmarks pass. The other 13 are wrong answers from the API, listed in `docs/verification.md`. No package is released until they pass.
+- Recorded live runs: 60 of 64 benchmarks pass on 2027-01-02, after 40 of 53 the day before. The other 4 are wrong answers from the API, listed in `docs/verification.md`. No package is released until they pass.
 - `benchmarks/check_parity.py` compares REST with MCP for the same input.
 - Result schemas for every endpoint in `spec/openapi.json`.
 - `docs/data-handling.md`, and benchmarks for accents, apostrophes, compact mode, year boundaries and astronomy.

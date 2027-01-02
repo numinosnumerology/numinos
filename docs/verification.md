@@ -1,8 +1,8 @@
 # Verification
 
-What was checked against the live API (version 1.1.0) on 2027-01-01, and what is wrong at the moment.
+What was checked against the live API (version 1.1.0) on 2027-01-02, and what is wrong at the moment.
 
-**40 of 53 benchmarks pass.** The other 13 are wrong answers from the API, explained below. No SDK version is published until all pass.
+**60 of 64 benchmarks pass.** The other 4 are wrong answers from the API, explained below. No SDK version is published until all pass. REST and MCP give the same answer in all 40 comparisons of `check_parity.py`.
 
 ## What is right
 
@@ -10,11 +10,17 @@ What was checked against the live API (version 1.1.0) on 2027-01-01, and what is
 |---|---|
 | Response shapes of all 17 endpoints | Match both SDKs and the OpenAPI file |
 | Core numbers, Chaldean, Lo Shu, vortex, pinnacles | Match, except for the cases below |
+| Ascendant and Placidus cusps | Within 0.11° of Swiss Ephemeris on 30 charts, and within 0.05° for births since 1975 |
 | Planet positions, Sun to Pluto | Within 0.005° of Swiss Ephemeris |
 | Midheaven, lunar nodes, Lahiri ayanamsa | Match Swiss Ephemeris |
 | Daylight saving time at the birth place | Right, when `birthTimezone` is sent |
-| Tithi, nakshatra, karana, sunrise, sunset | Right (sunrise within 15 seconds) |
-| Mayan Long Count and Haab | Right |
+| Tithi, nakshatra, yoga, karana | Right |
+| Sunrise and sunset of a daytime birth | Within 15 seconds |
+| Mayan Tzolkin, Haab and Long Count | Right |
+| Runes, including "th" and "ng" | Right |
+| Dasha balance at birth | Right. Without a birth time it assumes midnight UTC and says so |
+| Kua number, births from 4 February on | Right, when `gender` is sent |
+| Impossible dates and unknown time zones | Refused |
 
 ## Known wrong results
 
@@ -22,24 +28,18 @@ Do not rely on these until this page says otherwise.
 
 | Where | What is wrong | Example | Right answer |
 |---|---|---|---|
-| `ephemeris`, `chart-d1` | Ascendant is 180° off, so all houses are wrong | 1815-12-10 12:00 UTC, 51.88 N 0.42 E: Leo 132.3° | Aquarius 312.3° |
-| `ephemeris`, `chart-d1` | `placidus` returns equal houses | Cusps exactly 30° apart | Unequal cusps |
-| `panchanga` | Yoga is 3 or 4 places too far | 2026-03-01 noon, Delhi: Shula | Shobhana |
-| `panchanga` | Yamaganda is one eighth of the day early | Sunday: 4th part | 5th part |
-| `panchanga` | Weekday and periods use the UTC day | 2026-06-04 21:00, New York: Friday | Thursday |
-| MCP `calculate_mayan` | Tzolkin day, every date | 2012-12-21: 13 Imix | 4 Ahau |
-| MCP `calculate_chinese` | Kua number, and no gender input | 1990: 9 | 1 (male), 8 (female) |
-| MCP `calculate_jyotisha` | Dasha ignores the balance at birth | 1985-12-22: first period 7 years | 2.6 years |
-| MCP `calculate_runic` | T, D, E, O, "th" and "ng" | T: Thurisaz (3) | Tiwaz (17) |
-| MCP `calculate_personal_year` | Differs from REST for some dates | 1990-05-15 in 2027: 4 | 22 |
-| MCP `detect_karmic_debt` | Misses some debts that REST finds | 1975-04-13: none | 13 |
-| Name endpoints | Letters such as Ø and Æ are dropped | Øystein: 11 | 8 |
-| `gematria` | `digitalRoot` is 0 for Hebrew | שלום: 0 | 7 |
+| `panchanga` | Weekday, rahu, yamaganda and gulika are one day early where the sun rises before midnight UTC: most of Asia and Australia | 2026-06-04 09:00, Bangkok: Wednesday | Thursday |
+| `panchanga` | Births at night get the sun times of another day, and `hora` is `null` | 2026-03-04 22:00, Delhi: sunrise of 5 March | 4 March |
+| MCP `calculate_chinese` | Kua number of births before 4 February | 1990-01-15, male: 3 | 2 |
+| Name endpoints | Letters such as Ø, Æ, ß, Ł and Þ are dropped | Øystein: 11 | 8 |
+| Name endpoints | A name without Latin letters gives 0 | Иван: 0 | An error |
+| `gematria` | Arabic and Greek text gives 0, and so does Hebrew over MCP | σοφια: 0 | Use `calculate_abjad` or `calculate_isopsephy` |
+| `ephemeris` | `distanceAu` of the Sun is always 1 | 1990-05-15: 1 | 1.011 |
 
 ## Input the API accepts but should refuse
 
-- Days that do not exist, such as 1990-02-31. Both SDKs refuse them.
-- A missing or unknown `birthTimezone`, which is read as UTC. Both SDKs refuse it.
+- A missing `birthTimezone`, which is read as UTC. Both SDKs refuse it.
+- Over MCP, a latitude beyond 90 degrees. Both SDKs and the REST API refuse it.
 
 ## Not checked
 

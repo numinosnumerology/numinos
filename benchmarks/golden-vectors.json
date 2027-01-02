@@ -1,6 +1,6 @@
 {
   "suite": "numinos-deterministic-edge-cases",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Deterministic edge-case suite for the NUMINOS API. Each vector pairs an API request with the exact expected fields. verified:true means the live API returned these values on the recorded run. verified:false means it did not (see knownIssue), and no package can be released until it does.",
   "rules": [
     "expected objects are partial: run_eval.py compares only the listed paths",
@@ -155,10 +155,15 @@
             "number": 13,
             "source": "Birthday",
             "reducesTo": 4
+          },
+          {
+            "number": 16,
+            "source": "Soul Urge",
+            "reducesTo": 7
           }
         ]
       },
-      "note": "Born on the 13th.",
+      "note": "Born on the 13th, and the vowels e, e, o add up to 16.",
       "verified": true
     },
     {
@@ -166,12 +171,13 @@
       "endpoint": "karmic-debt",
       "params": {
         "birthDate": "1990-05-15",
-        "fullName": "Ada Lovelace"
+        "fullName": "Peter Jones"
       },
       "expected": {
         "result.debts": []
       },
-      "verified": true
+      "verified": true,
+      "note": "No 13, 14, 16 or 19 in the day, the Life Path, the Soul Urge (28 before reducing) or the Expression (46)."
     },
     {
       "id": "master-numbers-scope",
@@ -310,8 +316,7 @@
         "result.ascendant.sign": "Aquarius"
       },
       "note": "Sidereal (Lahiri) ascendant is about 12 degrees Aquarius.",
-      "verified": false,
-      "knownIssue": "The live API returns the Descendant: every ascendant is 180 degrees off, and so are the houses."
+      "verified": true
     },
     {
       "id": "life-path-year-end",
@@ -442,6 +447,44 @@
       "verified": true
     },
     {
+      "id": "karmic-debt-soul-urge",
+      "endpoint": "karmic-debt",
+      "params": {
+        "birthDate": "1990-05-15",
+        "fullName": "Ada Lovelace"
+      },
+      "expected": {
+        "result.debts": [
+          {
+            "number": 19,
+            "source": "Soul Urge",
+            "reducesTo": 1
+          }
+        ]
+      },
+      "note": "The vowels a, a, o, e, a, e add up to 19.",
+      "verified": true
+    },
+    {
+      "id": "karmic-debt-expression",
+      "endpoint": "karmic-debt",
+      "params": {
+        "birthDate": "1990-05-15",
+        "fullName": "Al Co"
+      },
+      "expected": {
+        "result.debts": [
+          {
+            "number": 13,
+            "source": "Expression",
+            "reducesTo": 4
+          }
+        ]
+      },
+      "note": "1 + 3 + 3 + 6 = 13.",
+      "verified": true
+    },
+    {
       "id": "master-numbers-44",
       "endpoint": "master-numbers",
       "params": {
@@ -481,9 +524,8 @@
         "result.hebrew.total": 376,
         "result.digitalRoot": 7
       },
-      "knownIssue": "hebrew.total is right, digitalRoot is 0.",
       "note": "300 + 30 + 6 + 40 = 376 -> 16 -> 7.",
-      "verified": false
+      "verified": true
     },
     {
       "id": "destiny-letter-o-slash",
@@ -508,7 +550,8 @@
       "expected": {},
       "expectedStatus": 400,
       "note": "The Pythagorean table has no value for these letters, so a number would be invented.",
-      "verified": true
+      "verified": false,
+      "knownIssue": "The live API returns 0 instead of an error."
     },
     {
       "id": "error-400-impossible-date",
@@ -518,8 +561,7 @@
       },
       "expected": {},
       "expectedStatus": 400,
-      "knownIssue": "The live API returns a Life Path for a day that does not exist. Both SDKs refuse it before sending.",
-      "verified": false
+      "verified": true
     },
     {
       "id": "error-400-unknown-timezone",
@@ -533,8 +575,7 @@
       },
       "expected": {},
       "expectedStatus": 400,
-      "knownIssue": "The live API silently uses UTC instead. Both SDKs refuse it before sending.",
-      "verified": false
+      "verified": true
     },
     {
       "id": "ephemeris-new-york-dst-positions",
@@ -611,9 +652,8 @@
           0.1
         ]
       },
-      "knownIssue": "The live API returns the Descendant: every ascendant is 180 degrees off, and so are the houses.",
       "note": "Independent value from Swiss Ephemeris, sidereal (Lahiri).",
-      "verified": false
+      "verified": true
     },
     {
       "id": "ephemeris-sydney-positions",
@@ -690,9 +730,73 @@
           0.1
         ]
       },
-      "knownIssue": "The live API returns the Descendant: every ascendant is 180 degrees off, and so are the houses.",
       "note": "Independent value from Swiss Ephemeris, sidereal (Lahiri).",
-      "verified": false
+      "verified": true
+    },
+    {
+      "id": "ephemeris-placidus-cusps",
+      "endpoint": "ephemeris",
+      "params": {
+        "birthDate": "1990-05-15",
+        "birthTime": "12:00",
+        "birthLatitude": 40,
+        "birthLongitude": 0,
+        "birthTimezone": "UTC",
+        "houseSystem": "placidus"
+      },
+      "expected": {},
+      "expectedNear": {
+        "result.houses.cusps.0": [
+          126.8,
+          0.1
+        ],
+        "result.houses.cusps.1": [
+          150.1,
+          0.1
+        ],
+        "result.houses.cusps.2": [
+          178.5,
+          0.1
+        ],
+        "result.houses.cusps.3": [
+          211.6,
+          0.1
+        ],
+        "result.houses.cusps.4": [
+          246.3,
+          0.1
+        ],
+        "result.houses.cusps.5": [
+          278.6,
+          0.1
+        ],
+        "result.houses.cusps.6": [
+          306.8,
+          0.1
+        ],
+        "result.houses.cusps.7": [
+          330.1,
+          0.1
+        ],
+        "result.houses.cusps.8": [
+          358.5,
+          0.1
+        ],
+        "result.houses.cusps.9": [
+          31.6,
+          0.1
+        ],
+        "result.houses.cusps.10": [
+          66.3,
+          0.1
+        ],
+        "result.houses.cusps.11": [
+          98.6,
+          0.1
+        ]
+      },
+      "note": "Independent values from Swiss Ephemeris, sidereal (Lahiri).",
+      "verified": true
     },
     {
       "id": "panchanga-elements",
@@ -726,8 +830,7 @@
         "result.yoga.name": "Shobhana"
       },
       "note": "Sidereal longitudes of Sun and Moon add up to 65.1 degrees, the 5th yoga. Checked with Swiss Ephemeris.",
-      "knownIssue": "The live API returns a yoga three or four places too far (Shula here), as if tropical longitudes were added.",
-      "verified": false
+      "verified": true
     },
     {
       "id": "panchanga-weekday-is-local",
@@ -743,8 +846,40 @@
         "result.vara.name": "Thursday"
       },
       "note": "2026-06-04 is a Thursday in New York, also at 21:00 when it is already Friday in UTC.",
-      "knownIssue": "The live API returns Friday: it takes the weekday in UTC.",
+      "verified": true
+    },
+    {
+      "id": "panchanga-weekday-bangkok",
+      "endpoint": "panchanga",
+      "params": {
+        "birthDate": "2026-06-04",
+        "birthTime": "09:00",
+        "birthLatitude": 13.7563,
+        "birthLongitude": 100.5018,
+        "birthTimezone": "Asia/Bangkok"
+      },
+      "expected": {
+        "result.vara.name": "Thursday"
+      },
+      "note": "2026-06-04 is a Thursday. The sun rises at 05:50 in Bangkok, which is 22:50 UTC on the 3rd.",
+      "knownIssue": "The live API returns Wednesday: it takes the weekday from the UTC date of the sunrise, which is the day before.",
       "verified": false
+    },
+    {
+      "id": "panchanga-weekday-before-sunrise",
+      "endpoint": "panchanga",
+      "params": {
+        "birthDate": "2026-06-04",
+        "birthTime": "03:00",
+        "birthLatitude": 40.7128,
+        "birthLongitude": -74.006,
+        "birthTimezone": "America/New_York"
+      },
+      "expected": {
+        "result.vara.name": "Wednesday"
+      },
+      "note": "The Vedic day starts at sunrise, so 03:00 on Thursday still belongs to Wednesday.",
+      "verified": true
     },
     {
       "id": "mcp-life-path",
@@ -769,8 +904,7 @@
         "result": 22
       },
       "note": "Same rule and answer as personal-year-explicit-target.",
-      "knownIssue": "MCP returns 4: it adds the birth day 15 instead of its reduced value 6.",
-      "verified": false
+      "verified": true
     },
     {
       "id": "mcp-karmic-debt",
@@ -783,8 +917,7 @@
         "result.hasKarmicDebt": true
       },
       "note": "Born on the 13th, as in karmic-debt-13-present.",
-      "knownIssue": "MCP returns no debt where REST finds 13.",
-      "verified": false
+      "verified": true
     },
     {
       "id": "mcp-mayan-long-count",
@@ -809,8 +942,91 @@
         "result.tzolkin.display": "4 Ahau"
       },
       "note": "2012-12-21 is 13.0.0.0.0 4 Ahau 3 Kankin.",
-      "knownIssue": "MCP returns 13 Imix. The Long Count and Haab are right.",
+      "verified": true
+    },
+    {
+      "id": "mcp-kua-male",
+      "tool": "calculate_chinese",
+      "params": {
+        "birthDate": "1990-05-15",
+        "gender": "male"
+      },
+      "expected": {
+        "result.kua.kua": 1
+      },
+      "note": "11 - 1 = 10 -> 1, with 1990 -> 1.",
+      "verified": true
+    },
+    {
+      "id": "mcp-kua-female",
+      "tool": "calculate_chinese",
+      "params": {
+        "birthDate": "1990-05-15",
+        "gender": "female"
+      },
+      "expected": {
+        "result.kua.kua": 8
+      },
+      "note": "4 + 1 = 5, and 5 becomes 8 for women.",
+      "verified": true
+    },
+    {
+      "id": "mcp-kua-before-4-february",
+      "tool": "calculate_chinese",
+      "params": {
+        "birthDate": "1990-01-15",
+        "gender": "male"
+      },
+      "expected": {
+        "result.kua.kua": 2
+      },
+      "note": "Chinese year 1989 -> 9, and 11 - 9 = 2.",
+      "knownIssue": "MCP returns 3: it uses 1988, so the year is taken back twice.",
       "verified": false
+    },
+    {
+      "id": "mcp-runic-single-and-double-letters",
+      "tool": "calculate_runic",
+      "params": {
+        "text": "Thing"
+      },
+      "expected": {
+        "result.breakdown.0.name": "Thurisaz",
+        "result.breakdown.1.name": "Isa",
+        "result.breakdown.2.name": "Ingwaz"
+      },
+      "note": "th and ng are one rune each.",
+      "verified": true
+    },
+    {
+      "id": "mcp-runic-tiwaz",
+      "tool": "calculate_runic",
+      "params": {
+        "text": "T"
+      },
+      "expected": {
+        "result.breakdown.0.name": "Tiwaz",
+        "result.breakdown.0.value": 17
+      },
+      "verified": true
+    },
+    {
+      "id": "mcp-dasha-balance",
+      "tool": "calculate_jyotisha",
+      "params": {
+        "birthDate": "1985-12-22"
+      },
+      "expected": {
+        "result.dasha.0.planet": "Ketu"
+      },
+      "expectedNear": {
+        "result.dasha.0.duration": [
+          2.57,
+          0.05
+        ]
+      },
+      "note": "The Moon had crossed 63% of Ashwini, so 37% of the 7 years of Ketu remain.",
+      "verified": true
     },
     {
       "id": "mcp-error-impossible-date",
@@ -821,13 +1037,12 @@
       "expectedStatus": 400,
       "expected": {},
       "note": "A tool error the model can read, not a failed connection.",
-      "knownIssue": "MCP answers HTTP 500.",
-      "verified": false
+      "verified": true
     }
   ],
   "meta_last_live_run": {
-    "date": "2027-01-01",
-    "passed": 40,
-    "failed": 13
+    "date": "2027-01-02",
+    "passed": 60,
+    "failed": 4
   }
 }

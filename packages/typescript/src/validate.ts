@@ -55,7 +55,7 @@ const timezone: Check = (field, value) => {
   try {
     new Intl.DateTimeFormat('en', { timeZone: value });
   } catch {
-    // The API would silently read the time as UTC.
+    // The API refuses it too; this saves the request.
     fail(field, 'is not a known time zone. Use an IANA name such as America/New_York');
   }
 };

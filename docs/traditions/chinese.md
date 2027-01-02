@@ -36,6 +36,8 @@ Wood, Fire, Earth, Metal, Water — balanced across the pillars to reveal domina
 
 Returns the `counts` per digit and the `grid`, with `present` for each cell. Missing numbers, elements, the animal year and the Kua number come from the MCP tool `calculate_chinese`, which starts the Chinese year on 4 February.
 
-> **Known issue:** the Kua number is wrong, and the tool does not ask for the gender it depends on. Details: [verification](../verification.md#known-wrong-results).
+The Kua number depends on gender. Send `gender` (`male` or `female`) to get it; without it, the number is left out.
+
+> **Known issue:** the Kua number is wrong for births before 4 February. Details: [verification](../verification.md#known-wrong-results).
 
 MCP tools: `calculate_chinese`.

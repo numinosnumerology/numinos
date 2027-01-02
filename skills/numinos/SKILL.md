@@ -48,7 +48,7 @@ Response: `{ "result": { ...structured JSON... } }`. Errors: `{ "error", "messag
 | Vedic calendar | `panchanga` | same as ephemeris |
 | Vedic D1 chart | `chart-d1` | same as ephemeris |
 
-Known wrong at the moment: the ascendant and houses (180 degrees off), the panchanga yoga, yamaganda and weekday, the Mayan Tzolkin, the Kua number, dasha start dates and some runes. Do not present these as facts. List: `docs/verification.md`.
+Known wrong at the moment: the panchanga weekday, rahu, yamaganda and gulika in most of Asia and Australia, the Kua number of births before 4 February, and names with letters such as Ø, Æ, ß or Ł. Do not present these as facts. List: `docs/verification.md`.
 
 ## Compact mode (for LLM pipelines)
 

@@ -114,8 +114,14 @@
     "fullName": "Ada Lovelace"
    },
    "result": {
-    "hasKarmicDebt": false,
-    "debts": [],
+    "hasKarmicDebt": true,
+    "debts": [
+     {
+      "number": 19,
+      "source": "Soul Urge",
+      "reducesTo": 1
+     }
+    ],
     "lifePath": 3
    }
   },

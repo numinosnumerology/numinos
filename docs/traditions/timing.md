@@ -20,5 +20,3 @@ A cross-tradition layer on top of the 16 traditions: cycles within cycles that t
 ```
 
 MCP tools: `get_personal_timing`, `calculate_personal_year`, `calculate_pinnacles`.
-
-> **Known issues:** the MCP tools reduce the birth day differently from REST, so some Personal Years differ (4 instead of 22 for the example above). The dasha periods ignore how much of the first period had passed at birth. Details: [verification](../verification.md#known-wrong-results).

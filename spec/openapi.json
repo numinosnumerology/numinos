@@ -181,7 +181,7 @@
           "birthTime": { "type": "string", "example": "14:30", "description": "HH:MM 24-hour format" },
           "birthLatitude": { "type": "number", "example": 40.7128 },
           "birthLongitude": { "type": "number", "example": -74.006 },
-          "birthTimezone": { "type": "string", "example": "America/New_York", "description": "IANA name of the birth place's time zone. Always send it: a missing or unknown zone is read as UTC." },
+          "birthTimezone": { "type": "string", "example": "America/New_York", "description": "IANA name of the birth place's time zone. Always send it: a missing zone is read as UTC." },
           "ayanamsaName": { "type": "string", "enum": ["lahiri", "raman", "krishnamurti"], "default": "lahiri" },
           "houseSystem": { "type": "string", "enum": ["whole_sign", "placidus"], "default": "whole_sign" },
           "nodeType": { "type": "string", "enum": ["mean", "true"], "default": "mean", "description": "Node type for Rahu/Ketu calculation" },
@@ -333,7 +333,7 @@
         "required": ["number", "source", "reducesTo"],
         "properties": {
           "number": { "type": "integer" },
-          "source": { "type": "string" },
+          "source": { "type": "string", "description": "Where the debt was found: Life Path, Birthday, Soul Urge or Expression." },
           "reducesTo": { "type": "integer" }
         }
       },
