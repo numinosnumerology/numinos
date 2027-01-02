@@ -44,11 +44,9 @@ Response: `{ "result": { ...structured JSON... } }`. Errors: `{ "error", "messag
 | Pinnacles | `pinnacles` | `birthDate` |
 | Eleven core calculations at once | `full-profile` | `fullName`, `birthDate` |
 | All 16 traditions | MCP tool `calculate_full_profile` | `fullName`, `birthDate` |
-| Planet positions | `ephemeris` | `birthDate`, `birthTime`, `birthLatitude`, `birthLongitude`, `birthTimezone` (always; UTC is assumed without it) |
+| Planet positions | `ephemeris` | `birthDate`, `birthTime`, `birthLatitude`, `birthLongitude`, `birthTimezone` (required, IANA name) |
 | Vedic calendar | `panchanga` | same as ephemeris |
 | Vedic D1 chart | `chart-d1` | same as ephemeris |
-
-Known wrong at the moment: REST `gematria` of names with accents (send them without), REST results for the Turkish letter ı, and the panchanga sunrise and sunset of births at night. Do not present these as facts. List: `docs/verification.md`.
 
 ## Compact mode (for LLM pipelines)
 
@@ -64,6 +62,8 @@ Agent keys (`nag_`) are prepaid. When a call returns 402:
 
 If the 402 body contains `authentication_url` or `limit_exceeded`, stop and surface it to the human. Complete runnable loop: `examples/autonomous-agent/` (has a no-key dry-run mode).
 
+Before you present a number, take it from the answer as it is. `verify_calculation` confirms only the complete, unchanged output of a tool.
+
 ## MCP usage
 
 `tools/list` returns all 46 tools; `spec/mcp-tools.json` in this repo is the authoritative exported catalog. Client configs for Claude Desktop, Cursor, VS Code, and Windsurf: `examples/mcp-configs/`.
@@ -74,6 +74,13 @@ Not yet published to npm or PyPI; see each package README for installing from so
 
 - TypeScript: `npm install numinos` - zero dependencies, ESM+CJS (`packages/typescript/`)
 - Python: `pip install numinos` - 1 runtime dependency, httpx, sync + async (`packages/python/`)
+
+## Build fast
+
+- No key yet: run `python3 examples/mock-server/server.py` from a clone of https://github.com/numinosnumerology/numinos. It replays recorded answers, needs no key and costs nothing. Base URL: `http://127.0.0.1:4010/numinos-api`.
+- Types: generate them from `spec/openapi.json`. `endpoint` selects the request and the answer.
+- Complete files for Next.js, Vercel AI SDK, FastAPI, OpenAI Agents SDK and LangChain: `examples/recipes/README.md`.
+- Step-by-step guide: `docs/build-with-agents.md`.
 
 ## Do not
 

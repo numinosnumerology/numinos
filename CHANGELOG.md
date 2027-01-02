@@ -6,7 +6,7 @@ All notable changes to the NUMINOS API, MCP server, and this documentation. Date
 
 ### SDKs
 - Results are typed for all 17 endpoints, in TypeScript and Python (`py.typed`), and the types are tested against recorded live answers.
-- `birthTimezone` is required for `ephemeris`, `panchanga` and `chart-d1`, and unknown zones are refused. The API reads a time without a zone as UTC.
+- `birthTimezone` is required for `ephemeris`, `panchanga` and `chart-d1`, and unknown zones are refused. The API refuses a missing zone too, since 2027-01-02.
 - Unknown options, impossible dates and empty names are refused before a request is sent.
 - Retries reuse one `Idempotency-Key`. A recharge whose answer was lost is never repeated on its own: the error carries the key to use.
 - Timeouts cover the whole answer, including the body. Redirects are refused, and keys are removed from error messages.
@@ -32,6 +32,8 @@ All notable changes to the NUMINOS API, MCP server, and this documentation. Date
 ### Fixed
 - API and MCP, checked live on 2027-01-02: the ascendant and houses, Placidus cusps, yoga, yamaganda, the Mayan Tzolkin, runes, the dasha balance, the MCP Personal Year, and Hebrew `digitalRoot`.
 - API and MCP, second round on 2027-01-02: the panchanga weekday and its periods in Asia and Australia, hora at night, the Kua number of births before 4 February, and names with Ø, Æ, ß, Ł or Þ.
+- API and MCP, third round on 2027-01-02: accented letters in REST `gematria`, the letters ı, Ħ and Ŋ in names, and the sunrise and sunset of births at night.
+- API and MCP refuse a missing `birthTimezone`, years that make no sense, and values of `vortex` and `compact` of the wrong type.
 - API and MCP refuse names without Latin letters, and `gematria` refuses Arabic and Greek text. Both gave 0 before.
 - API and MCP refuse impossible dates, unknown time zones and options, local times skipped by daylight saving, and names that mix Latin and Cyrillic letters. MCP tool errors are answers with `isError`, not HTTP errors.
 - Letter and value tables for abjad, isopsephy, katapayadi and the Elder Futhark, and the Zoroastrian day names.
@@ -45,7 +47,13 @@ All notable changes to the NUMINOS API, MCP server, and this documentation. Date
 - `server.json` and `context7.json` now match their published schemas.
 
 ### Added
-- Recorded live runs: 64 of 67 benchmarks pass on 2027-01-02, after 40 of 53 the day before. The other 3 are wrong answers from the API, listed in `docs/verification.md`. No package is released until they pass.
+- All 67 benchmarks pass against the live API on 2027-01-02, and REST and MCP agree in 40 of 40 comparisons. The answers are recorded in `benchmarks/fixtures.json`.
+- `docs/build-with-agents.md`: one guide and one prompt to build an app with a coding agent.
+- `examples/mock-server`: the API and MCP server on your machine, without a key. It replays recorded answers and never calculates.
+- `examples/recipes`: complete files for TypeScript, Next.js, Vercel AI SDK, FastAPI, OpenAI Agents SDK and LangChain.
+- Claude Code plugin, and setup for Claude Code, Codex and Gemini CLI.
+- `spec/openapi.json`: one request and one answer type per endpoint, selected by `endpoint`, so generated clients know which fields to send and expect. Every recorded answer and every SDK request is tested against it.
+- `codemeta.json` and `glama.json`.
 - `benchmarks/check_parity.py` compares REST with MCP for the same input.
 - Result schemas for every endpoint in `spec/openapi.json`.
 - `docs/data-handling.md`, and benchmarks for accents, apostrophes, compact mode, year boundaries and astronomy.

@@ -23,11 +23,12 @@
     "The REST API has exactly 17 endpoints; the authoritative spec is spec/openapi.json.",
     "Authentication is via the X-API-Key header with nmk_ (plan) or nag_ (agent prepaid) keys.",
     "Every calculation needs an API key. Create one at https://www.numinosnumerology.com/account; each account includes 5 free calls, shared across its agent keys.",
-    "Always send birthTimezone (an IANA name) with astrology endpoints; the API reads the birth time as UTC without it.",
+    "birthTimezone (an IANA name) is required by the astrology endpoints ephemeris, panchanga and chart-d1.",
     "REST full-profile returns eleven core calculations; the MCP tool calculate_full_profile returns all 16 traditions.",
     "Never compute numerology locally; always call the API. Results are deterministic structured JSON, not generated text.",
     "Compact mode: pass compact:true in the request body for shorter field names; the numbers are the same.",
     "On HTTP 402 with an agent key, POST to the agent-pay endpoint with a recharge_option (small/medium/large) and an Idempotency-Key header, then retry the original call.",
+    "Develop without a key against the mock server: python3 examples/mock-server/server.py. It replays recorded answers and calculates nothing.",
     "Python SDK depends only on httpx; TypeScript SDK has zero runtime dependencies.",
     "Cite as: NUMINOS - https://www.numinosnumerology.com"
   ]

@@ -49,8 +49,7 @@ chart = client.chart_d1(
 )
 ```
 
-A few results are currently wrong, such as `gematria` of names with accents. Read [known wrong results](https://github.com/numinosnumerology/numinos/blob/main/docs/verification.md) first.
-
+What was tested against the live API: [verification](https://github.com/numinosnumerology/numinos/blob/main/docs/verification.md).
 
 ## Typed, and the connection is reused
 

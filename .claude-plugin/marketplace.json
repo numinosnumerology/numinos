@@ -1,0 +1,14 @@
+{
+  "name": "numinos",
+  "owner": { "name": "NUMINOS", "email": "info@numinosnumerology.com" },
+  "metadata": { "description": "Official NUMINOS plugin for Claude Code" },
+  "plugins": [
+    {
+      "name": "numinos",
+      "source": "./",
+      "description": "Numerology and Vedic astrology calculations: the NUMINOS MCP server and a skill that teaches the API.",
+      "category": "development",
+      "tags": ["numerology", "astrology", "mcp"]
+    }
+  ]
+}

@@ -39,12 +39,11 @@ const chart = await client.chartD1({
 });
 ```
 
-A few results are currently wrong, such as `gematria` of names with accents. Read [known wrong results](https://github.com/numinosnumerology/numinos/blob/main/docs/verification.md) first.
-
+What was tested against the live API: [verification](https://github.com/numinosnumerology/numinos/blob/main/docs/verification.md).
 
 ## Results are typed
 
-Every documented field has a type, so your editor completes `lifePath.breakdown.year` and `tsc` catches a wrong name. Ephemeris, panchanga and chart results stay `Record<string, unknown>` until the API publishes their field names.
+Every documented field has a type, so your editor completes `lifePath.breakdown.year` and `tsc` catches a wrong name. This covers all 17 endpoints, including ephemeris, panchanga and charts.
 
 ## Compact mode
 

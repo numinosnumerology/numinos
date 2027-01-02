@@ -2,7 +2,7 @@
   "server": "numinos",
   "serverVersion": "2.0.0",
   "protocolVersion": "2025-03-26",
-  "exportedAt": "2027-01-01",
+  "exportedAt": "2027-01-02",
   "toolCount": 46,
   "tools": [
     {
@@ -806,7 +806,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
+            "description": "If true, returns a response with shorter field names, same numbers"
           }
         },
         "required": [
@@ -844,7 +844,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
+            "description": "If true, returns a response with shorter field names, same numbers"
           }
         },
         "required": [
@@ -904,7 +904,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
+            "description": "If true, returns a response with shorter field names, same numbers"
           }
         },
         "required": [
@@ -1013,7 +1013,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
+            "description": "If true, returns a response with shorter field names, same numbers"
           }
         },
         "required": [
@@ -1173,7 +1173,7 @@
           },
           "compact": {
             "type": "boolean",
-            "description": "If true, returns token-optimized response with shortened field names (~9% token reduction)"
+            "description": "If true, returns a response with shorter field names, same numbers"
           }
         },
         "required": [

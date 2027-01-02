@@ -1,0 +1,35 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "identifier": "https://github.com/numinosnumerology/numinos",
+  "name": "NUMINOS: Multi-Tradition Numerology and Astrology API",
+  "description": "SDKs, specifications, recorded benchmarks and documentation for the NUMINOS numerology and Vedic astrology API and MCP server.",
+  "version": "1.1.0",
+  "dateModified": "2027-01-02",
+  "codeRepository": "https://github.com/numinosnumerology/numinos",
+  "issueTracker": "https://github.com/numinosnumerology/numinos/issues",
+  "continuousIntegration": "https://github.com/numinosnumerology/numinos/actions",
+  "url": "https://www.numinosnumerology.com",
+  "license": "https://github.com/numinosnumerology/numinos/blob/main/LICENSE",
+  "programmingLanguage": [
+    "TypeScript",
+    "Python"
+  ],
+  "author": [
+    {
+      "@type": "Organization",
+      "name": "NUMINOS",
+      "url": "https://www.numinosnumerology.com",
+      "email": "info@numinosnumerology.com"
+    }
+  ],
+  "keywords": [
+    "numerology",
+    "Vedic astrology",
+    "gematria",
+    "panchanga",
+    "ephemeris",
+    "Model Context Protocol",
+    "API"
+  ]
+}

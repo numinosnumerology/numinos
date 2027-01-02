@@ -10,7 +10,7 @@ Content-Type: application/json
 
 Select the calculation with the `endpoint` field in the JSON body. Results are deterministic: the same input always produces the same output. Add `"compact": true` to any request for [shorter field names](compact-mode.md).
 
-> Checked against the live API on 2027-01-02. All 17 endpoints answer with the shapes shown here, which are also in the [OpenAPI file](../spec/openapi.json). A few values are currently wrong: see [known wrong results](verification.md#known-wrong-results) before you use a panchanga weekday in Asia or Australia, or a name with letters such as Ø.
+> Checked against the live API on 2027-01-02. All 17 endpoints answer with the shapes shown here, which are also in the [OpenAPI file](../spec/openapi.json). See [verification](verification.md) for what was tested.
 
 ---
 
@@ -182,8 +182,6 @@ Hebrew letters fill the `hebrew` object: `{"total": 376, "breakdown": [{"char": 
 
 Arabic and Greek text is refused with a 400. Use the MCP tools `calculate_abjad` and `calculate_isopsephy` for those.
 
-> **Known issue:** accented letters are dropped, so José gives 44 instead of 49. Send Jose until this is fixed. Details: [verification](verification.md#known-wrong-results).
-
 ## lo-shu-grid
 
 The 3x3 Lo Shu magic square tally from a birth date.
@@ -290,7 +288,7 @@ Planetary positions for a birth moment. Requires date, time, and coordinates.
 
 (Shortened to three decimals.) `nodes` has `mean` and `true`, each with `rahu` and `ketu`. `houses.cusps` holds 12 sidereal longitudes.
 
-**Always send `birthTimezone`.** The API reads the birth time as UTC when the zone is missing, which moves the whole chart, and refuses unknown names. Both SDKs require it.
+`birthTimezone` is required: an IANA name such as `Asia/Kolkata`, or `UTC`. A missing or unknown zone is refused.
 
 `placidus` does not exist inside the polar circles: the API answers 400 `placidus_undefined_polar`. The Sun has no `distanceAu`.
 
@@ -316,8 +314,6 @@ Vedic calendar elements for a birth moment: Vara (weekday lord), Tithi, Nakshatr
 Sun times, `hora` and the four periods are `null` on days when the sun does not rise or set.
 
 `vara` starts at sunrise, so a birth at 03:00 belongs to the day before.
-
-> **Known issue:** for births at night, `sunrise`, `sunset` and `nextSunrise` are those of the following day. Details: [verification](verification.md#known-wrong-results).
 
 ## chart-d1
 

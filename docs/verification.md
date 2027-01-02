@@ -1,48 +1,42 @@
 # Verification
 
-What was checked against the live API (version 1.1.0) on 2027-01-02, and what is wrong at the moment.
+What was checked against the live API (version 1.1.0) on 2027-01-02, and what was not.
 
-**64 of 67 benchmarks pass.** The other 3 are wrong answers from the API, explained below. No SDK version is published until all pass. REST and MCP give the same answer in all 40 comparisons of `check_parity.py`.
+| Test | Result |
+|---|---|
+| [Benchmarks](../benchmarks/golden-vectors.json) against the live API | 67 of 67 pass |
+| The same input over REST and MCP | 40 of 40 give the same answer |
+| Recorded answers of all 17 endpoints against the [OpenAPI file](../spec/openapi.json) | All match |
+
+The answers are [recorded in the repository](../benchmarks/fixtures.json), and no SDK version can be published unless every benchmark has passed live.
 
 ## What is right
 
 | Checked | Result |
 |---|---|
-| Response shapes of all 17 endpoints | Match both SDKs and the OpenAPI file |
-| Core numbers, Chaldean, Lo Shu, vortex, pinnacles | Match, except for the cases below |
+| Core numbers, Chaldean, Lo Shu, vortex, pinnacles | Match |
 | Ascendant and Placidus cusps | Within 0.11° of Swiss Ephemeris on 30 charts, and within 0.05° for births since 1975 |
 | Planet positions, Sun to Pluto | Within 0.005° of Swiss Ephemeris |
 | Midheaven, lunar nodes, Lahiri ayanamsa | Match Swiss Ephemeris |
-| Daylight saving time at the birth place | Right, when `birthTimezone` is sent |
+| Daylight saving time at the birth place | Right |
 | Tithi, nakshatra, yoga, karana | Right |
-| Sunrise and sunset of a daytime birth | Within 15 seconds |
+| Sunrise and sunset | Within 15 seconds for daytime births; the right day for births at night |
+| Names with accents and letters such as Ø, ß, ı, Ħ and Ŋ | Right |
 | Mayan Tzolkin, Haab and Long Count | Right |
 | Runes, including "th" and "ng" | Right |
 | Dasha balance at birth | Right. Without a birth time it assumes midnight UTC and says so |
 | Kua number, including births before 4 February | Right, when `gender` is sent |
 | Panchanga weekday, rahu, yamaganda, gulika and hora | Right in all 40 births tested, in 10 cities, day and night |
-| Impossible dates, unknown time zones, latitudes beyond 90 degrees | Refused |
+| Impossible dates, missing or unknown time zones, latitudes beyond 90 degrees, years and options that make no sense | Refused |
 | Names without Latin letters | Refused, with advice |
 
-## Known wrong results
+## Known limits
 
-Do not rely on these until this page says otherwise.
+No wrong calculation result is known. One tool is stricter than its name suggests:
 
-| Where | What is wrong | Example | Right answer |
-|---|---|---|---|
-| REST `gematria` | Accented letters are dropped. MCP is right | José: 44 | 49 |
-| REST name endpoints and `gematria` | The Turkish letter ı is dropped. MCP is right | `destiny` of Yıldız: 22, a false master number | 4 |
-| REST and MCP name calculations | The letters Ħ and Ŋ are dropped | `destiny` of Ħal: 4 | 3 |
-| `panchanga` | `sunrise`, `sunset` and `nextSunrise` of a birth at night are those of the following day. The rest of the answer is right | 2026-03-04 22:00, Delhi: sunrise of 5 March | 4 March |
+- MCP `verify_calculation` confirms a result only if you send back the complete output of the tool, unchanged. A correct number on its own, such as `3` or `{"lifePath": 3}`, is answered with `match: false`.
 
-Until the accents are fixed, send `gematria` the name without them: Jose instead of José.
-
-## Input the API accepts but should refuse
-
-- A missing `birthTimezone`, which is read as UTC. Both SDKs refuse it.
-- A `targetYear` that is not a year: text gives `null` results, and 99999 is calculated.
-- `vortex` with 1.5, which becomes 1, and with negative numbers.
-- `compact` with any text, such as `"yes"`, which counts as `true`.
+Found a wrong number? [Report it](https://github.com/numinosnumerology/numinos/issues/new/choose) with the input and the source for the right value. It becomes a benchmark.
 
 ## Not checked
 

@@ -425,9 +425,9 @@
    "result": {
     "hebrew": null,
     "simple": {
-     "total": 44
+     "total": 49
     },
-    "digitalRoot": 8
+    "digitalRoot": 4
    }
   }
  },
@@ -1689,7 +1689,7 @@
    "remediation": "Pass your key in the X-API-Key header. Create one at https://www.numinosnumerology.com/account",
    "get_key_url": "https://www.numinosnumerology.com/account",
    "pricing_url": "https://www.numinosnumerology.com/pricing",
-   "documentation": "http://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api"
+   "documentation": "https://ejobcpsqursnucmhzzzf.supabase.co/functions/v1/numinos-api"
   }
  },
  "error-400-missing-param": {
@@ -1912,12 +1912,16 @@
     "fullName": "Yıldız"
    },
    "result": {
-    "total": 22,
-    "reduced": 22,
+    "total": 40,
+    "reduced": 4,
     "breakdown": [
      {
       "letter": "y",
       "value": 7
+     },
+     {
+      "letter": "i",
+      "value": 9
      },
      {
       "letter": "l",
@@ -1928,11 +1932,15 @@
       "value": 4
      },
      {
+      "letter": "i",
+      "value": 9
+     },
+     {
       "letter": "z",
       "value": 8
      }
     ],
-    "master": true
+    "master": false
    }
   }
  },
@@ -3539,9 +3547,9 @@
       "end": "2026-06-04T17:24:55.795Z"
      }
     },
-    "sunrise": "2026-06-05T09:25:36.762Z",
-    "sunset": "2026-06-06T00:23:48.091Z",
-    "nextSunrise": "2026-06-06T09:25:19.771Z",
+    "sunrise": "2026-06-04T09:25:53.753Z",
+    "sunset": "2026-06-05T00:24:05.082Z",
+    "nextSunrise": "2026-06-05T09:25:36.762Z",
     "dayLengthHours": 14.96981361111111,
     "note": "Panchanga derived from ephemeris-grade Sun/Moon positions; kaalas require lat/lon and accurate sunrise."
    }
@@ -3679,9 +3687,9 @@
       "end": "2026-06-03T17:24:45.909Z"
      }
     },
-    "sunrise": "2026-06-04T09:25:55.813Z",
-    "sunset": "2026-06-05T00:23:08.997Z",
-    "nextSunrise": "2026-06-05T09:25:36.748Z",
+    "sunrise": "2026-06-03T09:26:14.878Z",
+    "sunset": "2026-06-04T00:23:28.062Z",
+    "nextSunrise": "2026-06-04T09:25:55.813Z",
     "dayLengthHours": 14.953662222222222,
     "note": "Panchanga derived from ephemeris-grade Sun/Moon positions; kaalas require lat/lon and accurate sunrise."
    }
@@ -3749,9 +3757,9 @@
       "end": "2026-03-04T07:27:18.543Z"
      }
     },
-    "sunrise": "2026-03-05T01:12:17.260Z",
-    "sunset": "2026-03-05T12:53:25.906Z",
-    "nextSunrise": "2026-03-06T01:11:12.588Z",
+    "sunrise": "2026-03-04T01:13:21.932Z",
+    "sunset": "2026-03-04T12:54:30.578Z",
+    "nextSunrise": "2026-03-05T01:12:17.260Z",
     "dayLengthHours": 11.685735,
     "note": "Panchanga derived from ephemeris-grade Sun/Moon positions; kaalas require lat/lon and accurate sunrise."
    }

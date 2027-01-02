@@ -3,7 +3,7 @@
   "info": {
     "title": "NUMINOS Numerology and Astrology API",
     "version": "1.1.0",
-    "description": "The definitive multi-tradition numerology and astrology calculation API. 17 endpoints covering 16 numerological traditions plus ephemeris, panchanga, and Vedic D1 chart. Includes MCP server and agentic payment protocol (HTTP 402) for autonomous AI agent integration.",
+    "description": "Numerology and astrology calculations as JSON. 17 endpoints for core numerology, Chaldean, gematria, Lo Shu, vortex, ephemeris, panchanga and the Vedic D1 chart. The MCP server covers 16 traditions. Agents can pay for their own calls (HTTP 402).",
     "contact": {
       "name": "NUMINOS",
       "url": "https://www.numinosnumerology.com",
@@ -43,6 +43,7 @@
     "schemas": {
       "ErrorResponse": {
         "type": "object",
+        "required": ["error"],
         "properties": {
           "error": { "type": "string", "example": "invalid_request" },
           "message": { "type": "string", "example": "Missing required field: birthDate" },
@@ -74,29 +75,7 @@
         "properties": {
           "endpoint": { "type": "string", "enum": ["life-path"] },
           "birthDate": { "type": "string", "format": "date", "example": "1990-05-15" },
-          "compact": { "type": "boolean", "default": false, "description": "Shorter field names, same numbers" }
-        }
-      },
-      "LifePathResult": {
-        "type": "object",
-        "properties": {
-          "endpoint": { "type": "string", "example": "life-path" },
-          "input": { "type": "object", "properties": { "birthDate": { "type": "string", "example": "1990-05-15" } } },
-          "result": {
-            "type": "object",
-            "properties": {
-              "reduced": { "type": "integer", "example": 3 },
-              "master": { "type": "boolean", "example": false },
-              "breakdown": {
-                "type": "object",
-                "properties": {
-                  "year": { "type": "integer", "example": 1 },
-                  "month": { "type": "integer", "example": 5 },
-                  "day": { "type": "integer", "example": 6 }
-                }
-              }
-            }
-          }
+          "compact": { "type": "boolean", "description": "Shorter field names, same numbers. Off unless you send true." }
         }
       },
       "NameRequest": {
@@ -104,54 +83,48 @@
         "required": ["endpoint", "fullName"],
         "properties": {
           "endpoint": { "type": "string", "enum": ["destiny", "soul-urge", "personality", "chaldean"] },
-          "fullName": { "type": "string", "example": "John Smith" },
-          "compact": { "type": "boolean", "default": false, "description": "Shorter field names, same numbers" }
-        }
-      },
-      "NameResult": {
-        "type": "object",
-        "properties": {
-          "endpoint": { "type": "string", "example": "destiny" },
-          "input": { "type": "object", "properties": { "fullName": { "type": "string", "example": "John Smith" } } },
-          "result": {
-            "type": "object",
-            "properties": {
-              "total": { "type": "integer", "example": 163 },
-              "reduced": { "type": "integer", "example": 1 },
-              "master": { "type": "boolean", "example": false },
-              "breakdown": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "letter": { "type": "string", "example": "j" },
-                    "value": { "type": "integer", "example": 1 }
-                  }
-                }
-              }
-            }
-          }
+          "fullName": { "type": "string", "example": "Ada Lovelace", "description": "Needs at least one Latin letter. Accented letters count as their base letter." },
+          "compact": { "type": "boolean", "description": "Shorter field names, same numbers. Off unless you send true." }
         }
       },
       "DateRequest": {
         "type": "object",
         "required": ["endpoint", "birthDate"],
         "properties": {
-          "endpoint": { "type": "string", "enum": ["birthday", "personal-year", "lo-shu-grid", "pinnacles"] },
+          "endpoint": { "type": "string", "enum": ["birthday", "lo-shu-grid", "pinnacles"] },
           "birthDate": { "type": "string", "format": "date", "example": "1990-05-15" },
-          "targetYear": { "type": "integer", "example": 2026, "description": "Optional for personal-year" },
-          "compact": { "type": "boolean", "default": false, "description": "Shorter field names, same numbers" }
+          "compact": { "type": "boolean", "description": "Shorter field names, same numbers. Off unless you send true." }
+        }
+      },
+      "PersonalYearRequest": {
+        "type": "object",
+        "required": ["endpoint", "birthDate"],
+        "properties": {
+          "endpoint": { "type": "string", "enum": ["personal-year"] },
+          "birthDate": { "type": "string", "format": "date", "example": "1990-05-15" },
+          "targetYear": { "type": "integer", "minimum": 1, "maximum": 9999, "example": 2027, "description": "Year to calculate for. Without it the current year is used, so results change every January." },
+          "compact": { "type": "boolean", "description": "Shorter field names, same numbers. Off unless you send true." }
         }
       },
       "DateNameRequest": {
         "type": "object",
         "required": ["endpoint", "birthDate", "fullName"],
         "properties": {
-          "endpoint": { "type": "string", "enum": ["karmic-debt", "master-numbers", "full-profile"] },
+          "endpoint": { "type": "string", "enum": ["karmic-debt", "master-numbers"] },
           "birthDate": { "type": "string", "format": "date", "example": "1990-05-15" },
-          "fullName": { "type": "string", "example": "John Smith" },
-          "targetYear": { "type": "integer", "example": 2026, "description": "Optional for full-profile" },
-          "compact": { "type": "boolean", "default": false, "description": "Shorter field names, same numbers" }
+          "fullName": { "type": "string", "example": "Ada Lovelace", "description": "Needs at least one Latin letter. Accented letters count as their base letter." },
+          "compact": { "type": "boolean", "description": "Shorter field names, same numbers. Off unless you send true." }
+        }
+      },
+      "FullProfileRequest": {
+        "type": "object",
+        "required": ["endpoint", "birthDate", "fullName"],
+        "properties": {
+          "endpoint": { "type": "string", "enum": ["full-profile"] },
+          "birthDate": { "type": "string", "format": "date", "example": "1990-05-15" },
+          "fullName": { "type": "string", "example": "Ada Lovelace", "description": "Needs at least one Latin letter. Accented letters count as their base letter." },
+          "targetYear": { "type": "integer", "minimum": 1, "maximum": 9999, "example": 2027, "description": "Year to calculate for. Without it the current year is used, so results change every January." },
+          "compact": { "type": "boolean", "description": "Shorter field names, same numbers. Off unless you send true." }
         }
       },
       "TextRequest": {
@@ -160,7 +133,7 @@
         "properties": {
           "endpoint": { "type": "string", "enum": ["gematria"] },
           "text": { "type": "string", "example": "Hello World" },
-          "compact": { "type": "boolean", "default": false, "description": "Shorter field names, same numbers" }
+          "compact": { "type": "boolean", "description": "Shorter field names, same numbers. Off unless you send true." }
         }
       },
       "NumberRequest": {
@@ -168,24 +141,24 @@
         "required": ["endpoint", "number"],
         "properties": {
           "endpoint": { "type": "string", "enum": ["vortex"] },
-          "number": { "type": "integer", "example": 42 },
-          "compact": { "type": "boolean", "default": false, "description": "Shorter field names, same numbers" }
+          "number": { "type": "integer", "minimum": 0, "example": 42 },
+          "compact": { "type": "boolean", "description": "Shorter field names, same numbers. Off unless you send true." }
         }
       },
       "EphemerisRequest": {
         "type": "object",
-        "required": ["endpoint", "birthDate", "birthTime", "birthLatitude", "birthLongitude"],
+        "required": ["endpoint", "birthDate", "birthTime", "birthLatitude", "birthLongitude", "birthTimezone"],
         "properties": {
           "endpoint": { "type": "string", "enum": ["ephemeris", "panchanga", "chart-d1"] },
           "birthDate": { "type": "string", "format": "date", "example": "1990-05-15" },
           "birthTime": { "type": "string", "example": "14:30", "description": "HH:MM 24-hour format" },
-          "birthLatitude": { "type": "number", "example": 40.7128 },
-          "birthLongitude": { "type": "number", "example": -74.006 },
-          "birthTimezone": { "type": "string", "example": "America/New_York", "description": "IANA name of the birth place's time zone. Always send it: a missing zone is read as UTC." },
-          "ayanamsaName": { "type": "string", "enum": ["lahiri", "raman", "krishnamurti"], "default": "lahiri" },
-          "houseSystem": { "type": "string", "enum": ["whole_sign", "placidus"], "default": "whole_sign" },
-          "nodeType": { "type": "string", "enum": ["mean", "true"], "default": "mean", "description": "Node type for Rahu/Ketu calculation" },
-          "compact": { "type": "boolean", "default": false, "description": "Shorter field names, same numbers" }
+          "birthLatitude": { "type": "number", "minimum": -90, "maximum": 90, "example": 40.7128 },
+          "birthLongitude": { "type": "number", "minimum": -180, "maximum": 180, "example": -74.006 },
+          "birthTimezone": { "type": "string", "example": "America/New_York", "description": "IANA name of the birth place's time zone. Required: a request without it is refused." },
+          "ayanamsaName": { "type": "string", "enum": ["lahiri", "raman", "krishnamurti"], "description": "lahiri unless you choose another." },
+          "houseSystem": { "type": "string", "enum": ["whole_sign", "placidus"], "description": "whole_sign unless you choose another. placidus does not exist inside the polar circles and is refused there." },
+          "nodeType": { "type": "string", "enum": ["mean", "true"], "description": "Node type for Rahu and Ketu. mean unless you choose true." },
+          "compact": { "type": "boolean", "description": "Shorter field names, same numbers. Off unless you send true." }
         }
       },
       "AgentPayRequest": {
@@ -708,30 +681,206 @@
           "pada": { "type": "integer" }
         }
       },
-      "CalculationResult": {
+      "CalculationRequest": {
+        "description": "One request shape per calculation, chosen by `endpoint`.",
+        "oneOf": [
+          { "$ref": "#/components/schemas/LifePathRequest" },
+          { "$ref": "#/components/schemas/NameRequest" },
+          { "$ref": "#/components/schemas/DateRequest" },
+          { "$ref": "#/components/schemas/PersonalYearRequest" },
+          { "$ref": "#/components/schemas/DateNameRequest" },
+          { "$ref": "#/components/schemas/FullProfileRequest" },
+          { "$ref": "#/components/schemas/TextRequest" },
+          { "$ref": "#/components/schemas/NumberRequest" },
+          { "$ref": "#/components/schemas/EphemerisRequest" }
+        ],
+        "discriminator": {
+          "propertyName": "endpoint",
+          "mapping": {
+            "life-path": "#/components/schemas/LifePathRequest",
+            "destiny": "#/components/schemas/NameRequest",
+            "soul-urge": "#/components/schemas/NameRequest",
+            "personality": "#/components/schemas/NameRequest",
+            "chaldean": "#/components/schemas/NameRequest",
+            "birthday": "#/components/schemas/DateRequest",
+            "lo-shu-grid": "#/components/schemas/DateRequest",
+            "pinnacles": "#/components/schemas/DateRequest",
+            "personal-year": "#/components/schemas/PersonalYearRequest",
+            "karmic-debt": "#/components/schemas/DateNameRequest",
+            "master-numbers": "#/components/schemas/DateNameRequest",
+            "full-profile": "#/components/schemas/FullProfileRequest",
+            "gematria": "#/components/schemas/TextRequest",
+            "vortex": "#/components/schemas/NumberRequest",
+            "ephemeris": "#/components/schemas/EphemerisRequest",
+            "panchanga": "#/components/schemas/EphemerisRequest",
+            "chart-d1": "#/components/schemas/EphemerisRequest"
+          }
+        }
+      },
+      "LifePathResponse": {
         "type": "object",
-        "description": "Structured calculation result. Schema varies by endpoint. All results are deterministic.",
+        "required": ["endpoint", "input", "result"],
         "properties": {
-          "endpoint": { "type": "string", "example": "life-path" },
-          "input": { "type": "object" },
-          "result": {
-            "description": "One shape per endpoint, in full mode. Compact mode shortens the field names.",
-            "anyOf": [
-              { "$ref": "#/components/schemas/LifePathValues" },
-              { "$ref": "#/components/schemas/NameValues" },
-              { "$ref": "#/components/schemas/BirthdayResult" },
-              { "$ref": "#/components/schemas/PersonalYearResult" },
-              { "$ref": "#/components/schemas/KarmicDebtResult" },
-              { "$ref": "#/components/schemas/MasterNumbersResult" },
-              { "$ref": "#/components/schemas/GematriaResult" },
-              { "$ref": "#/components/schemas/LoShuGridResult" },
-              { "$ref": "#/components/schemas/VortexResult" },
-              { "$ref": "#/components/schemas/PinnaclesResult" },
-              { "$ref": "#/components/schemas/FullProfileResult" },
-              { "$ref": "#/components/schemas/EphemerisResult" },
-              { "$ref": "#/components/schemas/PanchangaResult" },
-              { "$ref": "#/components/schemas/ChartD1Result" }
-            ]
+          "endpoint": { "type": "string", "enum": ["life-path"] },
+          "input": { "type": "object", "additionalProperties": true, "description": "The input as the server read it." },
+          "result": { "$ref": "#/components/schemas/LifePathValues" }
+        }
+      },
+      "NameResponse": {
+        "type": "object",
+        "required": ["endpoint", "input", "result"],
+        "properties": {
+          "endpoint": { "type": "string", "enum": ["destiny", "soul-urge", "personality", "chaldean"] },
+          "input": { "type": "object", "additionalProperties": true, "description": "The input as the server read it." },
+          "result": { "$ref": "#/components/schemas/NameValues" }
+        }
+      },
+      "BirthdayResponse": {
+        "type": "object",
+        "required": ["endpoint", "input", "result"],
+        "properties": {
+          "endpoint": { "type": "string", "enum": ["birthday"] },
+          "input": { "type": "object", "additionalProperties": true, "description": "The input as the server read it." },
+          "result": { "$ref": "#/components/schemas/BirthdayResult" }
+        }
+      },
+      "PersonalYearResponse": {
+        "type": "object",
+        "required": ["endpoint", "input", "result"],
+        "properties": {
+          "endpoint": { "type": "string", "enum": ["personal-year"] },
+          "input": { "type": "object", "additionalProperties": true, "description": "The input as the server read it." },
+          "result": { "$ref": "#/components/schemas/PersonalYearResult" }
+        }
+      },
+      "KarmicDebtResponse": {
+        "type": "object",
+        "required": ["endpoint", "input", "result"],
+        "properties": {
+          "endpoint": { "type": "string", "enum": ["karmic-debt"] },
+          "input": { "type": "object", "additionalProperties": true, "description": "The input as the server read it." },
+          "result": { "$ref": "#/components/schemas/KarmicDebtResult" }
+        }
+      },
+      "MasterNumbersResponse": {
+        "type": "object",
+        "required": ["endpoint", "input", "result"],
+        "properties": {
+          "endpoint": { "type": "string", "enum": ["master-numbers"] },
+          "input": { "type": "object", "additionalProperties": true, "description": "The input as the server read it." },
+          "result": { "$ref": "#/components/schemas/MasterNumbersResult" }
+        }
+      },
+      "GematriaResponse": {
+        "type": "object",
+        "required": ["endpoint", "input", "result"],
+        "properties": {
+          "endpoint": { "type": "string", "enum": ["gematria"] },
+          "input": { "type": "object", "additionalProperties": true, "description": "The input as the server read it." },
+          "result": { "$ref": "#/components/schemas/GematriaResult" }
+        }
+      },
+      "LoShuGridResponse": {
+        "type": "object",
+        "required": ["endpoint", "input", "result"],
+        "properties": {
+          "endpoint": { "type": "string", "enum": ["lo-shu-grid"] },
+          "input": { "type": "object", "additionalProperties": true, "description": "The input as the server read it." },
+          "result": { "$ref": "#/components/schemas/LoShuGridResult" }
+        }
+      },
+      "VortexResponse": {
+        "type": "object",
+        "required": ["endpoint", "input", "result"],
+        "properties": {
+          "endpoint": { "type": "string", "enum": ["vortex"] },
+          "input": { "type": "object", "additionalProperties": true, "description": "The input as the server read it." },
+          "result": { "$ref": "#/components/schemas/VortexResult" }
+        }
+      },
+      "PinnaclesResponse": {
+        "type": "object",
+        "required": ["endpoint", "input", "result"],
+        "properties": {
+          "endpoint": { "type": "string", "enum": ["pinnacles"] },
+          "input": { "type": "object", "additionalProperties": true, "description": "The input as the server read it." },
+          "result": { "$ref": "#/components/schemas/PinnaclesResult" }
+        }
+      },
+      "FullProfileResponse": {
+        "type": "object",
+        "required": ["endpoint", "input", "result"],
+        "properties": {
+          "endpoint": { "type": "string", "enum": ["full-profile"] },
+          "input": { "type": "object", "additionalProperties": true, "description": "The input as the server read it." },
+          "result": { "$ref": "#/components/schemas/FullProfileResult" }
+        }
+      },
+      "EphemerisResponse": {
+        "type": "object",
+        "required": ["endpoint", "input", "result"],
+        "properties": {
+          "endpoint": { "type": "string", "enum": ["ephemeris"] },
+          "input": { "type": "object", "additionalProperties": true, "description": "The input as the server read it." },
+          "result": { "$ref": "#/components/schemas/EphemerisResult" }
+        }
+      },
+      "PanchangaResponse": {
+        "type": "object",
+        "required": ["endpoint", "input", "result"],
+        "properties": {
+          "endpoint": { "type": "string", "enum": ["panchanga"] },
+          "input": { "type": "object", "additionalProperties": true, "description": "The input as the server read it." },
+          "result": { "$ref": "#/components/schemas/PanchangaResult" }
+        }
+      },
+      "ChartD1Response": {
+        "type": "object",
+        "required": ["endpoint", "input", "result"],
+        "properties": {
+          "endpoint": { "type": "string", "enum": ["chart-d1"] },
+          "input": { "type": "object", "additionalProperties": true, "description": "The input as the server read it." },
+          "result": { "$ref": "#/components/schemas/ChartD1Result" }
+        }
+      },
+      "CalculationResult": {
+        "description": "One answer shape per calculation, chosen by `endpoint`. These are the full field names: with `compact: true` the same values come back under shorter names.",
+        "oneOf": [
+          { "$ref": "#/components/schemas/LifePathResponse" },
+          { "$ref": "#/components/schemas/NameResponse" },
+          { "$ref": "#/components/schemas/BirthdayResponse" },
+          { "$ref": "#/components/schemas/PersonalYearResponse" },
+          { "$ref": "#/components/schemas/KarmicDebtResponse" },
+          { "$ref": "#/components/schemas/MasterNumbersResponse" },
+          { "$ref": "#/components/schemas/GematriaResponse" },
+          { "$ref": "#/components/schemas/LoShuGridResponse" },
+          { "$ref": "#/components/schemas/VortexResponse" },
+          { "$ref": "#/components/schemas/PinnaclesResponse" },
+          { "$ref": "#/components/schemas/FullProfileResponse" },
+          { "$ref": "#/components/schemas/EphemerisResponse" },
+          { "$ref": "#/components/schemas/PanchangaResponse" },
+          { "$ref": "#/components/schemas/ChartD1Response" }
+        ],
+        "discriminator": {
+          "propertyName": "endpoint",
+          "mapping": {
+            "life-path": "#/components/schemas/LifePathResponse",
+            "destiny": "#/components/schemas/NameResponse",
+            "soul-urge": "#/components/schemas/NameResponse",
+            "personality": "#/components/schemas/NameResponse",
+            "chaldean": "#/components/schemas/NameResponse",
+            "birthday": "#/components/schemas/BirthdayResponse",
+            "personal-year": "#/components/schemas/PersonalYearResponse",
+            "karmic-debt": "#/components/schemas/KarmicDebtResponse",
+            "master-numbers": "#/components/schemas/MasterNumbersResponse",
+            "gematria": "#/components/schemas/GematriaResponse",
+            "lo-shu-grid": "#/components/schemas/LoShuGridResponse",
+            "vortex": "#/components/schemas/VortexResponse",
+            "pinnacles": "#/components/schemas/PinnaclesResponse",
+            "full-profile": "#/components/schemas/FullProfileResponse",
+            "ephemeris": "#/components/schemas/EphemerisResponse",
+            "panchanga": "#/components/schemas/PanchangaResponse",
+            "chart-d1": "#/components/schemas/ChartD1Response"
           }
         }
       }
@@ -759,19 +908,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "required": ["endpoint"],
-                "properties": {
-                  "endpoint": {
-                    "type": "string",
-                    "enum": ["life-path", "destiny", "soul-urge", "personality", "chaldean", "birthday", "personal-year", "karmic-debt", "master-numbers", "gematria", "lo-shu-grid", "vortex", "pinnacles", "full-profile", "ephemeris", "panchanga", "chart-d1"]
-                  },
-                  "compact": {
-                    "type": "boolean",
-                    "default": false,
-                    "description": "If true, field names are shortened. The numbers are the same."
-                  }
-                }
+                "$ref": "#/components/schemas/CalculationRequest"
               },
               "examples": {
                 "lifePath": {

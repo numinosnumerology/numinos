@@ -23,6 +23,10 @@ The SDKs collect no analytics, write no files, and log nothing. They remove your
 
 ## What the service does with it
 
-The [privacy policy](https://www.numinosnumerology.com/privacy), dated 30 March 2026, says that the contents of API and MCP requests are discarded as soon as the calculation is done and are never stored, and that only usage counts are kept. That is the operator's statement; nothing in this repository can prove it.
+The [privacy policy](https://www.numinosnumerology.com/privacy), dated 2 January 2027, says:
 
-Not published yet: how long server logs are kept and what they contain, where the servers are, and the full list of companies that process the data. Ask info@numinosnumerology.com before you send personal data of people in a jurisdiction that requires a data processing agreement.
+- The contents of a request are used only for the calculation. Otherwise only usage counts are kept.
+- Answers to calls with an agent key are kept for 24 hours, to answer repeated requests.
+- The companies that process data are Supabase, Stripe, Netlify, Resend and Anthropic.
+
+That is the operator's statement; nothing in this repository can prove it. Ask info@numinosnumerology.com before you send personal data of people in a jurisdiction that requires a data processing agreement.

@@ -38,8 +38,6 @@ Options: `ayanamsaName` (`lahiri` | `raman` | `krishnamurti`), `houseSystem` (`w
 
 MCP tools: `calculate_jyotisha`, `calculate_ephemeris`, `calculate_panchanga`, `calculate_chart_d1`.
 
-Always send `birthTimezone`: without it the time is read as UTC.
+`birthTimezone` is required for every tool and endpoint that takes a birth time.
 
 The first dasha period is shortened by the part of the nakshatra the Moon had already crossed at birth. `calculate_jyotisha` takes no birth time and assumes midnight UTC, which it says in `dashaNote`.
-
-> **Known issue:** for births at night, the panchanga returns the sunrise and sunset of the following day. Details: [verification](../verification.md#known-wrong-results).
